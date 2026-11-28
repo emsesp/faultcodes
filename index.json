@@ -15,7 +15,13 @@
       "default": "de",
       "version": "2026-11-28",
       "languages": [
-        "de"
+        "de",
+        "en",
+        "fr",
+        "hu",
+        "nl",
+        "pl",
+        "sk"
       ],
       "entries": 65
     },
