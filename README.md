@@ -6,21 +6,28 @@ pack of your manufacturer and language and install it on the gateway from a file
 Maintenance & faults > Fault code packs > Install from a file*). After that every browser shows the
 explanations, also without internet.
 
+**Add or correct a code in your browser, without programming: [the editor](https://beabel.github.io/EMS-ESP-faultcodes/editor/).**
+
 ## No warranty
 
 **The explanations are provided as they are, without any guarantee that they are correct or complete.**
 Fault codes and remedies change between product generations and software versions, and mistakes are possible,
-because the data was transcribed by hand. Use them at your own risk and always follow the documentation of
+because the data was taken from the manufacturers' documents by hand and with scripts, and mistakes can remain. Use them at your own risk and always follow the documentation of
 your product and a qualified installer. The texts remain the property of their manufacturers; see [NOTICE.md](NOTICE.md).
 
 ## Packs
 
-| Manufacturer | Language | Entries | Version | Download |
-| --- | --- | --- | --- | --- |
-| Buderus | Deutsch (`de`) | 1165 | 2026-11-28 | [buderus.de.json](packs/buderus/buderus.de.json) |
-| Junkers (Cerapur ZSB/ZWB ..-4C) | Deutsch (`de`) | 65 | 2026-11-28 | [junkers.de.json](packs/junkers/junkers.de.json) |
-| Nefit (ProLine HRC) | Nederlands (`nl`) | 95 | 2026-11-28 | [nefit.nl.json](packs/nefit/nefit.nl.json) |
-| Worcester (Greenstar CDi Classic) | English (`en`) | 16 | 2026-11-28 | [worcester.en.json](packs/worcester/worcester.en.json) |
+| Manufacturer | Entries | Version | Languages (download) |
+| --- | --- | --- | --- |
+| Buderus | 1237 | 2026-11-28 | [de (original)](packs/buderus/buderus.de.json), [en](packs/buderus/buderus.en.json), [nl](packs/buderus/buderus.nl.json) |
+| Junkers (Cerapur ZSB/ZWB ..-4C) | 65 | 2026-11-28 | [de (original)](packs/junkers/junkers.de.json), [en](packs/junkers/junkers.en.json), [fr](packs/junkers/junkers.fr.json), [hu](packs/junkers/junkers.hu.json), [nl](packs/junkers/junkers.nl.json), [pl](packs/junkers/junkers.pl.json), [sk](packs/junkers/junkers.sk.json) |
+| Nefit (ProLine HRC, and the Buderus list) | 1257 | 2026-11-28 | [nl (original)](packs/nefit/nefit.nl.json), [de](packs/nefit/nefit.de.json), [en](packs/nefit/nefit.en.json) |
+| Worcester (Greenstar CDi Classic) | 16 | 2026-11-28 | [en (original)](packs/worcester/worcester.en.json), [de](packs/worcester/worcester.de.json), [fr](packs/worcester/worcester.fr.json), [hu](packs/worcester/worcester.hu.json), [nl](packs/worcester/worcester.nl.json), [pl](packs/worcester/worcester.pl.json), [sk](packs/worcester/worcester.sk.json) |
+
+The language marked *original* is the one of the manufacturer's document. The other languages are **machine translated
+drafts** (the Web UI shows a hint) until somebody who speaks the language has reviewed them; the editor is the way to correct them.
+The Nefit pack contains the Buderus list after its own entries, because both brands share one table (see [FORMAT.md](FORMAT.md)).
+The version is the date of the list; compare it with the version shown in the Web UI (*Fault code packs*) to see whether a newer file is here.
 
 Use the download button of GitHub ("Download raw file") to save the file, then install it in the Web UI.
 A pack is only used for devices of its manufacturer, because the same code can mean something else for
@@ -34,7 +41,7 @@ More manufacturers are planned; how we get their codes and texts is in [docs/PLA
 Everybody can help: add a missing code, fix a text, translate, or start the list of another manufacturer. You do
 not need to program anything.
 
-**The easy way: the editor** (`editor/index.html`, a web page; it also works as a file on your computer)
+**The easy way: [the editor](https://beabel.github.io/EMS-ESP-faultcodes/editor/)** (the page `editor/index.html` of this repository; it also works as a file on your computer)
 
 1. Press *Open the lists*. Search your code, or press *Add a code*.
 2. Write what the display shows, how serious it is, and what it means. Choose the **devices** the code is for from
@@ -46,7 +53,7 @@ Your work stays in your browser until you send it, also if you close the page. A
 maintainers before it is used. The texts must be ones you may share: from the display or the manual of your own
 device (see NOTICE.md).
 
-A code without an explanation, and no wish to use the editor? Open an issue with the form "A code has no
+A code without an explanation, and no wish to use [the editor](https://beabel.github.io/EMS-ESP-faultcodes/editor/)? Open an issue with the form "A code has no
 explanation".
 
 **For maintainers**
@@ -59,8 +66,8 @@ explanation".
 - You can also work with the files by hand: they are in `brands/<brand>/` (see [FORMAT.md](FORMAT.md), section 10).
   You do not need to change `packs/`: they are built with `node tools/build.mjs`.
 - Translations: the missing texts of a language can be exported, translated with any tool or by a person, and
-  imported (`node tools/translate.mjs`, see FORMAT.md). Imported machine translations are marked until someone
-  reviews them.
+  imported (`node tools/translate.mjs`, or sentence by sentence with `node tools/lines.mjs` for long lists; see
+  FORMAT.md). Imported machine translations are marked until someone reviews them.
 - The list of devices in the editor (`data/devices.json`) comes from EMS-ESP:
   `node tools/devices.mjs <path to src/core/device_library.h>`.
 - Check before you commit:

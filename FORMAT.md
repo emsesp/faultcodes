@@ -34,8 +34,8 @@ gateway and GitHub's API, so a pack comes from a file the user picked.
 
 ## 3. Publishing packs
 
-A pack is a plain file, so a list of packs can be any web page, a folder in a repository (this one,
-`faults/`, is such a list) or a download area. Name the files `<brand>.<lang>.json`.
+A pack is a plain file, so a list of packs can be any web page, a folder in a repository (the folder `packs/` of this
+repository is such a list) or a download area. Name the files `<brand>.<lang>.json`.
 
 ## 4. Pack file
 
@@ -60,7 +60,7 @@ A pack is a plain file, so a list of packs can be any web page, a folder in a re
 
 - `brand`: lower case, exactly as the devices report their brand (e.g. `buderus`).
 - `lang`: the language code of the Web UI (`en`, `de`, `fr`, `nl`, ...).
-- `version`: any string that sorts by date, shown to the user, used to offer updates.
+- `version`: any string that sorts by date, shown to the user, so that a newer file can be recognized (the Web UI does not check for updates itself).
 - `source` and `license` are required, so the origin of the texts is always visible. `notice` is optional.
 - `applies.unbranded_with_boiler`: also use the pack for devices without a brand (e.g. a controller) in a
   system whose boiler has this brand.
@@ -109,7 +109,7 @@ file before the upload, so a pack of 350 KB needs about 45 KB.
 Rules in the firmware:
 
 - `brand` and `lang` only `a-z`, `0-9`, `-`; the file name is built from them, never taken from the upload.
-- Upload size limited (proposal: 256 KB compressed); refused when the free space would drop too low.
+- Upload size limited to 256 KB compressed, at most 16 packs; refused when less than 32 KB of free space would stay.
 - Written to a temporary file and renamed, so a failed upload leaves the old pack intact.
 - Nothing is parsed or kept in RAM on the gateway; the file is stored and streamed as is.
 - Not part of the settings backup (a pack can be installed again).
@@ -119,9 +119,10 @@ so the Web UI does not offer installing packs there.
 
 ## 7. Web UI
 
-- *System menu > Maintenance & faults*: lists the installed packs (admins can remove them), installs a pack
-  from a file and links to a list of packs. When a device with a known brand reports a fault code and no pack
-  is installed, the fault card says so.
+- *System menu > Maintenance & faults*: cards for the last fault, the last controller fault and the service code with
+  title, severity, cause and remedy; a lookup for a code shown on a display; the list of the installed packs (admins can
+  remove them), installing a pack from a file, and a link to a list of packs. When a device with a known brand reports a
+  fault code and no pack is installed, the fault card says so.
 - The Web UI validates every file before uploading it: `format`, `brand`, `lang`, `version`, size, the
   structure of `classes` and `codes`.
 
@@ -133,13 +134,13 @@ so the Web UI does not offer installing packs there.
 
 ## 9. Open points
 
-- Origin and license of the Buderus explanations (`source` / `license` in the pack); to be clarified before
-  any repository hosts the file.
-- Which page the Web UI links to as the list of packs (`FAULT_PACK_LIST_URL` in `faultPacks.ts`).
+- Origin and license of the explanations: every pack names its `source`; the license is "not specified" and the texts
+  remain the property of the manufacturers (NOTICE.md). Whether EMS-ESP wants to link to a list that hosts them is open.
+- Which page the Web UI links to as the list of packs (`FAULT_PACK_LIST_URL` in `faultPacks.ts`): currently the folder
+  `packs` of this repository.
 - Downloading a pack from a web address (needs the content security policy to allow it, or the gateway to
   download it itself).
-- The firmware sends the stored file with `Content-Encoding: gzip`; to be confirmed on a real gateway.
-- The free space on real devices (settings and other files share the file system).
+- Checking for a newer pack from the Web UI (it would read `index.json`); not part of the first version.
 - Per-device settings, such as hiding fault cards, are not part of this.
 
 ## 10. Source files in the repository
@@ -151,7 +152,7 @@ brands/buderus/
   brand.json        brand, version, default language, source, license, applies, devices, scopes, the severity of every class
   codes.json        one row per entry: [id, code, additional code or null, class, optional scope], the same for every language
   texts/de.json     the texts of one language: notice, class titles and meanings, and the texts of the entries
-  texts/en.json
+  texts/en.json     (one file per language: de, en, nl, ...)
 data/devices.json   the devices EMS-ESP recognizes (generated from its device list, used by the editor)
 index.json          the brands and languages (generated, read by the editor)
 packs/<brand>/      the packs for the Web UI, one folder per manufacturer (generated)
@@ -167,9 +168,14 @@ packs/<brand>/      the packs for the Web UI, one folder per manufacturer (gener
   fewer.
 - **Build**: `node tools/build.mjs` writes the packs and `index.json`; `node tools/build.mjs --check` fails when
   the files in the repository are out of date. `node tools/validate.mjs` checks the source files and the packs.
-- **Editor**: `editor/index.html` shows and edits the source files in a browser (see README). One entry per line
+- **Editor**: `editor/index.html` shows and edits the source files in a browser, published at
+  https://beabel.github.io/EMS-ESP-faultcodes/editor/ (see README). One entry per line
   in the files makes a changed text one changed line in a pull request.
 - A one-time conversion from a pack to source files: `node tools/migrate.mjs packs/<brand>/<brand>.<lang>.json`.
+- **Translations by sentence**: `node tools/lines.mjs export <brand>` writes every different sentence of a list once, in
+  files of 100; a translator (a person, a website or an AI chat) fills the matching `.tr.json` files, and
+  `node tools/lines.mjs compose <brand>` puts the entries together again as machine translated texts. Long lists repeat
+  a lot, so this is faster and consistent. Line breaks inside a text are not kept in the translations.
 - **Translations**: `node tools/translate.mjs status` shows how much of every language is translated.
   `export <brand> <lang>` writes the missing texts into files for a translator (a person, a website or an AI
   chat), `import <file>` adds the answers to `texts/<lang>.json`, marked as machine translated unless

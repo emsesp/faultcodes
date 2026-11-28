@@ -5,10 +5,11 @@ This is a working document: it says what to do, in which order, and what we will
 
 ## 1. Where we are
 
-- One brand has texts: **Buderus**, German, 1160 entries (`brands/buderus`).
+- Four brands have lists: **Buderus** (German, 1237 entries, with English and Dutch drafts), **Junkers**, **Nefit** and
+  **Worcester** (see 9a). The Web UI part is a pull request to EMS-ESP (emsesp/EMS-ESP32#3493).
 - The repository is prepared for more: one folder per brand, **scopes** for product series, **aliases** for brands that
   share a table (`applies.brands`), one text file per language with fallback to the original language, an
-  [editor](../editor/index.html) in the browser, and `tools/translate.mjs` for translations without a service.
+  [editor](../editor/index.html) in the browser (https://beabel.github.io/EMS-ESP-faultcodes/editor/), and `tools/translate.mjs` for translations without a service.
 - The Web UI uses a pack only for devices of its brand (and aliases). Nothing is shown for a brand without a pack.
 
 ## 2. Which devices matter
@@ -30,7 +31,7 @@ Consequences:
 1. A code can mean something else on another **series** of the same brand (Junkers Cerapur, Suprapur and Heatronic 3 have
    their own tables). That is what scopes are for: `brand.json` lists series by product id or by words in the device name,
    an entry in `codes.json` can name its scope.
-2. Different brands sometimes use **one** table. Whether they do is not known yet (question to proddy). Until a
+2. Different brands sometimes use **one** table. Buderus and Nefit do (see 9a); for the others it is not known. Until a
    manufacturer document says so, every brand gets its own pack, with its own source.
 3. The first step for every brand is to list **which series have a table** and which product ids belong to them.
 
@@ -120,9 +121,9 @@ There is no DeepL key, so everything works without one:
   makes small files.
 - **If a key becomes available** later, a script can call the service for the same files; nothing else changes.
 
-## 9. Web UI (separate work)
+## 9. Web UI
 
-For all of this to show, the Web UI needs to:
+The Web UI part is done in the pull request emsesp/EMS-ESP32#3493 (open). It:
 
 - use `scopes`: an entry with a scope applies to a device whose product id is in `products`, or whose name contains one of
   `names`; an entry without scope applies to every device of the brand; when entries of both kinds exist for a code,
@@ -137,7 +138,7 @@ Lists made so far (all from official documents of the manufacturers, with the so
 
 | Brand | Document | Entries | Language | Scope |
 | --- | --- | --- | --- | --- |
-| Buderus | service document (PDF), by the maintainer | 1160 | de | the whole brand |
+| Buderus | service document (PDF), by the maintainer; compared with the Logamatic EMS and EMS plus Servicehandbuch 08/2017, whose text is used where it has the code | 1237 | de | the whole brand |
 | Junkers | Cerapur ZSB 14-4C / ZSB 24-4C / ZWB 30-4C, installation and maintenance manual 6720830597 (2015/01), table 37 | 65 | de | devices named "Cerapur" |
 | Nefit | ProLine HRC 24/CW3, HRC 24/CW4, HRC 30/CW5, installation instruction 6 720 646 227 (2013/04), table 25 | 95 | nl | devices named "Proline" |
 | Worcester | Greenstar CDi Classic, service booklet 6 720 830 033 (2014/08), chapter 4 | 16 | en | devices named "Greenstar" |
@@ -177,6 +178,8 @@ in the document; a device with another generation of the same name may show othe
 should check a few codes and, if needed, add a more exact group of devices.
 
 ## 10. Order of work
+
+Status: steps 2 to 5 are done for four brands; step 1 and the Web UI pull request wait for the answer of the EMS-ESP maintainer.
 
 1. Ask proddy (Discord): do brands share fault tables? Are the formats of `lastcode` / `errorcode` the same?
 2. Read the documents of one other brand completely and check that the format needs no change (probably **Junkers**
