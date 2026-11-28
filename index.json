@@ -30,7 +30,9 @@
       "default": "nl",
       "version": "2026-11-28",
       "languages": [
-        "nl"
+        "nl",
+        "de",
+        "en"
       ],
       "entries": 1182,
       "extends": [
@@ -38,7 +40,8 @@
       ],
       "packLanguages": [
         "nl",
-        "de"
+        "de",
+        "en"
       ]
     },
     {
