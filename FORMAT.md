@@ -175,6 +175,12 @@ packs/              the packs for the Web UI (generated)
   chat), `import <file>` adds the answers to `texts/<lang>.json`, marked as machine translated unless
   `--reviewed` is given. It never replaces a text that a person wrote. No key and no internet access is needed.
 - **More brands and devices**: see [docs/PLAN.md](docs/PLAN.md).
+- **One list that includes others** (`"extends": ["buderus"]` in `brand.json`): a user installs one pack per brand, so a brand
+  that shares its table with another can include the other list. The pack of the brand (`nefit.nl.json`) then has its own
+  entries first and the entries of the base list after them; an entry of the brand replaces the entry of the base list
+  with the same code and number. The classes and groups of devices of a base list are named `<base>:<id>` in the pack,
+  and a base entry keeps the language of its own list (marked `"f"` when the pack has another language). The `version`
+  of the pack is the newest of all lists, so a change in the base list is an update of the pack.
 - **Devices in `brand.json`** (optional): `"devices": [{ "p": 999, "name": "...", "type": "Boiler" }]` are devices that
   people added in the editor because they are not in `data/devices.json` (yet). They can be chosen for a group of
   devices like the others.

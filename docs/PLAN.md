@@ -165,6 +165,13 @@ What we learned:
    numbers with the text layer and with the page image. That found a dozen small differences in the first pass
    (missing words, a full stop). Keep the check (`pdftotext` and a short script) for every new document.
 
+6. **Several lists for one user.** A device reports one brand, and a user installs one pack per brand and language. So a
+   brand that shares its table with another **includes** it: `"extends": ["buderus"]` in the brand.json of Nefit. The build
+   puts the Buderus entries into `nefit.nl.json` after the Nefit entries (a Nefit entry replaces a Buderus entry with the
+   same code and number), so a Nefit user gets everything from one file: the Dutch Nefit texts first, the rest in German
+   until someone translates it. The same list is built as German (`nefit.de.json`) for a user who reads German. A brand
+   whose table is different (Junkers Cerapur) does not extend another list.
+
 Open points: the Cerapur and ProLine entries apply to "devices named Cerapur / Proline", which is wider than the models
 in the document; a device with another generation of the same name may show other meanings. A person with such a device
 should check a few codes and, if needed, add a more exact group of devices.

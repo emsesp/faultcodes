@@ -16,6 +16,8 @@ const brand = {
   brand: 'nefit',
   version: new Date().toISOString().slice(0, 10),
   default: 'nl',
+  // the Nefit pack also has the entries of the Buderus list (73 of the 95 codes are the same); an entry of this list wins
+  extends: ['buderus'],
   source: SOURCE,
   license: 'not specified; the texts remain the property of the manufacturer',
   applies: { unbranded_with_boiler: true },

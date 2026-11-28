@@ -110,6 +110,11 @@ export const checkBrand = (name) => {
       problems.push('brand.json: devices is a list of { p: product id, name, type? }');
     }
   }
+  if (brand.extends !== undefined) {
+    if (!Array.isArray(brand.extends) || !brand.extends.every((n) => isText(n) && NAME.test(n) && n !== brand.brand && listBrands().includes(n))) {
+      problems.push('brand.json: extends is a list of other brands that have source files');
+    }
+  }
   checkScopes(brand.scopes, 'brand.json', problems);
   checkApplies(brand.applies, 'brand.json', problems);
   if (!isObject(brand.classes)) problems.push('brand.json: classes must be an object');

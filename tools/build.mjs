@@ -10,6 +10,11 @@
 // brand.json under "scopes". The pack then has "scopes", and the row has the scope id as 8th value (the 7th
 // is "" when there is no flag).
 //
+// A brand can extend other brands ("extends": ["buderus"] in brand.json). Its pack then has the entries of the
+// other lists too, so a user installs ONE file: the entries of the brand itself come first and replace an entry
+// of a base list with the same code and number. The classes and scopes of a base list are named "<base>:<id>" in
+// the pack. A base entry has the language of its own list ("f" when the pack has another language).
+//
 // --check: build in memory and fail if a file in packs/ differs (for CI).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -20,51 +25,91 @@ const check = process.argv.includes('--check');
 let differs = false;
 const index = { format: 1, brands: [] };
 
-export const buildPack = (b, lang) => {
-  const { brand, codes, texts } = b;
-  const def = texts[brand.default];
-  const t = texts[lang];
+const all = new Map(listBrands().map((n) => [n, loadBrand(n)]));
+
+// the brand itself and the lists it extends, in the order of priority; a list is only taken once
+export const chainOf = (name, seen = []) => {
+  if (seen.includes(name)) throw new Error(`"extends" is circular: ${[...seen, name].join(' > ')}`);
+  const b = all.get(name);
+  if (!b) throw new Error(`"extends": the brand "${name}" has no source files`);
+  const out = [name];
+  for (const base of b.brand.extends ?? []) for (const n of chainOf(base, [...seen, name])) if (!out.includes(n)) out.push(n);
+  return out;
+};
+
+export const languagesOf = (name) => {
+  const def = all.get(name).brand.default;
+  const set = new Set(chainOf(name).flatMap((n) => Object.keys(all.get(n).texts)));
+  return [...set].sort((a, c) => (a === def ? -1 : c === def ? 1 : a.localeCompare(c)));
+};
+
+export const buildPack = (name, lang) => {
+  const chain = chainOf(name);
+  const own = all.get(name);
+  const ownDef = own.texts[own.brand.default];
   const classes = {};
-  for (const [id, c] of Object.entries(brand.classes)) {
-    const tx = t?.classes?.[id] ?? def.classes[id];
-    classes[id] = { title: tx.title, meaning: tx.meaning, severity: c.severity };
-  }
-  const rows = codes.map(([id, code, add, cls, scope]) => {
-    const own = t?.codes?.[id];
-    const x = own ?? def.codes[id];
-    const row = [code, add, cls, x.title, x.cause, x.fix];
-    let flag = '';
-    if (lang !== brand.default) {
-      if (!own) flag = 'f';
-      else if (own.machine) flag = 'm';
+  const scopes = {};
+  const rows = [];
+  const taken = new Set();
+  chain.forEach((n, i) => {
+    const b = all.get(n);
+    const def = b.texts[b.brand.default];
+    const t = b.texts[lang];
+    const pre = (id) => (i === 0 ? id : `${n}:${id}`);
+    for (const [id, c] of Object.entries(b.brand.classes)) {
+      const tx = t?.classes?.[id] ?? def.classes[id];
+      classes[pre(id)] = { title: tx.title, meaning: tx.meaning, severity: c.severity };
     }
-    if (flag || scope) row.push(flag);
-    if (scope) row.push(scope);
-    return row;
+    for (const [id, sc] of Object.entries(b.brand.scopes ?? {})) scopes[pre(id)] = sc;
+    for (const [id, code, add, cls, scope] of b.codes) {
+      const key = `${code}|${add}`;
+      // an entry of a base list is replaced by an entry of the brand with the same code and number
+      if (i > 0 && taken.has(key)) continue;
+      const ownText = t?.codes?.[id];
+      const x = ownText ?? def.codes[id];
+      const row = [code, add, pre(cls), x.title, x.cause, x.fix];
+      let flag = '';
+      if (lang !== b.brand.default) {
+        if (!ownText) flag = 'f';
+        else if (ownText.machine) flag = 'm';
+      }
+      if (flag || scope) row.push(flag);
+      if (scope) row.push(pre(scope));
+      rows.push(row);
+    }
+    // keys of this list stop later lists
+    for (const [, code, add] of b.codes) taken.add(`${code}|${add}`);
   });
-  const notice = t?.notice ?? def.notice;
+  const notice = chain.map((n) => all.get(n).texts[lang]?.notice).find((x) => x !== undefined) ?? ownDef.notice;
+  const bases = chain.slice(1);
+  const source = bases.length ? `${own.brand.source}; plus the entries of ${bases.map((n) => `${n}: ${all.get(n).brand.source}`).join('; plus ')}` : own.brand.source;
+  const version = chain.map((n) => all.get(n).brand.version).sort().at(-1);
   return {
     format: 1,
-    brand: brand.brand,
+    brand: own.brand.brand,
     lang,
-    version: brand.version,
-    source: brand.source,
-    license: brand.license,
+    version,
+    source,
+    license: own.brand.license,
     ...(notice !== undefined ? { notice } : {}),
-    ...(brand.applies ? { applies: brand.applies } : {}),
-    ...(brand.scopes && Object.keys(brand.scopes).length ? { scopes: brand.scopes } : {}),
+    ...(own.brand.applies ? { applies: own.brand.applies } : {}),
+    ...(bases.length ? { extends: bases } : {}),
+    ...(Object.keys(scopes).length ? { scopes } : {}),
     classes,
     codes: rows
   };
 };
 
-for (const name of listBrands()) {
-  const b = loadBrand(name);
-  const langs = Object.keys(b.texts).sort((a, c) => (a === b.brand.default ? -1 : c === b.brand.default ? 1 : a.localeCompare(c)));
-  index.brands.push({ brand: b.brand.brand, default: b.brand.default, version: b.brand.version, languages: langs, entries: b.codes.length });
+for (const name of all.keys()) {
+  const langs = languagesOf(name);
+  const b = all.get(name);
+  const def = b.brand.default;
+  let entries = 0;
   for (const lang of langs) {
-    const text = JSON.stringify(buildPack(b, lang));
-    const file = join(PACKS_DIR, `${b.brand.brand}.${lang}.json`);
+    const pack = buildPack(name, lang);
+    if (lang === def) entries = pack.codes.length;
+    const text = JSON.stringify(pack);
+    const file = join(PACKS_DIR, `${name}.${lang}.json`);
     if (check) {
       if (!existsSync(file) || readFileSync(file, 'utf8') !== text) {
         console.log(`differs: ${file}`);
@@ -72,9 +117,18 @@ for (const name of listBrands()) {
       }
     } else {
       writeText(file, text);
-      console.log(`built packs/${b.brand.brand}.${lang}.json (${b.codes.length} entries)`);
+      console.log(`built packs/${name}.${lang}.json (${pack.codes.length} entries)`);
     }
   }
+  const own = Object.keys(b.texts).sort((x, y) => (x === def ? -1 : y === def ? 1 : x.localeCompare(y)));
+  index.brands.push({
+    brand: name,
+    default: def,
+    version: buildPack(name, def).version,
+    languages: own,
+    entries,
+    ...(b.brand.extends?.length ? { extends: b.brand.extends, packLanguages: langs } : {})
+  });
 }
 
 const indexText = `${JSON.stringify(index, null, 2)}\n`;

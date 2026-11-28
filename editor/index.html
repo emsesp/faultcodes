@@ -753,6 +753,10 @@ const viewSettings = () => {
         if (list.length) a.brands = list; else delete a.brands;
         b.applies = a;
       }, false, 'For brands that sell the same devices under another name, as EMS-ESP shows them (for example nefit).'),
+      inp('Also include the codes of these lists (separated by commas)', (b.extends ?? []).join(', '), (v) => {
+        const list = v.split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+        if (list.length) b.extends = list; else delete b.extends;
+      }, false, 'A user installs one file. With this, the codes of the other lists are in it too (for example buderus for nefit); a code of this list wins when both have the same code and number.'),
       inp(`Notice shown with the explanations (${langName(S.lang)})`, t.notice ?? S.texts[def].notice, (v) => { t.notice = v; }, true)),
     h('h2', {}, `Types of messages (${langName(S.lang)})`), h('p', { class: 'hint' }, 'The manufacturer groups its messages into types. The type tells how serious a code is.'), ...types, addType,
     h('h2', { style: 'margin-top:22px' }, 'Groups of devices'), h('p', { class: 'hint' }, 'A group is made when you choose "Only these devices" for a code. Here you can see and change the groups.'), ...(groups.length ? groups : [h('p', { class: 'muted' }, 'No groups yet.')]),
