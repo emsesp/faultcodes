@@ -154,7 +154,7 @@ brands/buderus/
   texts/en.json
 data/devices.json   the devices EMS-ESP recognizes (generated from its device list, used by the editor)
 index.json          the brands and languages (generated, read by the editor)
-packs/              the packs for the Web UI (generated)
+packs/<brand>/      the packs for the Web UI, one folder per manufacturer (generated)
 ```
 
 - **Ids**: every entry has an id (`b-0001`, `b-0002`, ...) that never changes and is never used twice. The texts of
@@ -169,7 +169,7 @@ packs/              the packs for the Web UI (generated)
   the files in the repository are out of date. `node tools/validate.mjs` checks the source files and the packs.
 - **Editor**: `editor/index.html` shows and edits the source files in a browser (see README). One entry per line
   in the files makes a changed text one changed line in a pull request.
-- A one-time conversion from a pack to source files: `node tools/migrate.mjs packs/<brand>.<lang>.json`.
+- A one-time conversion from a pack to source files: `node tools/migrate.mjs packs/<brand>/<brand>.<lang>.json`.
 - **Translations**: `node tools/translate.mjs status` shows how much of every language is translated.
   `export <brand> <lang>` writes the missing texts into files for a translator (a person, a website or an AI
   chat), `import <file>` adds the answers to `texts/<lang>.json`, marked as machine translated unless

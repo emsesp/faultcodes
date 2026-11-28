@@ -180,7 +180,12 @@ if (files.length === 0) {
     if (problems.length) failed = true;
   }
 }
-const packs = files.length ? files : readdirSync(PACKS_DIR).filter((f) => f.endsWith('.json')).map((f) => join(PACKS_DIR, f));
+// one folder per manufacturer: packs/<brand>/<brand>.<lang>.json
+const packs = files.length
+  ? files
+  : readdirSync(PACKS_DIR, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .flatMap((d) => readdirSync(join(PACKS_DIR, d.name)).filter((f) => f.endsWith('.json')).map((f) => join(PACKS_DIR, d.name, f)));
 for (const f of packs) {
   const problems = checkPack(f);
   console.log(`${problems.length ? 'FAIL' : 'ok  '} ${f}`);

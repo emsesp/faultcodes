@@ -1,6 +1,6 @@
-// One-time conversion of a pack file (packs/<brand>.<lang>.json) into the source files of a brand:
+// One-time conversion of a pack file (packs/<brand>/<brand>.<lang>.json) into the source files of a brand:
 //   brands/<brand>/brand.json, codes.json and texts/<lang>.json
-// Usage: node tools/migrate.mjs packs/buderus.de.json
+// Usage: node tools/migrate.mjs packs/buderus/buderus.de.json
 // The entries get the ids <p>-0001, <p>-0002, ... in the order of the pack. An id is never used twice
 // and never changes, so a text of another language always stays attached to its entry.
 import { join } from 'node:path';
@@ -9,7 +9,7 @@ import { BRANDS_DIR, formatBrand, formatCodes, formatTexts, readJson, writeText 
 
 const file = process.argv[2];
 if (!file) {
-  console.error('Usage: node tools/migrate.mjs packs/<brand>.<lang>.json');
+  console.error('Usage: node tools/migrate.mjs packs/<brand>/<brand>.<lang>.json');
   process.exit(1);
 }
 const pack = readJson(file);

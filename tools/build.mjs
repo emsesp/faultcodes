@@ -1,4 +1,4 @@
-// Builds the packs (packs/<brand>.<lang>.json, what the Web UI installs) from the source files in brands/,
+// Builds the packs (packs/<brand>/<brand>.<lang>.json, what the Web UI installs) from the source files in brands/,
 // and index.json (the brands and languages, for the editor). Usage: node tools/build.mjs [--check]
 //
 // A pack has every entry of codes.json. An entry without a text in the language is taken from the default
@@ -109,7 +109,7 @@ for (const name of all.keys()) {
     const pack = buildPack(name, lang);
     if (lang === def) entries = pack.codes.length;
     const text = JSON.stringify(pack);
-    const file = join(PACKS_DIR, `${name}.${lang}.json`);
+    const file = join(PACKS_DIR, name, `${name}.${lang}.json`);
     if (check) {
       if (!existsSync(file) || readFileSync(file, 'utf8') !== text) {
         console.log(`differs: ${file}`);
@@ -117,7 +117,7 @@ for (const name of all.keys()) {
       }
     } else {
       writeText(file, text);
-      console.log(`built packs/${name}.${lang}.json (${pack.codes.length} entries)`);
+      console.log(`built packs/${name}/${name}.${lang}.json (${pack.codes.length} entries)`);
     }
   }
   const own = Object.keys(b.texts).sort((x, y) => (x === def ? -1 : y === def ? 1 : x.localeCompare(y)));
