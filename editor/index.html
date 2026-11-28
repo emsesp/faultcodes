@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fault code editor</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --paper: #fff; --text: #1d1f23; --text-2: #5b6068; --border: #d5d8de;
+    --primary: #1565c0; --primary-soft: #e3effc; --warn: #b26a00; --err: #c62828; --ok: #2e7d32;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417; --paper: #1b1e23; --text: #e8eaed; --text-2: #9aa0a8; --border: #333840;
+      --primary: #64b5f6; --primary-soft: #1d2d40; --warn: #ffb74d; --err: #ef9a9a; --ok: #81c784;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+  header { padding: 10px 16px; background: var(--paper); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  h1 { font-size: 18px; margin: 0 6px 0 0; font-weight: 600; }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  h3 { font-size: 15px; margin: 14px 0 6px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 14px 16px 60px; }
+  button, select, input, textarea { font: inherit; color: inherit; }
+  button { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--primary); }
+  button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  button.big { padding: 11px 20px; font-size: 16px; }
+  button.link { border: 0; background: none; color: var(--primary); padding: 2px 4px; }
+  button:disabled { opacity: .5; cursor: default; }
+  input, select, textarea { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; max-width: 100%; }
+  input[type=text], input:not([type]), input[type=search] { width: 100%; }
+  textarea { width: 100%; min-height: 76px; resize: vertical; font-family: inherit; }
+  label { display: block; font-size: 13px; font-weight: 500; margin: 12px 0 4px; }
+  label.inline { display: flex; align-items: flex-start; gap: 8px; font-weight: 400; font-size: 14px; margin: 6px 0; }
+  label.inline input { width: auto; margin-top: 4px; }
+  .hint { font-size: 13px; color: var(--text-2); margin: 2px 0 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; }
+  .grow { flex: 1; min-width: 150px; }
+  .card { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+  .muted { color: var(--text-2); }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 6px 0 10px; flex-wrap: wrap; }
+  .tabs button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; padding: 9px 16px; font-size: 15px; }
+  .tabs button[aria-selected="true"] { border-bottom-color: var(--primary); color: var(--primary); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: 12px; color: var(--text-2); font-weight: 500; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover, tbody tr:focus { background: var(--primary-soft); outline: none; }
+  td.code { white-space: nowrap; font-family: ui-monospace, Consolas, monospace; font-weight: 600; }
+  .badge { display: inline-block; font-size: 11px; padding: 0 7px; border-radius: 9px; border: 1px solid var(--border); margin-left: 5px; white-space: nowrap; }
+  .badge.missing { color: var(--warn); border-color: var(--warn); }
+  .badge.machine { color: var(--primary); border-color: var(--primary); }
+  .badge.changed { color: var(--ok); border-color: var(--ok); }
+  .sev { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+  .fallback { color: var(--text-2); font-style: italic; }
+  dialog { background: var(--paper); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; width: min(780px, 96vw); max-height: 94vh; overflow: auto; }
+  dialog::backdrop { background: rgba(0, 0, 0, .5); }
+  .ref { background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; padding: 6px 9px; white-space: pre-wrap; color: var(--text-2); font-size: 14px; }
+  .msg { padding: 8px 12px; border-radius: 8px; margin: 8px 0; border: 1px solid var(--border); }
+  .msg.err { color: var(--err); border-color: var(--err); }
+  .msg.ok { color: var(--ok); border-color: var(--ok); }
+  .msg.info { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
+  pre { white-space: pre-wrap; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; max-height: 240px; overflow: auto; }
+  .pager { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+  .picker { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-top: 6px; }
+  .picker .list { max-height: 260px; overflow: auto; margin-top: 6px; }
+  .picker .grp { font-size: 12px; font-weight: 600; color: var(--text-2); margin: 8px 0 2px; text-transform: uppercase; letter-spacing: .04em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+  .chip { font-size: 12px; padding: 1px 8px; border-radius: 10px; background: var(--primary-soft); }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; padding-left: 36px; position: relative; margin: 10px 0; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: #fff; text-align: center; line-height: 26px; font-weight: 600; }
+  details > summary { cursor: pointer; color: var(--primary); margin: 8px 0; }
+</style>
+</head>
+<body>
+<header id="head"><h1>Fault code editor</h1></header>
+<main id="main"></main>
+<dialog id="dlg"></dialog>
+<input id="fileInput" type="file" multiple accept=".json" hidden>
+<!--devices:start-->
+<script type="application/json" id="devices">[{"p":74,"type":"Alert module","name":"EM10"},{"p":64,"type":"Boiler","name":"BK13/BK15, Smartline, GB1*2"},{"p":12,"type":"Boiler","name":"C1200W"},{"p":81,"type":"Boiler","name":"Cascade CM10"},{"p":210,"type":"Boiler","name":"Cascade MC400"},{"p":121,"type":"Boiler","name":"Cascade MCM10"},{"p":167,"type":"Boiler","name":"Cerapur Aero"},{"p":195,"type":"Boiler","name":"Condens 5000i, Greenstar 8000/GC9800IW, GB192i*2"},{"p":95,"type":"Boiler","name":"Condens, Logamax/Logomatic, Cerapur Top, Greenstar, Generic HT3"},{"p":8,"type":"Boiler","name":"CS5800i, CS6800i, WLW176i, WLW186i"},{"p":16,"type":"Boiler","name":"CS5800iG"},{"p":211,"type":"Boiler","name":"EasyControl Adapter"},{"p":206,"type":"Boiler","name":"Ecomline Excellent"},{"p":172,"type":"Boiler","name":"Enviline, Compress 6000AW, Hybrid 3000-7000iAW, SupraEco/Geo 5xx, WLW196i/WSW196i"},{"p":123,"type":"Boiler","name":"GB*72, Trendline, Cerapur, Greenstar Si"},{"p":131,"type":"Boiler","name":"GB212"},{"p":132,"type":"Boiler","name":"GC7000F"},{"p":173,"type":"Boiler","name":"Geo 5xx"},{"p":11,"type":"Boiler","name":"Greenstar 2000"},{"p":154,"type":"Boiler","name":"Greenstar 30Ri Compact"},{"p":219,"type":"Boiler","name":"Greenstar HIU, Logamax kompakt WS170"},{"p":168,"type":"Boiler","name":"Hybrid Heatpump"},{"p":84,"type":"Boiler","name":"Logamax Plus GB022"},{"p":234,"type":"Boiler","name":"Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W"},{"p":208,"type":"Boiler","name":"Logamax Plus, GB192, Condens GC9000, Greenstar ErP"},{"p":203,"type":"Boiler","name":"Logamax U122, Cerapur"},{"p":72,"type":"Boiler","name":"Logano GB1*5, Logamatic MC10"},{"p":133,"type":"Boiler","name":"Logano GB125/KB195i, Logamatic MC110"},{"p":170,"type":"Boiler","name":"Logano GB212"},{"p":122,"type":"Boiler","name":"Proline"},{"p":155,"type":"Boiler","name":"Suprapur-o"},{"p":115,"type":"Boiler","name":"Topline, GB162"},{"p":206,"type":"Connect module","name":"Easy Connect"},{"p":218,"type":"Connect module","name":"M200, RFM200"},{"p":205,"type":"Connect module","name":"Moduline Easy Connect"},{"p":17,"type":"Connect module","name":"MX400"},{"p":171,"type":"Connect module","name":"OpenTherm Converter"},{"p":236,"type":"Connect module","name":"Wireless sensor base"},{"p":238,"type":"Connect module","name":"Wireless sensor base"},{"p":229,"type":"Controller","name":"8700i"},{"p":224,"type":"Controller","name":"9000i"},{"p":230,"type":"Controller","name":"BC Base"},{"p":114,"type":"Controller","name":"BC10"},{"p":190,"type":"Controller","name":"BC10"},{"p":194,"type":"Controller","name":"BC10"},{"p":89,"type":"Controller","name":"BC10, GB142"},{"p":68,"type":"Controller","name":"BC10, RFM20"},{"p":125,"type":"Controller","name":"BC25"},{"p":169,"type":"Controller","name":"BC40"},{"p":81,"type":"Controller","name":"CM10"},{"p":241,"type":"Controller","name":"Condens 5000i"},{"p":152,"type":"Controller","name":"Controller"},{"p":233,"type":"Controller","name":"CV200"},{"p":206,"type":"Controller","name":"Ecomline"},{"p":209,"type":"Controller","name":"ErP"},{"p":84,"type":"Controller","name":"GB022"},{"p":95,"type":"Controller","name":"HT3"},{"p":168,"type":"Controller","name":"Hybrid Heatpump"},{"p":121,"type":"Controller","name":"MCM10"},{"p":240,"type":"Controller","name":"Rego 3000"},{"p":207,"type":"Controller","name":"Sense II/CS200"},{"p":166,"type":"Controller","name":"Suprapur-o"},{"p":243,"type":"Extension module","name":"EM10, EM100"},{"p":220,"type":"Extension module","name":"T1RF"},{"p":252,"type":"Gateway","name":"K30RF, MX300"},{"p":189,"type":"Gateway","name":"KM200, MB LAN 2"},{"p":222,"type":"Gateway","name":"KM300"},{"p":17,"type":"Gateway","name":"MX400"},{"p":16,"type":"Heat pump module","name":"CSH5800iG"},{"p":252,"type":"Heat pump module","name":"HP Module"},{"p":248,"type":"Heat pump module","name":"Hybrid Manager HM200"},{"p":228,"type":"Heat source","name":"AM200"},{"p":100,"type":"Hot water module","name":"IPM"},{"p":102,"type":"Hot water module","name":"IPM2"},{"p":160,"type":"Hot water module","name":"MM100"},{"p":161,"type":"Hot water module","name":"MM200"},{"p":163,"type":"Hot water module","name":"SM100, MS100"},{"p":164,"type":"Hot water module","name":"SM200, MS200"},{"p":248,"type":"Mixer module","name":"HM210"},{"p":100,"type":"Mixer module","name":"IPM"},{"p":102,"type":"Mixer module","name":"IPM2"},{"p":69,"type":"Mixer module","name":"MM10"},{"p":160,"type":"Mixer module","name":"MM100"},{"p":161,"type":"Mixer module","name":"MM200"},{"p":159,"type":"Mixer module","name":"MM50"},{"p":193,"type":"Mixer module","name":"MZ100"},{"p":8,"type":"Mixer module","name":"XCUMixer"},{"p":0,"type":"Other","name":"unknown"},{"p":204,"type":"Pool module","name":"MP100"},{"p":101,"type":"Solar module","name":"ISM1"},{"p":103,"type":"Solar module","name":"ISM2"},{"p":73,"type":"Solar module","name":"SM10"},{"p":163,"type":"Solar module","name":"SM100, MS100"},{"p":164,"type":"Solar module","name":"SM200, MS200"},{"p":162,"type":"Solar module","name":"SM50"},{"p":71,"type":"Switch module","name":"WM10"},{"p":215,"type":"Thermostat","name":"Comfort RF"},{"p":246,"type":"Thermostat","name":"Comfort+2RF"},{"p":10,"type":"Thermostat","name":"CR11"},{"p":216,"type":"Thermostat","name":"CRF200S"},{"p":203,"type":"Thermostat","name":"EasyControl, CT200"},{"p":66,"type":"Thermostat","name":"ES72, RC20"},{"p":113,"type":"Thermostat","name":"ES72, RC20"},{"p":76,"type":"Thermostat","name":"ES73"},{"p":156,"type":"Thermostat","name":"ES79"},{"p":109,"type":"Thermostat","name":"FB10"},{"p":110,"type":"Thermostat","name":"FB100"},{"p":111,"type":"Thermostat","name":"FR10"},{"p":107,"type":"Thermostat","name":"FR100"},{"p":108,"type":"Thermostat","name":"FR110"},{"p":191,"type":"Thermostat","name":"FR120"},{"p":147,"type":"Thermostat","name":"FR50"},{"p":105,"type":"Thermostat","name":"FW100"},{"p":192,"type":"Thermostat","name":"FW120"},{"p":106,"type":"Thermostat","name":"FW200"},{"p":116,"type":"Thermostat","name":"FW500"},{"p":202,"type":"Thermostat","name":"Logamatic TC100, Moduline Easy"},{"p":80,"type":"Thermostat","name":"Moduline 200"},{"p":78,"type":"Thermostat","name":"Moduline 400"},{"p":65,"type":"Thermostat","name":"RC10"},{"p":79,"type":"Thermostat","name":"RC10, Moduline 100"},{"p":90,"type":"Thermostat","name":"RC10, Moduline 100"},{"p":165,"type":"Thermostat","name":"RC100, CR10, Moduline 1000/1010"},{"p":200,"type":"Thermostat","name":"RC100H, CR10H"},{"p":157,"type":"Thermostat","name":"RC120"},{"p":249,"type":"Thermostat","name":"RC120RF, TR120RF, CR20RF"},{"p":77,"type":"Thermostat","name":"RC20, Moduline 300"},{"p":157,"type":"Thermostat","name":"RC200, CW100, CR120, CR50"},{"p":93,"type":"Thermostat","name":"RC20RF"},{"p":151,"type":"Thermostat","name":"RC25"},{"p":158,"type":"Thermostat","name":"RC3*0, Moduline 3000/1010H, CW400, Sense II, HPC410"},{"p":67,"type":"Thermostat","name":"RC30"},{"p":86,"type":"Thermostat","name":"RC35"},{"p":172,"type":"Thermostat","name":"Rego 2000/3000"},{"p":253,"type":"Thermostat","name":"Rego 3000, UI800, Logamatic BC400"},{"p":94,"type":"Thermostat","name":"RFM20 Remote"},{"p":3,"type":"Thermostat","name":"RT800, RC220"},{"p":4,"type":"Thermostat","name":"UI800, BC400"},{"p":231,"type":"Ventilation","name":"HRV176, HRV156, 5000c, MV200"}]</script>
+<!--devices:end-->
+
+<script type="module">
+// ================= helpers =================
+const $ = (id) => document.getElementById(id);
+const h = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, '');
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) e.append(c instanceof Node ? c : document.createTextNode(String(c ?? '')));
+  return e;
+};
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const sortNum = (a, b) => a - b;
+const NAME = /^[a-z0-9-]{1,24}$/;
+const DEFAULT_REPO = 'beabel/EMS-ESP-faultcodes';
+const DEFAULT_LICENSE = 'not specified; the texts remain the property of the manufacturer';
+const DEFAULT_NOTICE = 'No guarantee that the explanations are correct or complete: codes and remedies can change between product generations and software versions. Use at your own risk and follow the documentation of your product and a qualified installer.';
+const SEV = {
+  info: ['Information', 'Only a message, no problem', 'var(--ok)'],
+  service: ['Service needed', 'Maintenance or service is due', 'var(--primary)'],
+  warn: ['Warning', 'Still works, but needs attention', 'var(--warn)'],
+  error: ['Fault', 'The device may stop working', 'var(--err)'],
+  unknown: ['Not sure', 'Does not fit the others', 'var(--text-2)']
+};
+const LANGS = { de: 'German', en: 'English', nl: 'Dutch', fr: 'French', it: 'Italian', es: 'Spanish', pt: 'Portuguese', pl: 'Polish', cs: 'Czech', sk: 'Slovak', hu: 'Hungarian', sv: 'Swedish', no: 'Norwegian', da: 'Danish', tr: 'Turkish', ru: 'Russian', zh: 'Chinese' };
+const langName = (l) => (LANGS[l] ? `${LANGS[l]} (${l})` : l);
+const sevName = (s) => (SEV[s] ?? SEV.unknown)[0];
+const firstLine = (t) => String(t ?? '').split('\n')[0];
+const today = () => new Date().toISOString().slice(0, 10);
+const status = (t, kind = '') => { const e = $('status'); if (e) { e.textContent = t; e.style.color = kind === 'err' ? 'var(--err)' : ''; } };
+
+// ================= the file formats (same as tools/lib.mjs) =================
+const fmtCodes = (rows) => `[\n${rows.map((r) => `  ${JSON.stringify(r)}`).join(',\n')}\n]\n`;
+const fmtBrand = (b) => {
+  const { classes, scopes, devices, ...rest } = b;
+  const head = JSON.stringify(rest, null, 2).slice(0, -2);
+  const obj = (name, o) => `  "${name}": {\n${Object.entries(o).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n  }`;
+  const parts = [head];
+  if (devices?.length) parts.push(`  "devices": [\n${devices.map((d) => `    ${JSON.stringify(d)}`).join(',\n')}\n  ]`);
+  if (scopes && Object.keys(scopes).length) parts.push(obj('scopes', scopes));
+  parts.push(obj('classes', classes));
+  return `${parts.join(',\n')}\n}\n`;
+};
+const fmtTexts = (t, order) => {
+  const lines = [`  "lang": ${JSON.stringify(t.lang)}`];
+  if (t.notice !== undefined) lines.push(`  "notice": ${JSON.stringify(t.notice)}`);
+  const cls = Object.entries(t.classes ?? {}).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`);
+  lines.push(`  "classes": {\n${cls.join(',\n')}\n  }`);
+  const ids = [...order.filter((id) => t.codes?.[id]), ...Object.keys(t.codes ?? {}).filter((id) => !order.includes(id))];
+  const codes = ids.map((id) => `    ${JSON.stringify(id)}: ${JSON.stringify(t.codes[id])}`);
+  lines.push(`  "codes": {\n${codes.join(',\n')}\n  }`);
+  return `{\n${lines.join(',\n')}\n}\n`;
+};
+
+// ================= state =================
+// S: { name, brand, codes, texts, orig, lang, tab, filter, page, brands, send, gh }
+let S = null;
+const io = { kind: '', dir: null, brandsDir: null };
+const catalog = (() => { try { return JSON.parse($('devices').textContent); } catch { return []; } })();
+
+const serialize = (st = S) => {
+  if (!st?.brand?.classes) return {};
+  const order = st.codes.map((r) => r[0]);
+  const files = { 'brand.json': fmtBrand(st.brand), 'codes.json': fmtCodes(st.codes) };
+  for (const [l, t] of Object.entries(st.texts)) files[`texts/${l}.json`] = fmtTexts(t, order);
+  return files;
+};
+const dirtyFiles = () => {
+  if (!S) return [];
+  const now = serialize();
+  const was = serialize(S.orig);
+  return Object.keys(now).filter((f) => now[f] !== was[f]);
+};
+const origIndex = () => new Map((S.orig.codes ?? []).map((r) => [r[0], r]));
+const textOf = (id, lang = S.lang) => S.texts[lang]?.codes?.[id];
+const defText = (id) => S.texts[S.brand.default]?.codes?.[id];
+const shown = (id) => textOf(id) ?? defText(id);
+
+// devices: the ones EMS-ESP knows, and those people added for this brand
+const allDevices = () => [...catalog, ...(S?.brand.devices ?? []).map((d) => ({ p: d.p, type: d.type || 'Other', name: d.name, extra: true }))];
+const deviceName = (p) => allDevices().find((d) => d.p === p)?.name ?? `product id ${p}`;
+
+// ---- drafts: what you did stays in this browser until you send it ----
+const draftKey = (n) => `fault-editor-draft:${n}`;
+const saveDraft = () => {
+  try {
+    if (!S?.brand?.classes) return;
+    if (dirtyFiles().length) localStorage.setItem(draftKey(S.name), JSON.stringify({ t: Date.now(), brand: S.brand, codes: S.codes, texts: S.texts }));
+    else localStorage.removeItem(draftKey(S.name));
+  } catch { /* storage not available */ }
+};
+const readDraft = (name) => { try { return JSON.parse(localStorage.getItem(draftKey(name)) ?? 'null'); } catch { return null; } };
+window.addEventListener('beforeunload', (e) => { if (S && dirtyFiles().length) { e.preventDefault(); e.returnValue = ''; } });
+
+// ================= loading =================
+const startBrand = (name, brand, codes, texts, orig) => {
+  const def = brand.default;
+  if (!texts[def]) throw new Error(`The texts of the original language "${def}" are missing`);
+  S = { name, brand, codes, texts, orig: orig ?? clone({ name, brand, codes, texts }), lang: def, tab: 'codes', filter: { q: '', cls: '', mode: 'all' }, page: 0, send: { source: '', rights: false }, brands: S?.brands ?? [name], gh: S?.gh };
+  if (!S.brands.includes(name)) S.brands.push(name);
+  const d = readDraft(name);
+  S.draft = d && JSON.stringify([d.brand, d.codes, d.texts]) !== JSON.stringify([brand, codes, texts]) ? d : null;
+  renderAll();
+};
+const fetchJson = async (url) => {
+  const r = await fetch(url, { cache: 'no-store' });
+  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+  return r.json();
+};
+const loadFromBase = async (base, brandName) => {
+  const index = await fetchJson(`${base}index.json`);
+  const info = index.brands.find((b) => b.brand === brandName) ?? index.brands[0];
+  const dir = `${base}brands/${info.brand}/`;
+  const [brand, codes] = await Promise.all([fetchJson(`${dir}brand.json`), fetchJson(`${dir}codes.json`)]);
+  const texts = {};
+  await Promise.all(info.languages.map(async (l) => { texts[l] = await fetchJson(`${dir}texts/${l}.json`); }));
+  io.kind = 'http';
+  const gh = S?.gh;
+  startBrand(info.brand, brand, codes, texts);
+  S.brands = index.brands.map((b) => b.brand);
+  S.base = base;
+  S.gh = gh;
+  renderAll();
+};
+const loadGithub = async () => {
+  const repo = ($('ghRepo')?.value ?? DEFAULT_REPO).trim();
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return status('Write the repository like owner/name', 'err');
+  const branch = ($('ghBranch')?.value ?? 'main').trim() || 'main';
+  status('Loading…');
+  try {
+    await loadFromBase(`https://raw.githubusercontent.com/${repo}/${encodeURIComponent(branch)}/`);
+    S.gh = { repo, branch };
+    status('');
+  } catch (e) { status(`Could not load: ${e.message}`, 'err'); }
+};
+const readJsonFile = async (dir, name) => JSON.parse(await (await dir.getFileHandle(name)).getFile().then((f) => f.text()));
+const loadFolderBrand = async (dir, name) => {
+  const [brand, codes] = [await readJsonFile(dir, 'brand.json'), await readJsonFile(dir, 'codes.json')];
+  const texts = {};
+  const td = await dir.getDirectoryHandle('texts');
+  for await (const [fname, handle] of td.entries()) {
+    if (handle.kind === 'file' && fname.endsWith('.json')) texts[fname.slice(0, -5)] = JSON.parse(await (await handle.getFile()).text());
+  }
+  io.kind = 'folder';
+  io.dir = dir;
+  startBrand(name, brand, codes, texts);
+};
+const openFolder = async () => {
+  if (!window.showDirectoryPicker) return status('This browser cannot open folders. Use Chrome or Edge, or open the lists from GitHub.', 'err');
+  try {
+    const root = await window.showDirectoryPicker({ mode: 'readwrite' });
+    let brandsDir = null;
+    try { brandsDir = await root.getDirectoryHandle('brands'); } catch { /* maybe the folder of one brand */ }
+    if (brandsDir) {
+      const names = [];
+      for await (const [n, hd] of brandsDir.entries()) if (hd.kind === 'directory') names.push(n);
+      if (!names.length) throw new Error('There is no manufacturer in the folder brands');
+      io.brandsDir = brandsDir;
+      await loadFolderBrand(await brandsDir.getDirectoryHandle(names[0]), names[0]);
+      S.brands = names;
+    } else {
+      io.brandsDir = null;
+      await loadFolderBrand(root, root.name);
+      S.brands = [root.name];
+    }
+    renderAll();
+  } catch (e) { if (e.name !== 'AbortError') status(e.message, 'err'); }
+};
+$('fileInput').onchange = async (ev) => {
+  try {
+    let brand, codes;
+    const texts = {};
+    for (const f of ev.target.files) {
+      const j = JSON.parse(await f.text());
+      if (f.name === 'brand.json') brand = j;
+      else if (f.name === 'codes.json') codes = j;
+      else if (j && typeof j.lang === 'string') texts[j.lang] = j;
+      else throw new Error(`${f.name} is not a file of the lists`);
+    }
+    if (!brand || !codes) throw new Error('brand.json and codes.json are needed');
+    io.kind = 'files';
+    startBrand(brand.brand, brand, codes, texts);
+  } catch (e) { status(e.message, 'err'); }
+  ev.target.value = '';
+};
+
+// ================= a new manufacturer, a new language =================
+const classTexts = (lang) => (lang === 'de'
+  ? { info: ['Information', 'Eine Meldung, keine Störung.'], service: ['Serviceanzeige', 'Wartung oder Service ist fällig.'], warn: ['Warnung', 'Das Gerät läuft weiter, aber etwas braucht Aufmerksamkeit.'], error: ['Störung', 'Das Gerät kann ausfallen. Die Ursache prüfen.'] }
+  : { info: ['Information', 'A message, not a fault.'], service: ['Service needed', 'Maintenance or service is due.'], warn: ['Warning', 'The device keeps working, but something needs attention.'], error: ['Fault', 'The device may stop working. Check the cause.'] });
+const openNewBrand = () => {
+  const dlg = $('dlg');
+  const msg = h('div');
+  const nameIn = h('input', { placeholder: 'for example Junkers', 'aria-label': 'Manufacturer' });
+  const lang = h('select', { 'aria-label': 'Language' }, ...Object.entries(LANGS).map(([k, v]) => h('option', { value: k }, `${v} (${k})`)));
+  const src = h('input', { placeholder: 'Title and edition of the document, for example "Wartungsanleitung Cerapur, 2017"', 'aria-label': 'Source' });
+  const create = () => {
+    const key = nameIn.value.trim().toLowerCase();
+    if (!NAME.test(key)) return msg.replaceChildren(h('div', { class: 'msg err' }, 'The name is one word of letters and digits, as EMS-ESP shows the brand of the device (for example junkers).'));
+    if (S?.brands?.includes(key)) return msg.replaceChildren(h('div', { class: 'msg err' }, 'This manufacturer exists already. Choose it in the list at the top.'));
+    if (S && dirtyFiles().length && !confirm('Leave the list you are working on? Your changes are kept as a draft in this browser.')) return;
+    const l = lang.value;
+    const ct = classTexts(l);
+    const brand = { brand: key, version: today(), default: l, source: src.value.trim() || "the manufacturer's documentation", license: DEFAULT_LICENSE, classes: Object.fromEntries(Object.keys(ct).map((k) => [k, { severity: k }])) };
+    const texts = { [l]: { lang: l, notice: DEFAULT_NOTICE, classes: Object.fromEntries(Object.entries(ct).map(([k, v]) => [k, { title: v[0], meaning: v[1] }])), codes: {} } };
+    const brands = S?.brands ?? [];
+    io.kind = io.kind || 'files';
+    startBrand(key, brand, [], texts, { name: key, brand: {}, codes: [], texts: {} });
+    S.brands = [...new Set([...brands, key])];
+    S.isNew = true;
+    dlg.close();
+    renderAll();
+  };
+  dlg.replaceChildren(h('h2', {}, 'Start a list for a new manufacturer'),
+    h('p', { class: 'hint' }, 'Use this when your manufacturer is not in the list at the top yet.'),
+    h('label', {}, 'Manufacturer, as EMS-ESP shows it on the Devices page'), nameIn,
+    h('label', {}, "Language of the manufacturer's document"), lang,
+    h('p', { class: 'hint' }, 'You enter the texts in this language. Other languages can be added later.'),
+    h('label', {}, 'Where do the texts come from?'), src, msg,
+    h('div', { class: 'row', style: 'margin-top:14px' }, h('button', { class: 'primary', onclick: create }, 'Create the list'), h('button', { onclick: () => dlg.close() }, 'Cancel')));
+  dlg.showModal();
+};
+const openAddLang = () => {
+  const dlg = $('dlg');
+  const have = Object.keys(S.texts);
+  const sel = h('select', { 'aria-label': 'Language' }, ...Object.entries(LANGS).filter(([k]) => !have.includes(k)).map(([k, v]) => h('option', { value: k }, `${v} (${k})`)), h('option', { value: '' }, 'Another language…'));
+  const other = h('input', { placeholder: 'language code, for example ro', 'aria-label': 'Language code' });
+  sel.onchange = () => { other.hidden = sel.value !== ''; };
+  other.hidden = sel.value !== '';
+  dlg.replaceChildren(h('h2', {}, 'Add a language'),
+    h('p', { class: 'hint' }, 'All codes appear in the new language at once, with the original text. You translate what you can; the rest stays in the original language until someone translates it.'),
+    sel, other,
+    h('div', { class: 'row', style: 'margin-top:14px' }, h('button', { class: 'primary', onclick: () => {
+      const l = (sel.value || other.value).trim().toLowerCase();
+      if (!NAME.test(l)) return status('Language code: letters and digits only', 'err');
+      S.texts[l] = { lang: l, classes: {}, codes: {} };
+      S.lang = l;
+      dlg.close();
+      renderAll();
+    } }, 'Add'), h('button', { onclick: () => dlg.close() }, 'Cancel')));
+  dlg.showModal();
+};
+
+// ================= screens =================
+const renderAll = () => {
+  if (S) saveDraft();
+  renderHead();
+  $('main').replaceChildren(S ? renderApp() : renderHome());
+};
+
+const renderHead = () => {
+  const head = $('head');
+  const kids = [h('h1', {}, 'Fault code editor')];
+  if (S) {
+    const brandSel = h('select', { 'aria-label': 'Manufacturer', onchange: async (e) => {
+      const name = e.target.value;
+      if (dirtyFiles().length && !confirm('Leave this list? Your changes stay in this browser as a draft.')) { e.target.value = S.name; return; }
+      const keep = S.brands;
+      try {
+        if (io.kind === 'folder' && io.brandsDir) { await loadFolderBrand(await io.brandsDir.getDirectoryHandle(name), name); S.brands = keep; renderAll(); }
+        else if (io.kind === 'http') { await loadFromBase(S.base, name); }
+      } catch (err) { status(err.message, 'err'); }
+    } }, ...S.brands.map((b) => h('option', { value: b, selected: b === S.name }, b)));
+    const langSel = h('select', { 'aria-label': 'Language you edit', onchange: (e) => { S.lang = e.target.value; S.page = 0; renderAll(); } },
+      ...Object.keys(S.texts).map((l) => h('option', { value: l, selected: l === S.lang }, `${langName(l)}${l === S.brand.default ? ' – original' : ''}`)));
+    kids.push(h('span', {}, h('span', { class: 'muted' }, 'Manufacturer '), brandSel), h('span', {}, h('span', { class: 'muted' }, 'You edit '), langSel),
+      h('button', { onclick: openAddLang }, 'Add language'), h('button', { onclick: openNewBrand }, 'New manufacturer'));
+  }
+  kids.push(h('span', { id: 'status', class: 'muted' }));
+  head.replaceChildren(...kids);
+};
+
+const renderHome = () => h('div', {},
+  h('div', { class: 'card' },
+    h('h2', {}, 'Help to improve the fault code lists'),
+    h('p', {}, 'The lists explain what a code on the display of your heating system means, what may cause it, and what to do. Anyone can add a missing code, fix a text or translate. You do not need to program anything.'),
+    h('ol', { class: 'steps' },
+      h('li', {}, h('b', {}, 'Open a list.'), ' Look for your code, or add a new one.'),
+      h('li', {}, h('b', {}, 'Choose the devices'), ' the code is for, from a list.'),
+      h('li', {}, h('b', {}, 'Send your changes'), ' to the people who look after the lists. They check them before they are used.')),
+    h('div', { class: 'row' },
+      h('button', { class: 'primary big', onclick: loadGithub }, 'Open the lists'),
+      h('button', { class: 'big', onclick: openNewBrand }, 'Start a list for a new manufacturer'))),
+  h('details', { class: 'card' }, h('summary', {}, 'Other ways to open the lists'),
+    h('p', { class: 'hint' }, 'Normally you do not need this.'),
+    h('div', { class: 'row' },
+      h('div', { class: 'grow' }, h('label', {}, 'Repository on GitHub'), h('input', { id: 'ghRepo', value: DEFAULT_REPO })),
+      h('div', {}, h('label', {}, 'Branch'), h('input', { id: 'ghBranch', value: 'main', size: 8 }))),
+    h('div', { class: 'row', style: 'margin-top:10px' },
+      h('button', { onclick: openFolder }, 'Open a folder on this computer'),
+      h('button', { onclick: () => $('fileInput').click() }, 'Choose files'))),
+  h('p', { class: 'muted' }, 'Nothing is sent anywhere until you decide to send your changes. Only add texts you may share: from the display or the manual of your own device.'));
+
+const TABS = [['codes', 'Codes'], ['settings', 'Settings'], ['send', 'Send']];
+const renderApp = () => {
+  const n = dirtyFiles().length;
+  const tabs = h('div', { class: 'tabs', role: 'tablist' }, ...TABS.map(([id, t]) => h('button', { role: 'tab', 'aria-selected': String(S.tab === id), onclick: () => { S.tab = id; renderAll(); } }, id === 'send' && n ? `${t} (${changeCount()})` : t)));
+  const view = { codes: viewCodes, settings: viewSettings, send: viewSend }[S.tab]();
+  const draft = S.draft ? h('div', { class: 'msg info' }, `You have changes from ${new Date(S.draft.t).toLocaleString()} that were not sent. `,
+    h('button', { onclick: () => { S.brand = S.draft.brand; S.codes = S.draft.codes; S.texts = S.draft.texts; S.draft = null; renderAll(); } }, 'Continue with them'),
+    ' ', h('button', { onclick: () => { try { localStorage.removeItem(draftKey(S.name)); } catch { /* */ } S.draft = null; renderAll(); } }, 'Forget them')) : '';
+  return h('div', {}, draft, tabs, view);
+};
+
+// ================= codes =================
+const PAGE = 50;
+const changedEntryIds = () => {
+  const out = new Set();
+  const oc = origIndex();
+  for (const r of S.codes) {
+    const o = oc.get(r[0]);
+    if (!o || JSON.stringify(o) !== JSON.stringify(r)) out.add(r[0]);
+  }
+  for (const [l, t] of Object.entries(S.texts)) {
+    const ot = S.orig.texts?.[l]?.codes ?? {};
+    for (const [id, x] of Object.entries(t.codes ?? {})) if (JSON.stringify(ot[id]) !== JSON.stringify(x)) out.add(id);
+    for (const id of Object.keys(ot)) if (!t.codes?.[id]) out.add(id);
+  }
+  for (const id of oc.keys()) if (!S.codes.some((r) => r[0] === id)) out.add(id);
+  return [...out];
+};
+const changeCount = () => changedEntryIds().length;
+
+const filteredRows = () => {
+  const f = S.filter;
+  const q = f.q.trim().toLowerCase();
+  const changed = new Set(changedEntryIds());
+  return S.codes.filter((r) => {
+    const [id, code, add, cls] = r;
+    if (f.cls && cls !== f.cls) return false;
+    const own = textOf(id);
+    if (f.mode === 'missing' && own) return false;
+    if (f.mode === 'machine' && !own?.machine) return false;
+    if (f.mode === 'changed' && !changed.has(id)) return false;
+    if (q) {
+      const x = shown(id) ?? {};
+      const hay = `${code} ${add ?? ''} ${code}(${add ?? ''}) ${x.title ?? ''} ${x.cause ?? ''} ${x.fix ?? ''}`.toLowerCase();
+      if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
+    }
+    return true;
+  });
+};
+const sevOfClass = (c) => S.brand.classes[c]?.severity ?? 'unknown';
+const sevDot = (c) => h('span', { class: 'sev', title: sevName(sevOfClass(c)), style: `background:${(SEV[sevOfClass(c)] ?? SEV.unknown)[2]}` });
+
+const viewCodes = () => {
+  const f = S.filter;
+  const defLang = S.lang === S.brand.default;
+  const changed = new Set(changedEntryIds());
+  const search = h('input', { type: 'search', placeholder: 'Search a code (H08, A11 3073) or a word', value: f.q, 'aria-label': 'Search',
+    oninput: (e) => { f.q = e.target.value; S.page = 0; refreshList(); } });
+  const typeSel = h('select', { 'aria-label': 'Type', onchange: (e) => { f.cls = e.target.value; S.page = 0; renderAll(); } },
+    h('option', { value: '' }, 'All types'), ...Object.keys(S.brand.classes).map((c) => h('option', { value: c, selected: c === f.cls }, `${sevName(sevOfClass(c))} – ${firstLine(S.texts[S.brand.default]?.classes?.[c]?.title ?? c)}`)));
+  const modeSel = h('select', { 'aria-label': 'Show', onchange: (e) => { f.mode = e.target.value; S.page = 0; renderAll(); } },
+    ...[['all', 'Show all codes'], ...(defLang ? [] : [['missing', `Not yet in ${langName(S.lang)}`], ['machine', 'Machine translated, not checked']]), ['changed', 'Changed by me']]
+      .map(([v, t]) => h('option', { value: v, selected: v === f.mode }, t)));
+  const list = h('div');
+  const refreshList = () => list.replaceChildren(...buildList());
+  const buildList = () => {
+    const all = filteredRows();
+    const np = Math.max(1, Math.ceil(all.length / PAGE));
+    S.page = Math.min(S.page, np - 1);
+    const slice = all.slice(S.page * PAGE, S.page * PAGE + PAGE);
+    const table = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Code'), h('th', {}, 'Number'), h('th', {}, 'Type'), h('th', {}, `What it says (${S.lang})`))),
+      h('tbody', {}, slice.map((r) => {
+        const own = textOf(r[0]);
+        const x = own ?? defText(r[0]) ?? {};
+        return h('tr', { tabindex: 0, onclick: () => openEntry(r[0]), onkeydown: (e) => { if (e.key === 'Enter') openEntry(r[0]); } },
+          h('td', { class: 'code' }, r[1]), h('td', {}, r[2] ?? ''), h('td', {}, sevDot(r[3]), sevName(sevOfClass(r[3]))),
+          h('td', {}, h('span', { class: own ? '' : 'fallback' }, firstLine(x.title)),
+            !own && !defLang ? h('span', { class: 'badge missing' }, 'not translated') : '',
+            own?.machine ? h('span', { class: 'badge machine' }, 'machine') : '',
+            r[4] ? h('span', { class: 'badge' }, S.brand.scopes?.[r[4]]?.name ?? r[4]) : '',
+            changed.has(r[0]) ? h('span', { class: 'badge changed' }, 'changed') : ''));
+      })));
+    const pager = h('div', { class: 'pager' },
+      h('button', { disabled: S.page === 0, onclick: () => { S.page--; refreshList(); } }, '‹'),
+      h('span', { class: 'muted' }, `${all.length} codes, page ${S.page + 1} of ${np}`),
+      h('button', { disabled: S.page >= np - 1, onclick: () => { S.page++; refreshList(); } }, '›'));
+    return [pager, all.length ? table : h('p', { class: 'muted' }, S.codes.length ? 'Nothing found. Is your code missing? Add it with the button above.' : 'No codes yet. Add the first one with the button above.')];
+  };
+  refreshList();
+  return h('div', {}, h('div', { class: 'card' }, h('div', { class: 'row' }, h('div', { class: 'grow' }, search), typeSel, modeSel, h('button', { class: 'primary', onclick: () => openEntry(null) }, 'Add a code'))), list);
+};
+
+const nextId = () => {
+  const prefix = S.codes[0]?.[0].split('-')[0] ?? S.brand.brand.slice(0, 1);
+  const used = [...S.codes.map((r) => r[0]), ...(S.orig.codes ?? []).map((r) => r[0])];
+  let n = 0;
+  for (const id of used) { const m = /-(\d+)$/.exec(id); if (m) n = Math.max(n, Number(m[1])); }
+  return `${prefix}-${String(n + 1).padStart(4, '0')}`;
+};
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 20) || 'group';
+const autoGroupName = (ids) => {
+  const n = deviceName(ids[0]);
+  const first = ids.length === 1 ? n : n.split(',')[0].trim();
+  return `${first.length > 30 ? `${first.slice(0, 29).trim()}…` : first}${ids.length > 1 ? ` and ${ids.length - 1} more` : ''}`;
+};
+// the group of devices (scope) for a selection: reuse the same one, or make a new one
+const scopeFor = (ids, name, current) => {
+  const scopes = (S.brand.scopes ??= {});
+  const same = (a) => a.length === ids.length && [...a].sort(sortNum).every((x, i) => x === ids[i]);
+  if (current && scopes[current]?.products && same(scopes[current].products)) return current;
+  for (const [id, sc] of Object.entries(scopes)) if (sc.products && same(sc.products)) return id;
+  const nm = name || autoGroupName(ids);
+  let id = slug(nm);
+  for (let i = 2; scopes[id]; i++) id = `${slug(nm)}-${i}`;
+  scopes[id] = { name: nm, products: ids };
+  return id;
+};
+
+// ---- choose devices from a list; add one that is missing ----
+const devicePicker = (selected, onChange) => {
+  const root = h('div', { class: 'picker' });
+  let q = '';
+  const render = () => {
+    const devs = allDevices();
+    const groups = new Map();
+    for (const d of devs) {
+      if (q && !`${d.name} ${d.p} ${d.type}`.toLowerCase().includes(q)) continue;
+      if (!groups.has(d.type)) groups.set(d.type, []);
+      groups.get(d.type).push(d);
+    }
+    const reuse = Object.entries(S.brand.scopes ?? {}).filter(([, sc]) => sc.products?.length);
+    const kinds = [...new Set(catalog.map((d) => d.type))].filter((t) => t !== 'Other');
+    const types = ['Boiler', 'Thermostat', ...kinds.filter((t) => t !== 'Boiler' && t !== 'Thermostat').sort(), 'Other'];
+    const nameIn = h('input', { placeholder: 'Name of the device', 'aria-label': 'Name of the device' });
+    const idIn = h('input', { placeholder: 'Product id', size: 8, inputmode: 'numeric', 'aria-label': 'Product id' });
+    const typeIn = h('select', { 'aria-label': 'Kind of device' }, ...types.map((t) => h('option', { value: t }, t)));
+    const addMsg = h('div');
+    const search = h('input', { type: 'search', placeholder: 'Search a device, for example Cerapur', value: q, 'aria-label': 'Search a device' });
+    const countText = () => (selected.size ? `${selected.size} selected` : 'None selected yet');
+    const count = h('span', { class: 'muted' }, countText());
+    const list = h('div', { class: 'list' });
+    const fill = () => {
+      const next = [];
+      let any = false;
+      for (const [type, ds] of [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+        next.push(h('div', { class: 'grp' }, type));
+        for (const d of ds) {
+          any = true;
+          next.push(h('label', { class: 'inline' }, h('input', { type: 'checkbox', checked: selected.has(d.p), onchange: (e) => { if (e.target.checked) selected.add(d.p); else selected.delete(d.p); onChange(); count.textContent = countText(); } }), `${d.name} `, h('span', { class: 'muted' }, `(id ${d.p})`), d.extra ? h('span', { class: 'badge' }, 'added') : ''));
+        }
+      }
+      list.replaceChildren(...(any ? next : [h('p', { class: 'muted' }, 'No device found. You can add it below.')]));
+    };
+    search.addEventListener('input', () => { q = search.value.trim().toLowerCase(); render(); const s = root.querySelector('input[type=search]'); s?.focus(); s?.setSelectionRange(q.length, q.length); });
+    root.replaceChildren(
+      h('div', { class: 'row' }, h('div', { class: 'grow' }, search), count),
+      reuse.length ? h('div', {}, h('label', {}, 'Or use a group that exists already'), h('select', { 'aria-label': 'Group', onchange: (e) => { const sc = S.brand.scopes[e.target.value]; if (sc) { selected.clear(); sc.products.forEach((p) => selected.add(p)); onChange(); render(); } } }, h('option', { value: '' }, 'Choose a group…'), ...reuse.map(([id, sc]) => h('option', { value: id }, sc.name)))) : '',
+      list,
+      h('details', {}, h('summary', {}, 'A device is missing in the list?'),
+        h('p', { class: 'hint' }, 'EMS-ESP shows the name and the product id of every device on its Devices page. Add them here and the device stays in the list.'),
+        h('div', { class: 'row' }, h('div', { class: 'grow' }, nameIn), idIn, typeIn, h('button', { onclick: () => {
+          const p = Number(idIn.value.trim());
+          if (!nameIn.value.trim() || idIn.value.trim() === '' || !Number.isInteger(p) || p < 0) return addMsg.replaceChildren(h('div', { class: 'msg err' }, 'Write the name and the product id (a number).'));
+          (S.brand.devices ??= []).push({ p, name: nameIn.value.trim(), type: typeIn.value });
+          selected.add(p);
+          onChange();
+          render();
+        } }, 'Add')), addMsg));
+    fill();
+  };
+  render();
+  return root;
+};
+
+// ---- add or change one code ----
+const openEntry = (id) => {
+  const dlg = $('dlg');
+  const isNew = id === null;
+  const def = S.brand.default;
+  const row = isNew ? [nextId(), '', null, '', ''] : S.codes.find((r) => r[0] === id);
+  const curScope = row[4] ?? '';
+  const sel = new Set(S.brand.scopes?.[curScope]?.products ?? []);
+  let all = !curScope;
+  let groupName = S.brand.scopes?.[curScope]?.name ?? '';
+  const editLangs = isNew ? [...new Set([def, S.lang])] : [S.lang];
+  const msg = h('div');
+  const code = h('input', { value: row[1], size: 10, 'aria-label': 'Code' });
+  const add = h('input', { value: row[2] ?? '', size: 8, inputmode: 'numeric', 'aria-label': 'Number after the code' });
+  const cls = h('select', { 'aria-label': 'Type' }, ...(isNew ? [h('option', { value: '' }, 'Choose how serious it is…')] : []), ...Object.keys(S.brand.classes).map((c) => h('option', { value: c, selected: c === row[3] }, `${sevName(sevOfClass(c))} – ${firstLine(S.texts[def]?.classes?.[c]?.title ?? c)}`)));
+  const typeHint = h('p', { class: 'hint' });
+  const showHint = () => { typeHint.textContent = cls.value ? (SEV[sevOfClass(cls.value)] ?? SEV.unknown)[1] : 'Not sure? Choose the type whose description fits best.'; };
+  cls.onchange = showHint;
+  showHint();
+  const pickerBox = h('div');
+  const summary = h('p', { class: 'hint' });
+  const updateSummary = () => { summary.textContent = all ? 'The code is used for every device of this manufacturer.' : (sel.size ? `Only for: ${[...sel].sort(sortNum).map(deviceName).join('; ')}` : 'Choose at least one device.'); };
+  const nameBox = h('div');
+  const drawPicker = () => { pickerBox.replaceChildren(all ? '' : devicePicker(sel, updateSummary)); nameBox.hidden = all; updateSummary(); };
+  const radio = (value, label) => h('label', { class: 'inline' }, h('input', { type: 'radio', name: 'devs', checked: all === value, onchange: () => { all = value; drawPicker(); } }), label);
+  const nameIn = h('input', { value: groupName, placeholder: 'for example Cerapur series (optional)', 'aria-label': 'Name of the group' });
+  nameIn.addEventListener('input', () => { groupName = nameIn.value; });
+  nameBox.append(h('label', {}, 'Name of this group of devices'), nameIn, h('p', { class: 'hint' }, 'Codes with the same devices share a group. The name helps others to recognize it.'));
+  drawPicker();
+
+  const fields = {};
+  const blocks = [];
+  for (const l of editLangs) {
+    const cur = isNew ? {} : (S.texts[l]?.codes?.[row[0]] ?? {});
+    const orig = defText(row[0]) ?? {};
+    const translating = l !== def && !isNew;
+    fields[l] = {};
+    const inner = [h('h3', {}, `Text in ${langName(l)}`)];
+    if (translating) inner.push(h('p', { class: 'hint' }, `Write the translation. Fields left empty keep showing the original (${langName(def)}).`),
+      h('button', { class: 'link', onclick: () => { for (const k of ['title', 'cause', 'fix']) fields[l][k].value = orig[k] ?? ''; } }, 'Copy the original text into the fields'));
+    for (const [k, label, hint] of [['title', 'What the display means (title)', 'Short, for example "Flame not detected".'], ['cause', 'Possible cause', 'What can be the reason?'], ['fix', 'What to do', 'Steps, one per line. Safety first: gas and electricity work is for a qualified installer.']]) {
+      const ta = h('textarea', { 'aria-label': `${label} (${l})`, placeholder: translating ? '' : hint });
+      ta.value = cur[k] ?? '';
+      fields[l][k] = ta;
+      inner.push(h('label', {}, label), translating && orig[k] ? h('div', { class: 'ref' }, orig[k]) : '', ta);
+    }
+    blocks.push(h('div', {}, inner));
+  }
+  const ownNow = !isNew && S.lang !== def ? textOf(row[0]) : null;
+  const checkedBox = ownNow?.machine ? h('label', { class: 'inline' }, h('input', { type: 'checkbox', id: 'checked' }), ' This is a machine translation that nobody has checked yet. Tick here when you have checked it (or just change the text).') : '';
+
+  const save = () => {
+    const c = code.value.trim();
+    const a = add.value.trim();
+    const err = (m) => msg.replaceChildren(h('div', { class: 'msg err' }, m));
+    if (!c) return err('Write the code, as the display shows it.');
+    if (a !== '' && !/^\d+$/.test(a)) return err('The number after the code has digits only. Leave it empty if there is none.');
+    if (!cls.value) return err('Choose how serious the code is.');
+    if (isNew && !fields[def].title.value.trim()) return err(`Write what the code means in ${langName(def)} (the title).`);
+    let scope = '';
+    if (!all) {
+      if (!sel.size) return err('Choose at least one device, or choose "All devices of this manufacturer".');
+      scope = scopeFor([...sel].sort(sortNum), groupName.trim(), curScope);
+    }
+    const next = [row[0], c, a === '' ? null : Number(a), cls.value, ...(scope ? [scope] : [])];
+    if (isNew) S.codes.push(next); else S.codes[S.codes.indexOf(row)] = next;
+    for (const l of editLangs) {
+      const t = (S.texts[l] ??= { lang: l, classes: {}, codes: {} });
+      const x = { title: fields[l].title.value, cause: fields[l].cause.value, fix: fields[l].fix.value };
+      const old = t.codes[row[0]];
+      if (!x.title.trim() && !x.cause.trim() && !x.fix.trim() && l !== def) { delete t.codes[row[0]]; continue; }
+      const same = old && old.title === x.title && old.cause === x.cause && old.fix === x.fix;
+      const keepMachine = same && old.machine && !$('checked')?.checked;
+      t.codes[row[0]] = keepMachine ? { ...x, machine: true } : x;
+    }
+    dlg.close();
+    renderAll();
+  };
+  const del = isNew ? '' : h('button', { onclick: () => {
+    if (!confirm(`Remove the code ${row[1]}${row[2] != null ? ` (${row[2]})` : ''} in every language?`)) return;
+    S.codes = S.codes.filter((r) => r !== row);
+    for (const t of Object.values(S.texts)) delete t.codes[row[0]];
+    dlg.close();
+    renderAll();
+  } }, 'Remove this code');
+  dlg.replaceChildren(
+    h('h2', {}, isNew ? 'Add a code' : `Code ${row[1]}${row[2] != null ? ` (${row[2]})` : ''}`),
+    h('div', { class: 'row' },
+      h('div', {}, h('label', {}, 'Code on the display'), code),
+      h('div', {}, h('label', {}, 'Number after the code (if any)'), add)),
+    h('p', { class: 'hint' }, 'Example: the display shows H08 and then 1018. Code = H08, number = 1018. Many devices show only a code.'),
+    h('label', {}, 'How serious is it?'), cls, typeHint,
+    h('h3', {}, 'Which devices is it for?'),
+    radio(true, 'All devices of this manufacturer'),
+    radio(false, 'Only these devices'),
+    summary, pickerBox, nameBox,
+    h('p', { class: 'hint' }, 'The code, the number, the type and the devices are the same in every language.'),
+    ...blocks, checkedBox, msg,
+    h('div', { class: 'row', style: 'margin-top:14px' }, h('button', { class: 'primary', onclick: save }, 'Save'), h('button', { onclick: () => dlg.close() }, 'Cancel'), h('span', { class: 'grow' }), del));
+  dlg.showModal();
+};
+
+// ================= settings =================
+const viewSettings = () => {
+  const def = S.brand.default;
+  const t = (S.texts[S.lang] ??= { lang: S.lang, classes: {}, codes: {} });
+  const b = S.brand;
+  const inp = (label, value, set, area, hint) => {
+    const el = area ? h('textarea', { 'aria-label': label }) : h('input', { 'aria-label': label });
+    el.value = value ?? '';
+    el.addEventListener('change', () => { set(el.value); renderAll(); });
+    return h('div', {}, h('label', {}, label), el, hint ? h('p', { class: 'hint' }, hint) : '');
+  };
+  const types = Object.keys(b.classes).sort((x, y) => Number(x) - Number(y) || x.localeCompare(y)).map((id) => {
+    const own = t.classes[id];
+    const base = S.texts[def].classes[id];
+    const cur = own ?? base;
+    const setClass = (k, v) => { t.classes[id] = { title: base.title, meaning: base.meaning, ...(t.classes[id] ?? {}), [k]: v }; };
+    const sev = h('select', { 'aria-label': 'How serious', onchange: (e) => { b.classes[id].severity = e.target.value; renderAll(); } }, ...Object.entries(SEV).map(([k, v]) => h('option', { value: k, selected: k === b.classes[id].severity }, `${v[0]} – ${v[1]}`)));
+    const title = h('textarea', { 'aria-label': 'Title of the type', onchange: (e) => setClass('title', e.target.value) }); title.value = cur.title;
+    const meaning = h('textarea', { 'aria-label': 'What the type means', onchange: (e) => setClass('meaning', e.target.value) }); meaning.value = cur.meaning;
+    const uses = S.codes.filter((r) => r[3] === id).length;
+    return h('div', { class: 'card' }, h('div', { class: 'row' }, sevDot(id), h('b', {}, firstLine(cur.title)), h('span', { class: 'muted' }, `${uses} codes`), !own && S.lang !== def ? h('span', { class: 'badge missing' }, 'not translated') : '', h('span', { class: 'grow' }), sev),
+      h('label', {}, 'Title'), title, h('label', {}, 'What it means'), meaning);
+  });
+  const addType = h('button', { onclick: () => {
+    let n = 1; let id = 'type-1'; while (b.classes[id]) id = `type-${++n}`;
+    b.classes[id] = { severity: 'warn' };
+    S.texts[def].classes[id] = { title: 'New type', meaning: '' };
+    renderAll();
+  } }, 'Add a type');
+  const groups = Object.entries(b.scopes ?? {}).map(([id, sc]) => {
+    const uses = S.codes.filter((r) => r[4] === id).length;
+    return h('div', { class: 'card' }, h('div', { class: 'row' }, h('b', {}, sc.name), h('span', { class: 'muted' }, `${uses} codes`), h('span', { class: 'grow' }),
+      h('button', { onclick: () => openGroup(id) }, 'Change devices'), h('button', { disabled: uses > 0, title: uses ? 'Codes still use this group' : '', onclick: () => { delete b.scopes[id]; renderAll(); } }, 'Remove')),
+      h('div', { class: 'chips' }, ...(sc.products ?? []).map((p) => h('span', { class: 'chip' }, deviceName(p))), ...(sc.names ?? []).map((w) => h('span', { class: 'chip' }, `name contains "${w}"`))),
+      sc.source ? h('p', { class: 'hint' }, `Source: ${sc.source}`) : '');
+  });
+  return h('div', {},
+    h('div', { class: 'card' }, h('h2', {}, `About this list (${b.brand})`),
+      inp('Where do the texts come from? (document, edition)', b.source, (v) => { b.source = v; }, true, 'Always name the document. Texts without a source are not accepted.'),
+      inp('Rights', b.license, (v) => { b.license = v; }, true, 'Keep this sentence unless you know better.'),
+      inp('Also use this list for devices of these brands (separated by commas)', (b.applies?.brands ?? []).join(', '), (v) => {
+        const list = v.split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+        const a = { ...(b.applies ?? {}) };
+        if (list.length) a.brands = list; else delete a.brands;
+        b.applies = a;
+      }, false, 'For brands that sell the same devices under another name, as EMS-ESP shows them (for example nefit).'),
+      inp(`Notice shown with the explanations (${langName(S.lang)})`, t.notice ?? S.texts[def].notice, (v) => { t.notice = v; }, true)),
+    h('h2', {}, `Types of messages (${langName(S.lang)})`), h('p', { class: 'hint' }, 'The manufacturer groups its messages into types. The type tells how serious a code is.'), ...types, addType,
+    h('h2', { style: 'margin-top:22px' }, 'Groups of devices'), h('p', { class: 'hint' }, 'A group is made when you choose "Only these devices" for a code. Here you can see and change the groups.'), ...(groups.length ? groups : [h('p', { class: 'muted' }, 'No groups yet.')]),
+    h('button', { onclick: () => openGroup(null) }, 'Add a group of devices'));
+};
+const openGroup = (id) => {
+  const dlg = $('dlg');
+  const b = S.brand;
+  const sc = id ? b.scopes[id] : { name: '', products: [] };
+  const sel = new Set(sc.products ?? []);
+  const name = h('input', { value: sc.name, 'aria-label': 'Name of the group', placeholder: 'for example Cerapur series' });
+  const words = h('input', { value: (sc.names ?? []).join(', '), 'aria-label': 'Words in the name', placeholder: 'optional, for example Cerapur' });
+  const source = h('input', { value: sc.source ?? '', 'aria-label': 'Source', placeholder: 'document and edition (optional)' });
+  const msg = h('div');
+  dlg.replaceChildren(h('h2', {}, id ? 'Change the group' : 'Add a group of devices'),
+    h('label', {}, 'Name of the group'), name,
+    h('h3', {}, 'Devices'), devicePicker(sel, () => {}),
+    h('details', {}, h('summary', {}, 'More'), h('label', {}, 'Also match devices whose name contains these words (separated by commas)'), words, h('label', {}, 'Source of the table for this group'), source), msg,
+    h('div', { class: 'row', style: 'margin-top:14px' }, h('button', { class: 'primary', onclick: () => {
+      const w = words.value.split(',').map((x) => x.trim()).filter(Boolean);
+      if (!name.value.trim()) return msg.replaceChildren(h('div', { class: 'msg err' }, 'Give the group a name.'));
+      if (!sel.size && !w.length) return msg.replaceChildren(h('div', { class: 'msg err' }, 'Choose at least one device.'));
+      const next = { name: name.value.trim(), ...(sel.size ? { products: [...sel].sort(sortNum) } : {}), ...(w.length ? { names: w } : {}), ...(source.value.trim() ? { source: source.value.trim() } : {}) };
+      b.scopes ??= {};
+      if (id) b.scopes[id] = next; else { let k = slug(next.name); for (let i = 2; b.scopes[k]; i++) k = `${slug(next.name)}-${i}`; b.scopes[k] = next; }
+      dlg.close();
+      renderAll();
+    } }, 'Save'), h('button', { onclick: () => dlg.close() }, 'Cancel')));
+  dlg.showModal();
+};
+
+// ================= send =================
+const entryLabel = (r) => `${r[1]}${r[2] != null ? ` (${r[2]})` : ''}`;
+const summaryLines = () => {
+  const oc = origIndex();
+  const lines = [];
+  const added = S.codes.filter((r) => !oc.has(r[0]));
+  const removed = [...oc.values()].filter((o) => !S.codes.some((r) => r[0] === o[0]));
+  const meta = S.codes.filter((r) => oc.has(r[0]) && JSON.stringify(oc.get(r[0])) !== JSON.stringify(r));
+  if (S.isNew) lines.push(`New manufacturer: ${S.brand.brand}`);
+  if (added.length) lines.push(`New codes (${added.length}): ${added.slice(0, 25).map(entryLabel).join(', ')}${added.length > 25 ? ' …' : ''}`);
+  if (removed.length) lines.push(`Removed codes (${removed.length}): ${removed.slice(0, 25).map(entryLabel).join(', ')}`);
+  if (meta.length) lines.push(`Changed code, type or devices (${meta.length}): ${meta.slice(0, 25).map(entryLabel).join(', ')}`);
+  const rowOf = new Map(S.codes.map((r) => [r[0], r]));
+  const names = (ids) => ids.slice(0, 25).map((id) => (rowOf.get(id) ? entryLabel(rowOf.get(id)) : id)).join(', ');
+  for (const [l, t] of Object.entries(S.texts)) {
+    const ot = S.orig.texts?.[l]?.codes ?? {};
+    const ch = Object.keys(t.codes ?? {}).filter((id) => ot[id] && JSON.stringify(ot[id]) !== JSON.stringify(t.codes[id]) && oc.has(id));
+    const nw = Object.keys(t.codes ?? {}).filter((id) => !ot[id] && oc.has(id));
+    if (ch.length) lines.push(`Texts changed in ${langName(l)} (${ch.length}): ${names(ch)}${ch.length > 25 ? ' …' : ''}`);
+    if (nw.length) lines.push(`Texts added in ${langName(l)} (${nw.length}): ${names(nw)}${nw.length > 25 ? ' …' : ''}`);
+    if (!S.orig.texts?.[l] && !S.isNew) lines.push(`New language: ${langName(l)}`);
+  }
+  if (!S.isNew) {
+    const bo = S.orig.brand ?? {};
+    const bf = ['source', 'license', 'applies', 'scopes', 'devices', 'classes'].filter((k) => JSON.stringify(bo[k]) !== JSON.stringify(S.brand[k]));
+    if (bf.length) lines.push(`About the list changed: ${bf.join(', ')}`);
+  }
+  return lines;
+};
+
+// what a maintainer needs to apply the changes (also read by tools/apply-suggestion.mjs)
+const suggestionData = () => {
+  const oc = origIndex();
+  const rowOf = new Map(S.codes.map((r) => [r[0], r]));
+  const productsOf = (r) => (r[4] ? S.brand.scopes?.[r[4]]?.products ?? [] : []);
+  const changes = [];
+  for (const id of changedEntryIds()) {
+    const r = rowOf.get(id);
+    const o = oc.get(id);
+    if (!r) { changes.push({ op: 'remove', id, code: o?.[1], add: o?.[2] ?? null }); continue; }
+    const texts = {};
+    for (const [l, t] of Object.entries(S.texts)) {
+      const x = t.codes?.[id];
+      if (x && JSON.stringify(S.orig.texts?.[l]?.codes?.[id]) !== JSON.stringify(x)) texts[l] = { title: x.title, cause: x.cause, fix: x.fix, ...(x.machine ? { machine: true } : {}) };
+    }
+    changes.push({ op: o ? 'edit' : 'add', id, code: r[1], add: r[2], type: r[3], devices: productsOf(r), ...(r[4] ? { group: S.brand.scopes?.[r[4]]?.name ?? r[4] } : {}), texts });
+  }
+  const newDevices = (S.brand.devices ?? []).filter((d) => !(S.orig.brand?.devices ?? []).some((x) => x.p === d.p && x.name === d.name));
+  return { format: 1, brand: S.brand.brand, newBrand: !!S.isNew, original: S.brand.default, source: S.send.source, changes, newDevices };
+};
+const suggestionText = () => [`## Suggestion for the fault code list of ${S.brand.brand}`, '', ...summaryLines().map((l) => `- ${l}`), '', `Where the texts come from: ${S.send.source || '(not given)'}`, `- [${S.send.rights ? 'x' : ' '}] I may share these texts (from my own device or its manual)`, '',
+  '<details><summary>Data for the maintainers</summary>', '', '```json', JSON.stringify(suggestionData()), '```', '', '</details>'].join('\n');
+
+const validate = () => {
+  const problems = [];
+  const ids = new Set();
+  for (const r of S.codes) {
+    if (ids.has(r[0])) problems.push(`id ${r[0]} twice`);
+    ids.add(r[0]);
+    if (!S.brand.classes[r[3]]) problems.push(`${entryLabel(r)}: unknown type ${r[3]}`);
+    if (r[4] && !S.brand.scopes?.[r[4]]) problems.push(`${entryLabel(r)}: unknown group of devices ${r[4]}`);
+    if (!defText(r[0])) problems.push(`${entryLabel(r)}: no text in ${langName(S.brand.default)}`);
+  }
+  for (const [l, t] of Object.entries(S.texts)) for (const id of Object.keys(t.codes ?? {})) if (!ids.has(id)) problems.push(`${l}: text ${id} has no code`);
+  if (!S.brand.source?.trim()) problems.push('Say where the texts come from (Settings › About this list)');
+  if (!S.brand.license?.trim()) problems.push('The rights text is empty (Settings › About this list)');
+  for (const [id, sc] of Object.entries(S.brand.scopes ?? {})) if (!sc.name?.trim() || !(sc.products?.length || sc.names?.length)) problems.push(`Group ${id}: needs a name and at least one device`);
+  return problems;
+};
+
+const download = (name, text) => {
+  const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: name });
+  document.body.append(a); a.click(); a.remove();
+};
+const writeFile = async (dir, path, text) => {
+  const parts = path.split('/');
+  let d = dir;
+  for (const p of parts.slice(0, -1)) d = await d.getDirectoryHandle(p, { create: true });
+  const w = await (await d.getFileHandle(parts.at(-1), { create: true })).createWritable();
+  await w.write(text);
+  await w.close();
+};
+
+const viewSend = () => {
+  const files = dirtyFiles();
+  const problems = validate();
+  const lines = summaryLines();
+  const repo = S.gh?.repo ?? DEFAULT_REPO;
+  const out = h('div');
+  const src = h('input', { value: S.send.source, placeholder: 'for example: the manual of my boiler, page 41, or: the display of my device', 'aria-label': 'Where the texts come from' });
+  const rights = h('input', { type: 'checkbox', checked: S.send.rights });
+  const sendBtn = h('button', { class: 'primary big', onclick: () => {
+    const text = suggestionText();
+    const title = encodeURIComponent(`Suggestion: ${S.brand.brand} fault codes`);
+    const url = `https://github.com/${repo}/issues/new?title=${title}&body=${encodeURIComponent(text)}`;
+    if (url.length > 7500) {
+      navigator.clipboard?.writeText(text).catch(() => {});
+      window.open(`https://github.com/${repo}/issues/new?title=${title}`, '_blank', 'noopener');
+      out.replaceChildren(h('div', { class: 'msg info' }, 'Your changes are too many for a link. The text was copied: paste it into the big field on the GitHub page that just opened, and press "Submit new issue".'));
+    } else {
+      window.open(url, '_blank', 'noopener');
+      out.replaceChildren(h('div', { class: 'msg ok' }, 'GitHub opened in a new tab with your suggestion filled in. Press "Submit new issue" there. You need a free GitHub account.'));
+    }
+  } }, 'Send my changes on GitHub');
+  const refreshSend = () => { sendBtn.disabled = !files.length || problems.length > 0 || !S.send.rights || !S.send.source.trim(); };
+  src.addEventListener('input', () => { S.send.source = src.value; refreshSend(); });
+  rights.addEventListener('change', () => { S.send.rights = rights.checked; refreshSend(); });
+  refreshSend();
+  const day = today();
+  const bump = h('input', { type: 'checkbox', checked: true });
+  const prepare = () => { if (bump.checked && files.length && S.brand.version !== day) S.brand.version = day; return serialize(); };
+  return h('div', {},
+    problems.length ? h('div', { class: 'msg err' }, h('b', {}, 'Please fix first:'), h('ul', {}, problems.slice(0, 12).map((p) => h('li', {}, p)))) : '',
+    h('div', { class: 'card' }, h('h2', {}, 'Your changes'), lines.length ? h('ul', {}, lines.map((l) => h('li', {}, l))) : h('p', { class: 'muted' }, 'No changes yet. Add or change a code first.')),
+    h('div', { class: 'card' }, h('h2', {}, 'Send them'),
+      h('p', {}, 'Your suggestion goes to the people who look after the lists. They check it before it is used, so nothing can break.'),
+      h('label', {}, 'Where do your texts come from?'), src,
+      h('label', { class: 'inline' }, rights, ' I may share these texts: they are from the display or the manual of my own device.'),
+      h('div', { class: 'row', style: 'margin-top:12px' }, sendBtn), out,
+      h('p', { class: 'hint' }, 'The button opens GitHub with everything filled in. You press one more button there, and you need a free GitHub account. No GitHub account? Copy the text (under "Other ways") and send it to the maintainers another way.')),
+    h('details', { class: 'card' }, h('summary', {}, 'Other ways (for experienced users)'),
+      h('label', { class: 'inline' }, bump, ` Set the version to today (${day}) when saving or downloading`),
+      h('div', { class: 'row' },
+        io.kind === 'folder' ? h('button', { disabled: !files.length || problems.length > 0, onclick: async () => {
+          try {
+            const all = prepare();
+            const dir = io.brandsDir ? await io.brandsDir.getDirectoryHandle(S.name, { create: true }) : io.dir;
+            const names = dirtyFiles();
+            for (const f of names) await writeFile(dir, f, all[f]);
+            out.replaceChildren(h('div', { class: 'msg ok' }, `Saved ${names.length} file(s) into your folder.`));
+            S.orig = clone({ name: S.name, brand: S.brand, codes: S.codes, texts: S.texts }); S.isNew = false;
+            renderAll();
+          } catch (e) { out.replaceChildren(h('div', { class: 'msg err' }, e.message)); }
+        } }, 'Save into the folder') : '',
+        h('button', { disabled: !files.length || problems.length > 0, onclick: () => {
+          const all = prepare();
+          for (const f of dirtyFiles()) { const n = f.split('/').at(-1); download(n === 'brand.json' || n === 'codes.json' ? n : `texts-${n}`, all[f]); }
+          out.replaceChildren(h('div', { class: 'msg ok' }, 'Downloaded. A file named texts-xx.json belongs into the folder brands/<manufacturer>/texts/ as xx.json.'));
+        } }, 'Download the changed files'),
+        h('button', { disabled: !files.length, onclick: async () => { await navigator.clipboard.writeText(suggestionText()); out.replaceChildren(h('div', { class: 'msg ok' }, 'Copied.')); } }, 'Copy the suggestion as text')),
+      h('p', { class: 'hint' }, 'Changed files: ', files.map((f) => `brands/${S.name}/${f}`).join(', ') || 'none')));
+};
+
+// ================= start =================
+renderAll();
+if (location.protocol.startsWith('http')) {
+  loadFromBase(new URL('../', location.href).href).catch(() => { /* not served together with the data */ });
+}
+// for tests
+window.__editor = {
+  get state() { return S; }, serialize, dirtyFiles, summaryLines, suggestionData, suggestionText, validate, catalog,
+  load: (brand, codes, texts) => { io.kind = 'files'; startBrand(brand.brand, brand, codes, texts); }
+};
+</script>
+</body>
+</html>

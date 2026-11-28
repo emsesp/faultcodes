@@ -21,20 +21,50 @@ your product and a qualified installer. The texts remain the property of their m
 
 Use the download button of GitHub ("Download raw file") to save the file, then install it in the Web UI.
 A pack is only used for devices of its manufacturer, because the same code can mean something else for
-another one.
+another one. For a brand whose series have different tables, entries can be limited to a series (scope), and a pack
+can name more brands that share its table.
+
+More manufacturers are planned; how we get their codes and texts is in [docs/PLAN.md](docs/PLAN.md).
 
 ## Contributing
 
-New manufacturers, new languages and corrections are welcome as pull requests.
+Everybody can help: add a missing code, fix a text, translate, or start the list of another manufacturer. You do
+not need to program anything.
 
-- The file format is described in [FORMAT.md](FORMAT.md). Name the file `<brand>.<lang>.json`, with the
-  brand in lower case as the devices report it.
-- A translation has the same codes as the original and only the texts change.
-- Say in `source` where the texts come from, and make sure you may share them.
-- Check your file before you send it:
+**The easy way: the editor** (`editor/index.html`, a web page; it also works as a file on your computer)
+
+1. Press *Open the lists*. Search your code, or press *Add a code*.
+2. Write what the display shows, how serious it is, and what it means. Choose the **devices** the code is for from
+   a list (and add a device that is missing: it stays in the list for the next person).
+3. On the tab *Send* say where the texts come from and press *Send my changes on GitHub*. GitHub opens with your
+   suggestion filled in; you press one more button. You need a free GitHub account.
+
+Your work stays in your browser until you send it, also if you close the page. A suggestion is checked by the
+maintainers before it is used. The texts must be ones you may share: from the display or the manual of your own
+device (see NOTICE.md).
+
+A code without an explanation, and no wish to use the editor? Open an issue with the form "A code has no
+explanation".
+
+**For maintainers**
+
+- A suggestion from the editor is an issue with a data block. Copy the text of the issue into a file and run
+  `node tools/apply-suggestion.mjs <file> --dry-run`, then without `--dry-run`. It refuses what is wrong, adds the
+  codes, texts, groups of devices and new devices, and asks for nothing else. Look at `git diff`, then
+  `node tools/validate.mjs` and `node tools/build.mjs`, and commit. (A new manufacturer comes as files: the editor can
+  save them into a clone of the repository.)
+- You can also work with the files by hand: they are in `brands/<brand>/` (see [FORMAT.md](FORMAT.md), section 10).
+  You do not need to change `packs/`: they are built with `node tools/build.mjs`.
+- Translations: the missing texts of a language can be exported, translated with any tool or by a person, and
+  imported (`node tools/translate.mjs`, see FORMAT.md). Imported machine translations are marked until someone
+  reviews them.
+- The list of devices in the editor (`data/devices.json`) comes from EMS-ESP:
+  `node tools/devices.mjs <path to src/core/device_library.h>`.
+- Check before you commit:
 
   ```
   node tools/validate.mjs
+  node tools/build.mjs --check
   ```
 
 ## Using the packs elsewhere

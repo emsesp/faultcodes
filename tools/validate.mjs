@@ -1,15 +1,42 @@
-// Checks the packs in packs/ against the format in FORMAT.md. Usage: node tools/validate.mjs [file ...]
+// Checks the source files in brands/ and the packs in packs/ against FORMAT.md.
+// Usage: node tools/validate.mjs            everything
+//        node tools/validate.mjs <pack file> ...   only these pack files
 import { readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
+import { PACKS_DIR, listBrands, loadBrand } from './lib.mjs';
+
 const SEVERITIES = ['info', 'service', 'warn', 'error', 'unknown'];
 const NAME = /^[a-z0-9-]{1,24}$/;
+const ID = /^[a-z0-9]+-\d{4,}$/;
 const VERSION = /^[A-Za-z0-9._-]{1,32}$/;
 const MAX_BYTES = 2_000_000;
 
 const isObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isText = (v) => typeof v === 'string';
 
-const check = (file) => {
+// the scopes of a brand or pack: { id: { name, products?: [numbers], names?: [text], source?: text } }
+const checkScopes = (scopes, where, problems) => {
+  if (scopes === undefined) return;
+  if (!isObject(scopes)) return problems.push(`${where}: scopes must be an object`);
+  for (const [id, sc] of Object.entries(scopes)) {
+    const bad = (m) => problems.push(`${where}: scope ${id}: ${m}`);
+    if (!NAME.test(id)) bad('the id is a-z, 0-9, -');
+    if (!isObject(sc) || !isText(sc.name) || !sc.name) { bad('a name is required'); continue; }
+    if (sc.products !== undefined && !(Array.isArray(sc.products) && sc.products.every((n) => Number.isInteger(n) && n >= 0))) bad('products is a list of product ids');
+    if (sc.names !== undefined && !(Array.isArray(sc.names) && sc.names.every((n) => isText(n) && n.trim()))) bad('names is a list of texts');
+    if (sc.source !== undefined && !isText(sc.source)) bad('source must be text');
+    if (!sc.products?.length && !sc.names?.length) bad('needs products or names, otherwise it matches nothing');
+  }
+};
+const checkApplies = (a, where, problems) => {
+  if (a === undefined) return;
+  if (!isObject(a)) return problems.push(`${where}: applies must be an object`);
+  if (a.brands !== undefined && !(Array.isArray(a.brands) && a.brands.every((n) => isText(n) && NAME.test(n)))) problems.push(`${where}: applies.brands is a list of brand names (a-z, 0-9, -)`);
+};
+
+// ---- a pack file (what the Web UI installs) ----
+const checkPack = (file) => {
   const problems = [];
   const text = readFileSync(file, 'utf8');
   if (text.length > MAX_BYTES) problems.push('file larger than 2 MB');
@@ -21,16 +48,18 @@ const check = (file) => {
   }
   if (!isObject(p)) return ['not an object'];
   if (p.format !== 1) problems.push('format must be 1');
-  if (typeof p.brand !== 'string' || !NAME.test(p.brand)) problems.push('brand: a-z, 0-9, -');
-  if (typeof p.lang !== 'string' || !NAME.test(p.lang)) problems.push('lang: a-z, 0-9, -');
-  if (typeof p.version !== 'string' || !VERSION.test(p.version)) problems.push('version: A-Z, a-z, 0-9, . _ -');
-  if (typeof p.source !== 'string' || p.source === '') problems.push('source is required');
-  if (typeof p.license !== 'string' || p.license === '') problems.push('license is required');
-  if (p.notice !== undefined && typeof p.notice !== 'string') problems.push('notice must be text');
+  if (!isText(p.brand) || !NAME.test(p.brand)) problems.push('brand: a-z, 0-9, -');
+  if (!isText(p.lang) || !NAME.test(p.lang)) problems.push('lang: a-z, 0-9, -');
+  if (!isText(p.version) || !VERSION.test(p.version)) problems.push('version: A-Z, a-z, 0-9, . _ -');
+  if (!isText(p.source) || p.source === '') problems.push('source is required');
+  if (!isText(p.license) || p.license === '') problems.push('license is required');
+  if (p.notice !== undefined && !isText(p.notice)) problems.push('notice must be text');
+  checkScopes(p.scopes, 'pack', problems);
+  checkApplies(p.applies, 'pack', problems);
   if (!isObject(p.classes)) problems.push('classes must be an object');
   else {
     for (const [id, c] of Object.entries(p.classes)) {
-      if (!isObject(c) || typeof c.title !== 'string' || typeof c.meaning !== 'string' || !SEVERITIES.includes(c.severity)) {
+      if (!isObject(c) || !isText(c.title) || !isText(c.meaning) || !SEVERITIES.includes(c.severity)) {
         problems.push(`class ${id}: title, meaning and a severity of ${SEVERITIES.join('/')}`);
       }
     }
@@ -39,8 +68,14 @@ const check = (file) => {
   else {
     const seen = new Set();
     p.codes.forEach((r, i) => {
-      const ok = Array.isArray(r) && r.length === 6 && typeof r[0] === 'string' && (r[1] === null || typeof r[1] === 'number') && [2, 3, 4, 5].every((k) => typeof r[k] === 'string');
-      if (!ok) return problems.push(`codes[${i}]: [code, additional code or null, class, title, cause, remedy]`);
+      const ok =
+        Array.isArray(r) &&
+        (r.length === 6 || (r.length === 7 && (r[6] === 'f' || r[6] === 'm')) || (r.length === 8 && ['', 'f', 'm'].includes(r[6]) && isText(r[7]))) &&
+        isText(r[0]) &&
+        (r[1] === null || typeof r[1] === 'number') &&
+        [2, 3, 4, 5].every((k) => isText(r[k]));
+      if (!ok) return problems.push(`codes[${i}]: [code, additional code or null, class, title, cause, remedy, optional "f" or "m" ("" with a scope), optional scope id]`);
+      if (r.length === 8 && !(isObject(p.scopes) && r[7] in p.scopes)) problems.push(`codes[${i}] (${r[0]}): unknown scope ${r[7]}`);
       if (isObject(p.classes) && !(r[2] in p.classes)) problems.push(`codes[${i}] (${r[0]}): unknown class ${r[2]}`);
       // the same code can have several entries (variants of a product); an identical entry twice is a mistake
       const key = JSON.stringify(r);
@@ -49,16 +84,100 @@ const check = (file) => {
     });
   }
   const base = basename(file);
-  if (typeof p.brand === 'string' && typeof p.lang === 'string' && base !== `${p.brand}.${p.lang}.json`) {
+  if (isText(p.brand) && isText(p.lang) && base !== `${p.brand}.${p.lang}.json`) {
     problems.push(`file name should be ${p.brand}.${p.lang}.json`);
   }
   return problems;
 };
 
-const files = process.argv.length > 2 ? process.argv.slice(2) : readdirSync('packs').filter((f) => f.endsWith('.json')).map((f) => join('packs', f));
+// ---- the source files of a brand ----
+export const checkBrand = (name) => {
+  const problems = [];
+  const info = [];
+  let b;
+  try {
+    b = loadBrand(name);
+  } catch (e) {
+    return { problems: [`cannot read the files: ${e.message}`], info };
+  }
+  const { brand, codes, texts } = b;
+  if (brand.brand !== name) problems.push(`brand.json: brand must be "${name}"`);
+  if (!VERSION.test(brand.version ?? '')) problems.push('brand.json: version: A-Z, a-z, 0-9, . _ -');
+  if (!isText(brand.source) || !brand.source) problems.push('brand.json: source is required');
+  if (!isText(brand.license) || !brand.license) problems.push('brand.json: license is required');
+  if (brand.devices !== undefined) {
+    if (!Array.isArray(brand.devices) || !brand.devices.every((d) => isObject(d) && Number.isInteger(d.p) && d.p >= 0 && isText(d.name) && d.name.trim())) {
+      problems.push('brand.json: devices is a list of { p: product id, name, type? }');
+    }
+  }
+  checkScopes(brand.scopes, 'brand.json', problems);
+  checkApplies(brand.applies, 'brand.json', problems);
+  if (!isObject(brand.classes)) problems.push('brand.json: classes must be an object');
+  else {
+    for (const [id, c] of Object.entries(brand.classes)) {
+      if (!isObject(c) || !SEVERITIES.includes(c.severity)) problems.push(`brand.json: class ${id}: severity of ${SEVERITIES.join('/')}`);
+    }
+  }
+  if (!Array.isArray(codes)) return { problems: [...problems, 'codes.json must be a list'], info };
+
+  const ids = new Set();
+  const seen = new Set();
+  codes.forEach((r, i) => {
+    const ok = Array.isArray(r) && (r.length === 4 || (r.length === 5 && isText(r[4]))) && ID.test(r[0]) && isText(r[1]) && (r[2] === null || typeof r[2] === 'number') && isText(r[3]);
+    if (!ok) return problems.push(`codes.json[${i}]: [id, code, additional code or null, class, optional scope]`);
+    if (r.length === 5 && !(isObject(brand.scopes) && r[4] in brand.scopes)) problems.push(`codes.json: ${r[0]} has unknown scope ${r[4]}`);
+    if (ids.has(r[0])) problems.push(`codes.json[${i}]: id ${r[0]} twice`);
+    ids.add(r[0]);
+    if (isObject(brand.classes) && !(r[3] in brand.classes)) problems.push(`codes.json: ${r[0]} has unknown class ${r[3]}`);
+    const key = `${r[1]}|${r[2]}|${r[4] ?? ''}`;
+    if (seen.has(key)) info.push(`code ${r[1]} (${r[2]}) has more than one entry (variants${r[4] ? ` of scope ${r[4]}` : ''}); fine if the texts differ`);
+    seen.add(key);
+  });
+
+  if (!texts[brand.default]) {
+    problems.push(`texts/${brand.default}.json (the default language) is missing`);
+    return { problems, info };
+  }
+  for (const [lang, t] of Object.entries(texts)) {
+    const where = `texts/${lang}.json`;
+    if (!NAME.test(lang)) problems.push(`${where}: file name must be a language code`);
+    if (t.lang !== lang) problems.push(`${where}: "lang" must be "${lang}"`);
+    if (t.notice !== undefined && !isText(t.notice)) problems.push(`${where}: notice must be text`);
+    for (const id of Object.keys(brand.classes ?? {})) {
+      const c = t.classes?.[id];
+      if (c === undefined) {
+        if (lang === brand.default) problems.push(`${where}: class ${id} has no text`);
+      } else if (!isObject(c) || !isText(c.title) || !isText(c.meaning)) problems.push(`${where}: class ${id}: title and meaning`);
+    }
+    let missing = 0;
+    let machine = 0;
+    for (const [id, x] of Object.entries(t.codes ?? {})) {
+      if (!ids.has(id)) problems.push(`${where}: ${id} is not in codes.json`);
+      if (!isObject(x) || !isText(x.title) || !isText(x.cause) || !isText(x.fix)) problems.push(`${where}: ${id}: title, cause and fix must be text`);
+      else if (x.machine !== undefined && x.machine !== true) problems.push(`${where}: ${id}: machine can only be true`);
+      if (isObject(x) && x.machine) machine++;
+    }
+    for (const id of ids) if (!t.codes?.[id]) missing++;
+    if (lang === brand.default && missing) problems.push(`${where}: ${missing} entries have no text`);
+    info.push(`${lang}: ${ids.size - missing} of ${ids.size} entries translated${machine ? `, ${machine} machine translated` : ''}`);
+  }
+  return { problems, info };
+};
+
 let failed = false;
-for (const f of files) {
-  const problems = check(f);
+const files = process.argv.slice(2);
+if (files.length === 0) {
+  for (const name of listBrands()) {
+    const { problems, info } = checkBrand(name);
+    console.log(`${problems.length ? 'FAIL' : 'ok  '} brands/${name}`);
+    info.slice(0, 12).forEach((m) => console.log(`     ${m}`));
+    problems.slice(0, 20).forEach((m) => console.log(`     ${m}`));
+    if (problems.length) failed = true;
+  }
+}
+const packs = files.length ? files : readdirSync(PACKS_DIR).filter((f) => f.endsWith('.json')).map((f) => join(PACKS_DIR, f));
+for (const f of packs) {
+  const problems = checkPack(f);
   console.log(`${problems.length ? 'FAIL' : 'ok  '} ${f}`);
   problems.slice(0, 20).forEach((m) => console.log(`     ${m}`));
   if (problems.length) failed = true;

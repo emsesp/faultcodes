@@ -1,0 +1,28 @@
+{
+  "brand": "buderus",
+  "version": "2026-11-22",
+  "default": "de",
+  "source": "Transcribed by the maintainer from a Buderus service document (PDF) and corrected over time",
+  "license": "not specified; the texts remain the property of the manufacturer",
+  "applies": {
+    "unbranded_with_boiler": true
+  },
+  "classes": {
+    "0": {"severity":"error"},
+    "2": {"severity":"error"},
+    "4": {"severity":"error"},
+    "6": {"severity":"error"},
+    "8": {"severity":"error"},
+    "10": {"severity":"error"},
+    "12": {"severity":"error"},
+    "14": {"severity":"warn"},
+    "16": {"severity":"warn"},
+    "18": {"severity":"service"},
+    "20": {"severity":"service"},
+    "BC": {"severity":"info"},
+    "A": {"severity":"unknown"},
+    "B": {"severity":"unknown"},
+    "L": {"severity":"unknown"},
+    "U": {"severity":"unknown"}
+  }
+}

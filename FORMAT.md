@@ -68,6 +68,16 @@ A pack is a plain file, so a list of packs can be any web page, a folder in a re
   The severity is part of the pack, so every manufacturer can define its own classes.
 - `codes`: `[code, additional code or null, class id, title, cause, remedy]`. The additional code is optional
   because not every manufacturer has one. Entries can be left empty (`""`).
+  A row can have a 7th value: `"f"` means the text is the one of the original language because a translation is
+  missing, `"m"` means the text is machine translated and not reviewed (`""` when there is only a scope). The Web UI
+  can show a hint for these. An 8th value is the id of a **scope** (below).
+- `scopes` (optional): the product series or devices some entries are for, because a code can mean something else on
+  another series of the same brand: `{ "cerapur": { "name": "Cerapur, Suprapur", "products": [123, 203], "names": ["Cerapur"], "source": "document and edition" } }`.
+  `products` are the product ids of EMS-ESP (`p` of the device), `names` are words in the device name (case does not
+  matter). An entry with a scope is only used for a device that matches; an entry without a scope is used for every
+  device of the brand; when entries of both kinds exist for a code, the entries that match a scope are shown.
+- `applies.brands` (optional): more brand names, as the devices report them, for which the pack is used, when
+  brands share a table: `"applies": { "brands": ["nefit"] }`.
 - Texts are plain text only (line breaks as `\n`), never HTML. The Web UI shows them as text.
 - Unknown extra fields are ignored, so the format can grow.
 
@@ -77,8 +87,11 @@ A pack is a plain file, so a list of packs can be any web page, a folder in a re
 - The Web UI uses the pack in its own language; if there is none, it falls back to `en`, then to any pack
   of that brand.
 - A translation has the same `codes` (code and additional code) as the original; only the texts change.
-  An entry missing in a translation is shown from the fallback language.
 - New languages are added as files; neither the firmware nor the Web UI changes.
+- Translations can be made without a translation service (section 10, `tools/translate.mjs`).
+- In the repository the packs are **built** from source files (section 10), so an entry that is added or changed in
+  one language is in the packs of all languages at once: where a translation is missing, the pack has the text
+  of the original language, marked with `"f"`.
 
 ## 6. Gateway storage and API (firmware)
 
@@ -128,3 +141,44 @@ so the Web UI does not offer installing packs there.
 - The firmware sends the stored file with `Content-Encoding: gzip`; to be confirmed on a real gateway.
 - The free space on real devices (settings and other files share the file system).
 - Per-device settings, such as hiding fault cards, are not part of this.
+
+## 10. Source files in the repository
+
+The packs in `packs/` are generated. What people edit are the **source files** in `brands/<brand>/`:
+
+```
+brands/buderus/
+  brand.json        brand, version, default language, source, license, applies, devices, scopes, the severity of every class
+  codes.json        one row per entry: [id, code, additional code or null, class, optional scope], the same for every language
+  texts/de.json     the texts of one language: notice, class titles and meanings, and the texts of the entries
+  texts/en.json
+data/devices.json   the devices EMS-ESP recognizes (generated from its device list, used by the editor)
+index.json          the brands and languages (generated, read by the editor)
+packs/              the packs for the Web UI (generated)
+```
+
+- **Ids**: every entry has an id (`b-0001`, `b-0002`, ...) that never changes and is never used twice. The texts of
+  all languages refer to it, so a translation always stays with its entry, also when the code or the class is
+  corrected. A new entry gets the next number.
+- **Texts**: `texts/<lang>.json` is `{ "lang", "notice", "classes": { id: {title, meaning} }, "codes": { id: {title, cause, fix} } }`.
+  `"machine": true` on an entry marks a machine translation that nobody has reviewed. Editing the text removes
+  the mark.
+- **Default language**: the language of `default` in `brand.json` has every text; the other languages may have
+  fewer.
+- **Build**: `node tools/build.mjs` writes the packs and `index.json`; `node tools/build.mjs --check` fails when
+  the files in the repository are out of date. `node tools/validate.mjs` checks the source files and the packs.
+- **Editor**: `editor/index.html` shows and edits the source files in a browser (see README). One entry per line
+  in the files makes a changed text one changed line in a pull request.
+- A one-time conversion from a pack to source files: `node tools/migrate.mjs packs/<brand>.<lang>.json`.
+- **Translations**: `node tools/translate.mjs status` shows how much of every language is translated.
+  `export <brand> <lang>` writes the missing texts into files for a translator (a person, a website or an AI
+  chat), `import <file>` adds the answers to `texts/<lang>.json`, marked as machine translated unless
+  `--reviewed` is given. It never replaces a text that a person wrote. No key and no internet access is needed.
+- **More brands and devices**: see [docs/PLAN.md](docs/PLAN.md).
+- **Devices in `brand.json`** (optional): `"devices": [{ "p": 999, "name": "...", "type": "Boiler" }]` are devices that
+  people added in the editor because they are not in `data/devices.json` (yet). They can be chosen for a group of
+  devices like the others.
+- **Suggestions**: the editor sends changes as an issue with a block of JSON (`format` 1: `brand`, `source`,
+  `changes` with `op` `add`/`edit`/`remove`, `code`, `add`, `type`, `devices` (product ids), `group`, `texts`, and
+  `newDevices`). `node tools/apply-suggestion.mjs <file>` applies it after checking every value; it never accepts a new
+  manufacturer, unknown types, or text longer than 20000 characters.

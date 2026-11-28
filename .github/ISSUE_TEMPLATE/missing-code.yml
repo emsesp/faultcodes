@@ -1,0 +1,56 @@
+name: A code has no explanation
+description: Your device shows a fault code that the packs do not explain, or the explanation is wrong
+title: "[code] "
+labels: ["missing code"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Please only send what you may share (see NOTICE.md): the text of your display or of the manual of your
+        own device. Do not add names, addresses or photos of your home.
+  - type: input
+    id: brand
+    attributes:
+      label: Brand
+      description: As EMS-ESP shows it for the device (for example Buderus, Junkers, Nefit, Bosch)
+    validations:
+      required: true
+  - type: input
+    id: product
+    attributes:
+      label: Device and product id
+      description: The name and the product id that EMS-ESP shows for the device (Devices page)
+      placeholder: "Boiler, product id 123, GB*72 / Trendline / Cerapur"
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Code and additional code
+      description: As shown, for example H08 and 1018, or EA
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: What the display or the manual says
+      description: The title, the cause and the remedy, in the language of the manual
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where does the text come from
+      description: Title and edition of the document, and the page
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it
+      options:
+        - A code without an explanation
+        - The explanation is wrong
+        - The explanation is missing in my language
+    validations:
+      required: true

@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "brands": [
+    {
+      "brand": "buderus",
+      "default": "de",
+      "version": "2026-11-22",
+      "languages": [
+        "de"
+      ],
+      "entries": 1160
+    }
+  ]
+}
