@@ -1,0 +1,19 @@
+{
+  "brand": "junkers",
+  "version": "2026-11-28",
+  "default": "de",
+  "source": "Junkers Cerapur ZSB 14-4C, ZSB 24-4C, ZWB 30-4C: Installations- und Wartungsanleitung für den Fachmann, 6720830597 (2015/01) DE/AT/CH, Tabelle 37 (Seiten 44-47)",
+  "license": "not specified; the texts remain the property of the manufacturer",
+  "applies": {
+    "unbranded_with_boiler": true
+  },
+  "scopes": {
+    "cerapur-4c": {"name":"Cerapur ZSB 14-4C, ZSB 24-4C, ZWB 30-4C","names":["Cerapur"],"source":"Junkers Cerapur ZSB 14-4C, ZSB 24-4C, ZWB 30-4C: Installations- und Wartungsanleitung für den Fachmann, 6720830597 (2015/01) DE/AT/CH, Tabelle 37 (Seiten 44-47)"}
+  },
+  "classes": {
+    "O": {"severity":"info"},
+    "R": {"severity":"warn"},
+    "B": {"severity":"error"},
+    "V": {"severity":"error"}
+  }
+}
