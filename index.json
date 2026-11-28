@@ -18,6 +18,15 @@
         "de"
       ],
       "entries": 65
+    },
+    {
+      "brand": "nefit",
+      "default": "nl",
+      "version": "2026-11-28",
+      "languages": [
+        "nl"
+      ],
+      "entries": 95
     }
   ]
 }

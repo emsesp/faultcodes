@@ -1,0 +1,19 @@
+{
+  "brand": "nefit",
+  "version": "2026-11-28",
+  "default": "nl",
+  "source": "Nefit ProLine HRC 24/CW3, HRC 24/CW4, HRC 30/CW5: Installatie-instructie Hoog Rendement Gaswandketel, 6 720 646 227 (04/2013) NL, Tabel 25 Storingscodes (pagina 31-34)",
+  "license": "not specified; the texts remain the property of the manufacturer",
+  "applies": {
+    "unbranded_with_boiler": true
+  },
+  "scopes": {
+    "proline-hrc": {"name":"ProLine HRC 24/CW3, HRC 24/CW4, HRC 30/CW5","names":["Proline"],"source":"Nefit ProLine HRC 24/CW3, HRC 24/CW4, HRC 30/CW5: Installatie-instructie Hoog Rendement Gaswandketel, 6 720 646 227 (04/2013) NL, Tabel 25 Storingscodes (pagina 31-34)"}
+  },
+  "classes": {
+    "N": {"severity":"info"},
+    "B": {"severity":"error"},
+    "V": {"severity":"error"},
+    "BV": {"severity":"error"}
+  }
+}
