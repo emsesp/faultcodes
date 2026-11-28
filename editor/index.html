@@ -431,6 +431,22 @@ const filteredRows = () => {
   });
 };
 const sevOfClass = (c) => S.brand.classes[c]?.severity ?? 'unknown';
+// a readable name of a type: all lines of its title (they tell the types apart), or its meaning when the title is empty
+const typeLabel = (id) => {
+  const def = S.brand.default;
+  const t = S.texts[S.lang]?.classes?.[id] ?? S.texts[def]?.classes?.[id] ?? {};
+  let txt = String(t.title ?? '').split('\n').map((x) => x.trim()).filter(Boolean).join(' ');
+  if (!txt || txt === '-') txt = firstLine(String(t.meaning ?? '')).replace(/^[•\-\s]+/, '').trim();
+  return txt || `type ${id}`;
+};
+// the types as options, in groups by how serious they are
+const typeOptions = (selected) => {
+  const order = ['error', 'warn', 'service', 'info', 'unknown'];
+  const ids = Object.keys(S.brand.classes);
+  return order.filter((sv) => ids.some((id) => sevOfClass(id) === sv)).map((sv) =>
+    h('optgroup', { label: `${sevName(sv)} – ${(SEV[sv] ?? SEV.unknown)[1].toLowerCase()}` },
+      ...ids.filter((id) => sevOfClass(id) === sv).sort((a, b) => Number(a) - Number(b) || a.localeCompare(b)).map((id) => h('option', { value: id, selected: id === selected }, typeLabel(id)))));
+};
 const sevDot = (c) => h('span', { class: 'sev', title: sevName(sevOfClass(c)), style: `background:${(SEV[sevOfClass(c)] ?? SEV.unknown)[2]}` });
 
 const viewCodes = () => {
@@ -440,7 +456,7 @@ const viewCodes = () => {
   const search = h('input', { type: 'search', placeholder: 'Search a code (H08, A11 3073) or a word', value: f.q, 'aria-label': 'Search',
     oninput: (e) => { f.q = e.target.value; S.page = 0; refreshList(); } });
   const typeSel = h('select', { 'aria-label': 'Type', onchange: (e) => { f.cls = e.target.value; S.page = 0; renderAll(); } },
-    h('option', { value: '' }, 'All types'), ...Object.keys(S.brand.classes).map((c) => h('option', { value: c, selected: c === f.cls }, `${sevName(sevOfClass(c))} – ${firstLine(S.texts[S.brand.default]?.classes?.[c]?.title ?? c)}`)));
+    h('option', { value: '' }, 'All types'), ...typeOptions(f.cls));
   const modeSel = h('select', { 'aria-label': 'Show', onchange: (e) => { f.mode = e.target.value; S.page = 0; renderAll(); } },
     ...[['all', 'Show all codes'], ...(defLang ? [] : [['missing', `Not yet in ${langName(S.lang)}`], ['machine', 'Machine translated, not checked']]), ['changed', 'Changed by me']]
       .map(([v, t]) => h('option', { value: v, selected: v === f.mode }, t)));
@@ -569,7 +585,7 @@ const openEntry = (id) => {
   const msg = h('div');
   const code = h('input', { value: row[1], size: 10, 'aria-label': 'Code' });
   const add = h('input', { value: row[2] ?? '', size: 8, inputmode: 'numeric', 'aria-label': 'Number after the code' });
-  const cls = h('select', { 'aria-label': 'Type' }, ...(isNew ? [h('option', { value: '' }, 'Choose how serious it is…')] : []), ...Object.keys(S.brand.classes).map((c) => h('option', { value: c, selected: c === row[3] }, `${sevName(sevOfClass(c))} – ${firstLine(S.texts[def]?.classes?.[c]?.title ?? c)}`)));
+  const cls = h('select', { 'aria-label': 'Type' }, ...(isNew ? [h('option', { value: '' }, 'Choose how serious it is…')] : []), ...typeOptions(row[3]));
   const typeHint = h('p', { class: 'hint' });
   const showHint = () => { typeHint.textContent = cls.value ? (SEV[sevOfClass(cls.value)] ?? SEV.unknown)[1] : 'Not sure? Choose the type whose description fits best.'; };
   cls.onchange = showHint;
