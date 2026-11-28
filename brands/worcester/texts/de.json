@@ -1,0 +1,29 @@
+{
+  "lang": "de",
+  "notice": "Keine Gewähr für die Richtigkeit und Vollständigkeit der Erklärungen: Störungscodes und Maßnahmen können sich zwischen Gerätegenerationen und Softwareständen ändern. Nutzung auf eigene Verantwortung; die Dokumentation des Geräts und ein qualifizierter Installateur gehen vor.",
+  "classes": {
+    "1": {"title":"Kategorie 1","meaning":"Das Gerät ist gesperrt, bis es aus- und wieder eingeschaltet wurde."},
+    "2": {"title":"Kategorie 2","meaning":"Das Gerät ist gesperrt, bis die Ursache der Störung beseitigt wurde."},
+    "3": {"title":"Kategorie 3","meaning":"Das Gerät bleibt mit eingeschränkter Funktion in Betrieb."},
+    "4": {"title":"Kategorie 4","meaning":"Das Gerät ist gesperrt und verriegelt (Reset-Taste und Störungs-LED blinken), bis die Ursache der Störung beseitigt und das Gerät entriegelt wurde. Gerät entriegeln: Reset-Taste 3 Sekunden drücken und loslassen. Nach dem Loslassen startet das Gerät neu."},
+    "2-4": {"title":"Kategorie 2 oder 4","meaning":"Je nach Ursache ist das Gerät gesperrt, bis die Ursache der Störung beseitigt wurde (Kategorie 2), oder es ist gesperrt und verriegelt, bis die Ursache beseitigt und das Gerät entriegelt wurde (Kategorie 4)."}
+  },
+  "codes": {
+    "w-0001": {"title":"Pumpe mit geregelter Kennlinie ist trockengelaufen.","cause":"","fix":"Die Fehlersuchtabelle Schritt für Schritt abarbeiten (Tabelle 9, Seite 11 des Service-Heftes).","machine":true},
+    "w-0002": {"title":"Speicher-NTC-Fühler (Heat Bank) defekt. Das Gerät steht weiterhin für Heizanforderungen zur Verfügung.","cause":"","fix":"Die Fehlersuchtabelle Schritt für Schritt abarbeiten (Tabelle 10, Seite 12 des Service-Heftes).","machine":true},
+    "w-0003": {"title":"Externer Fußbodenheizungs-Thermostat defekt. Das Gerät steht NICHT für Anforderungen zur Verfügung.","cause":"","fix":"Die Fehlersuchtabelle Schritt für Schritt abarbeiten (Tabelle 11, Seite 12 des Service-Heftes).","machine":true},
+    "w-0004": {"title":"Wasser-NTC-Fühler defekt. (Das Gerät liefert weiterhin Warmwasser, aber mit geringerer Temperaturgenauigkeit.)","cause":"","fix":"Die Fehlersuchtabelle Schritt für Schritt abarbeiten (Tabelle 12, Seite 13 des Service-Heftes).","machine":true},
+    "w-0005": {"title":"BUS-Kommunikation zum Regler unterbrochen (Sollwert nicht empfangen).","cause":"","fix":"Die Fehlersuchtabelle Schritt für Schritt abarbeiten (Tabelle 13, Seite 14 des Service-Heftes).","machine":true},
+    "w-0006": {"title":"Kodierstecker nicht erkannt.","cause":"","fix":"Die Fehlersuchtabelle Schritt für Schritt abarbeiten (Tabelle 14, Seite 15 des Service-Heftes).","machine":true},
+    "w-0007": {"title":"Gebläsedrehzahl zu niedrig.","cause":"","fix":"Die Fehlersuchtabelle Schritt für Schritt abarbeiten (Tabelle 15, Seite 15 des Service-Heftes).","machine":true},
+    "w-0008": {"title":"Fehler am Außentemperaturfühler (Unterbrechung oder Kurzschluss).","cause":"","fix":"Die Fehlersuchtabelle Schritt für Schritt abarbeiten (Tabelle 16, Seite 16 des Service-Heftes).","machine":true},
+    "w-0009": {"title":"Vorlauftemperatur-NTC-Fühler defekt.","cause":"","fix":"Die Fehlersuchtabelle Schritt für Schritt abarbeiten (Tabelle 17, Seite 16 des Service-Heftes).","machine":true},
+    "w-0010": {"title":"Sicherheitstemperaturkreis hat ausgelöst.","cause":"","fix":"Die Fehlersuchtabelle Schritt für Schritt abarbeiten (Tabelle 18, Seite 18 des Service-Heftes).","machine":true},
+    "w-0011": {"title":"Im Betrieb: Flamme nicht erkannt.","cause":"","fix":"Die Fehlersuchtabelle Schritt für Schritt abarbeiten (Tabelle 19, Seite 21 des Service-Heftes).","machine":true},
+    "w-0012": {"title":"Interner Fehler.","cause":"","fix":"Die Fehlersuchtabelle Schritt für Schritt abarbeiten (Tabelle 20, Seite 21 des Service-Heftes).","machine":true},
+    "w-0013": {"title":"Obwohl das Gerät abschaltet, wird weiterhin eine Flamme erkannt.","cause":"","fix":"Die Fehlersuchtabelle Schritt für Schritt abarbeiten (Tabelle 21, Seite 22 des Service-Heftes).","machine":true},
+    "w-0014": {"title":"Nach dem Abschalten des Geräts wird eine Flamme erkannt.","cause":"","fix":"Die Fehlersuchtabelle Schritt für Schritt abarbeiten (Tabelle 22, Seite 23 des Service-Heftes).","machine":true},
+    "w-0015": {"title":"Reset-Taste versehentlich gedrückt.","cause":"","fix":"• Reset-Taste 3 Sekunden drücken und loslassen. Nach dem Loslassen startet das Gerät neu.","machine":true},
+    "w-0016": {"title":"Der Brenner hat seit der letzten Überprüfung des Kessels 2324 Stunden gelaufen. Das Display zeigt SE im Wechsel mit der Vorlauftemperatur.","cause":"","fix":"• Die jährliche Verbrennungs- und Sicherheitsprüfung des Kessels durchführen.\n• Nach der Wartung in der Servicefunktion 5.A (Wartungserinnerung zurücksetzen) den Wert 0 speichern, um das Serviceintervall zurückzusetzen.","machine":true}
+  }
+}

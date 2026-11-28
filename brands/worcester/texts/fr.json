@@ -1,0 +1,29 @@
+{
+  "lang": "fr",
+  "notice": "Aucune garantie que les explications soient exactes ou complètes : les codes de défaut et les remèdes peuvent changer selon les générations d'appareils et les versions logicielles. Utilisation à vos risques ; suivez la documentation de votre produit et faites appel à un installateur qualifié.",
+  "classes": {
+    "1": {"title":"Catégorie 1","meaning":"L'appareil est bloqué jusqu'à ce qu'il soit éteint puis rallumé."},
+    "2": {"title":"Catégorie 2","meaning":"L'appareil est bloqué jusqu'à ce que la cause du défaut soit éliminée."},
+    "3": {"title":"Catégorie 3","meaning":"L'appareil continue de fonctionner avec des fonctions limitées."},
+    "4": {"title":"Catégorie 4","meaning":"L'appareil est bloqué et verrouillé (le bouton de réinitialisation et la LED de défaut clignotent) jusqu'à ce que la cause du défaut soit éliminée et l'appareil déverrouillé. Déverrouillage : appuyer 3 secondes sur le bouton de réinitialisation puis le relâcher. Après le relâchement, l'appareil redémarre."},
+    "2-4": {"title":"Catégorie 2 ou 4","meaning":"Selon la cause, l'appareil est bloqué jusqu'à ce que la cause du défaut soit éliminée (catégorie 2), ou bien il est bloqué et verrouillé jusqu'à ce que la cause soit éliminée et l'appareil déverrouillé (catégorie 4)."}
+  },
+  "codes": {
+    "w-0001": {"title":"La pompe à caractéristique régulée a tourné à sec.","cause":"","fix":"Suivre pas à pas le tableau de recherche de défaut (tableau 9, page 11 du livret de service).","machine":true},
+    "w-0002": {"title":"Sonde CTN du ballon tampon (Heat Bank) défectueuse. L'appareil reste disponible pour les demandes de chauffage.","cause":"","fix":"Suivre pas à pas le tableau de recherche de défaut (tableau 10, page 12 du livret de service).","machine":true},
+    "w-0003": {"title":"Thermostat externe du plancher chauffant défectueux. L'appareil n'est PAS disponible pour les demandes.","cause":"","fix":"Suivre pas à pas le tableau de recherche de défaut (tableau 11, page 12 du livret de service).","machine":true},
+    "w-0004": {"title":"Sonde CTN d'eau défectueuse. (La chaudière produit toujours de l'eau chaude, mais avec une moindre précision de température.)","cause":"","fix":"Suivre pas à pas le tableau de recherche de défaut (tableau 12, page 13 du livret de service).","machine":true},
+    "w-0005": {"title":"Communication BUS avec le programmateur interrompue (consigne non reçue).","cause":"","fix":"Suivre pas à pas le tableau de recherche de défaut (tableau 13, page 14 du livret de service).","machine":true},
+    "w-0006": {"title":"Fiche de codage non détectée.","cause":"","fix":"Suivre pas à pas le tableau de recherche de défaut (tableau 14, page 15 du livret de service).","machine":true},
+    "w-0007": {"title":"Vitesse du ventilateur trop faible.","cause":"","fix":"Suivre pas à pas le tableau de recherche de défaut (tableau 15, page 15 du livret de service).","machine":true},
+    "w-0008": {"title":"Défaut de la sonde de température extérieure (circuit ouvert ou court-circuit).","cause":"","fix":"Suivre pas à pas le tableau de recherche de défaut (tableau 16, page 16 du livret de service).","machine":true},
+    "w-0009": {"title":"Sonde CTN de température de départ défectueuse.","cause":"","fix":"Suivre pas à pas le tableau de recherche de défaut (tableau 17, page 16 du livret de service).","machine":true},
+    "w-0010": {"title":"Le circuit de sécurité de température s'est déclenché.","cause":"","fix":"Suivre pas à pas le tableau de recherche de défaut (tableau 18, page 18 du livret de service).","machine":true},
+    "w-0011": {"title":"En fonctionnement : flamme non détectée.","cause":"","fix":"Suivre pas à pas le tableau de recherche de défaut (tableau 19, page 21 du livret de service).","machine":true},
+    "w-0012": {"title":"Défaut interne.","cause":"","fix":"Suivre pas à pas le tableau de recherche de défaut (tableau 20, page 21 du livret de service).","machine":true},
+    "w-0013": {"title":"Bien que l'appareil s'arrête, une flamme est toujours détectée.","cause":"","fix":"Suivre pas à pas le tableau de recherche de défaut (tableau 21, page 22 du livret de service).","machine":true},
+    "w-0014": {"title":"Une flamme est détectée après l'arrêt de l'appareil.","cause":"","fix":"Suivre pas à pas le tableau de recherche de défaut (tableau 22, page 23 du livret de service).","machine":true},
+    "w-0015": {"title":"Bouton de réinitialisation enfoncé par inadvertance.","cause":"","fix":"• Appuyer 3 secondes sur le bouton de réinitialisation puis le relâcher. Après le relâchement, l'appareil redémarre.","machine":true},
+    "w-0016": {"title":"Le brûleur a fonctionné 2324 heures depuis le dernier contrôle de la chaudière. L'afficheur indique SE en alternance avec la température de départ.","cause":"","fix":"• Effectuer le contrôle annuel de la combustion et de la sécurité de la chaudière.\n• Après l'inspection, enregistrer la valeur 0 dans la fonction de service 5.A (réinitialiser le rappel d'entretien) pour remettre à zéro l'intervalle d'entretien.","machine":true}
+  }
+}

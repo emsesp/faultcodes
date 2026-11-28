@@ -1,0 +1,29 @@
+{
+  "lang": "nl",
+  "notice": "Geen garantie dat de uitleg juist of volledig is: storingscodes en oplossingen kunnen verschillen tussen toestelgeneraties en softwareversies. Gebruik op eigen risico; volg de documentatie van uw toestel en een erkend installateur.",
+  "classes": {
+    "1": {"title":"Categorie 1","meaning":"Het toestel is geblokkeerd totdat het uit- en weer ingeschakeld is."},
+    "2": {"title":"Categorie 2","meaning":"Het toestel is geblokkeerd totdat de oorzaak van de storing is verholpen."},
+    "3": {"title":"Categorie 3","meaning":"Het toestel blijft met beperkte functie in bedrijf."},
+    "4": {"title":"Categorie 4","meaning":"Het toestel is geblokkeerd en vergrendeld (resettoets en storings-LED knipperen) totdat de oorzaak van de storing is verholpen en het toestel is ontgrendeld. Toestel ontgrendelen: houd de resettoets 3 seconden ingedrukt en laat hem los. Na het loslaten start het toestel opnieuw op."},
+    "2-4": {"title":"Categorie 2 of 4","meaning":"Afhankelijk van de oorzaak is het toestel geblokkeerd totdat de oorzaak van de storing is verholpen (categorie 2), of is het geblokkeerd en vergrendeld totdat de oorzaak is verholpen en het toestel is ontgrendeld (categorie 4)."}
+  },
+  "codes": {
+    "w-0001": {"title":"Pomp met geregelde karakteristiek is drooggelopen.","cause":"","fix":"Volg de storingstabel stap voor stap (tabel 9, pagina 11 van het servicehandboek).","machine":true},
+    "w-0002": {"title":"NTC-sensor van het buffervat (Heat Bank) defect. Het toestel blijft beschikbaar voor verwarmingsvragen.","cause":"","fix":"Volg de storingstabel stap voor stap (tabel 10, pagina 12 van het servicehandboek).","machine":true},
+    "w-0003": {"title":"Externe vloerverwarmingsthermostaat defect. Het toestel is NIET beschikbaar voor warmtevragen.","cause":"","fix":"Volg de storingstabel stap voor stap (tabel 11, pagina 12 van het servicehandboek).","machine":true},
+    "w-0004": {"title":"Water-NTC-sensor defect. (De ketel maakt nog warm water, maar met een lagere nauwkeurigheid van de temperatuur.)","cause":"","fix":"Volg de storingstabel stap voor stap (tabel 12, pagina 13 van het servicehandboek).","machine":true},
+    "w-0005": {"title":"BUS-communicatie met de programmeur onderbroken (ingestelde waarde niet ontvangen).","cause":"","fix":"Volg de storingstabel stap voor stap (tabel 13, pagina 14 van het servicehandboek).","machine":true},
+    "w-0006": {"title":"Codeerstekker niet herkend.","cause":"","fix":"Volg de storingstabel stap voor stap (tabel 14, pagina 15 van het servicehandboek).","machine":true},
+    "w-0007": {"title":"Ventilatortoerental te laag.","cause":"","fix":"Volg de storingstabel stap voor stap (tabel 15, pagina 15 van het servicehandboek).","machine":true},
+    "w-0008": {"title":"Storing in de buitentemperatuursensor (onderbreking of kortsluiting).","cause":"","fix":"Volg de storingstabel stap voor stap (tabel 16, pagina 16 van het servicehandboek).","machine":true},
+    "w-0009": {"title":"NTC-sensor van de aanvoertemperatuur defect.","cause":"","fix":"Volg de storingstabel stap voor stap (tabel 17, pagina 16 van het servicehandboek).","machine":true},
+    "w-0010": {"title":"Het veiligheidstemperatuurcircuit is geactiveerd.","cause":"","fix":"Volg de storingstabel stap voor stap (tabel 18, pagina 18 van het servicehandboek).","machine":true},
+    "w-0011": {"title":"Tijdens bedrijf: vlam niet gedetecteerd.","cause":"","fix":"Volg de storingstabel stap voor stap (tabel 19, pagina 21 van het servicehandboek).","machine":true},
+    "w-0012": {"title":"Interne storing.","cause":"","fix":"Volg de storingstabel stap voor stap (tabel 20, pagina 21 van het servicehandboek).","machine":true},
+    "w-0013": {"title":"Hoewel het toestel uitschakelt, wordt nog steeds een vlam gedetecteerd.","cause":"","fix":"Volg de storingstabel stap voor stap (tabel 21, pagina 22 van het servicehandboek).","machine":true},
+    "w-0014": {"title":"Nadat het toestel uitschakelt, wordt een vlam gedetecteerd.","cause":"","fix":"Volg de storingstabel stap voor stap (tabel 22, pagina 23 van het servicehandboek).","machine":true},
+    "w-0015": {"title":"Resettoets per ongeluk ingedrukt.","cause":"","fix":"• Houd de resettoets 3 seconden ingedrukt en laat hem los. Na het loslaten start het toestel opnieuw op.","machine":true},
+    "w-0016": {"title":"De brander heeft 2324 uur gebrand sinds de ketel voor het laatst is gecontroleerd. Het display toont SE afwisselend met de aanvoertemperatuur.","cause":"","fix":"• Voer de jaarlijkse verbrandings- en veiligheidscontrole van de ketel uit.\n• Sla na de servicebeurt in servicefunctie 5.A (servicemelding resetten) de waarde 0 op om het serviceinterval terug te zetten.","machine":true}
+  }
+}

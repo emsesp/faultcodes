@@ -1,0 +1,29 @@
+{
+  "lang": "hu",
+  "notice": "Nincs garancia arra, hogy a magyarázatok helyesek vagy teljesek: a hibakódok és az elhárítási lépések készüléknemzedékenként és szoftververziónként eltérhetnek. Használat saját felelősségre; kövesse a készülék dokumentációját, és forduljon szakképzett szerelőhöz.",
+  "classes": {
+    "1": {"title":"1. kategória","meaning":"A készülék le van tiltva, amíg ki, majd újra be nem kapcsolják."},
+    "2": {"title":"2. kategória","meaning":"A készülék le van tiltva, amíg a hiba okát meg nem szüntetik."},
+    "3": {"title":"3. kategória","meaning":"A készülék korlátozott funkcióval tovább működik."},
+    "4": {"title":"4. kategória","meaning":"A készülék le van tiltva és zárolva van (a reset gomb és a hibajelző LED villog), amíg a hiba okát meg nem szüntetik, és a készüléket fel nem oldják. A feloldás módja: nyomja meg a reset gombot 3 másodpercig, majd engedje el. Az elengedés után a készülék újraindul."},
+    "2-4": {"title":"2. vagy 4. kategória","meaning":"Az októl függően a készülék le van tiltva, amíg a hiba okát meg nem szüntetik (2. kategória), vagy le van tiltva és zárolva van, amíg az okot meg nem szüntetik, és a készüléket fel nem oldják (4. kategória)."}
+  },
+  "codes": {
+    "w-0001": {"title":"A szabályozott jelleggörbéjű szivattyú szárazon futott.","cause":"","fix":"Kövesse lépésről lépésre a hibakeresési táblázatot (9. táblázat, a szervizfüzet 11. oldala).","machine":true},
+    "w-0002": {"title":"A puffertároló (Heat Bank) NTC érzékelője hibás. A készülék továbbra is használható fűtési igényekhez.","cause":"","fix":"Kövesse lépésről lépésre a hibakeresési táblázatot (10. táblázat, a szervizfüzet 12. oldala).","machine":true},
+    "w-0003": {"title":"A külső padlófűtés-termosztát hibás. A készülék NEM használható igényekhez.","cause":"","fix":"Kövesse lépésről lépésre a hibakeresési táblázatot (11. táblázat, a szervizfüzet 12. oldala).","machine":true},
+    "w-0004": {"title":"A víz NTC érzékelője hibás. (A kazán továbbra is állít elő melegvizet, de kisebb hőmérséklet-pontossággal.)","cause":"","fix":"Kövesse lépésről lépésre a hibakeresési táblázatot (12. táblázat, a szervizfüzet 13. oldala).","machine":true},
+    "w-0005": {"title":"A BUS-kommunikáció a programozóval megszakadt (a beállított érték nem érkezett meg).","cause":"","fix":"Kövesse lépésről lépésre a hibakeresési táblázatot (13. táblázat, a szervizfüzet 14. oldala).","machine":true},
+    "w-0006": {"title":"A kódolódugó nem található.","cause":"","fix":"Kövesse lépésről lépésre a hibakeresési táblázatot (14. táblázat, a szervizfüzet 15. oldala).","machine":true},
+    "w-0007": {"title":"A ventilátor fordulatszáma túl alacsony.","cause":"","fix":"Kövesse lépésről lépésre a hibakeresési táblázatot (15. táblázat, a szervizfüzet 15. oldala).","machine":true},
+    "w-0008": {"title":"Hiba a külső hőmérséklet-érzékelőben (szakadás vagy rövidzár).","cause":"","fix":"Kövesse lépésről lépésre a hibakeresési táblázatot (16. táblázat, a szervizfüzet 16. oldala).","machine":true},
+    "w-0009": {"title":"Az előremenő hőmérséklet NTC érzékelője hibás.","cause":"","fix":"Kövesse lépésről lépésre a hibakeresési táblázatot (17. táblázat, a szervizfüzet 16. oldala).","machine":true},
+    "w-0010": {"title":"A biztonsági hőmérséklet-kör megszólalt.","cause":"","fix":"Kövesse lépésről lépésre a hibakeresési táblázatot (18. táblázat, a szervizfüzet 18. oldala).","machine":true},
+    "w-0011": {"title":"Üzem közben: nem észlelhető láng.","cause":"","fix":"Kövesse lépésről lépésre a hibakeresési táblázatot (19. táblázat, a szervizfüzet 21. oldala).","machine":true},
+    "w-0012": {"title":"Belső hiba.","cause":"","fix":"Kövesse lépésről lépésre a hibakeresési táblázatot (20. táblázat, a szervizfüzet 21. oldala).","machine":true},
+    "w-0013": {"title":"Bár a készülék lekapcsol, a láng továbbra is észlelhető.","cause":"","fix":"Kövesse lépésről lépésre a hibakeresési táblázatot (21. táblázat, a szervizfüzet 22. oldala).","machine":true},
+    "w-0014": {"title":"A készülék lekapcsolása után láng észlelhető.","cause":"","fix":"Kövesse lépésről lépésre a hibakeresési táblázatot (22. táblázat, a szervizfüzet 23. oldala).","machine":true},
+    "w-0015": {"title":"A reset gombot véletlenül megnyomták.","cause":"","fix":"• Nyomja meg a reset gombot 3 másodpercig, majd engedje el. Az elengedés után a készülék újraindul.","machine":true},
+    "w-0016": {"title":"Az égő a kazán utolsó ellenőrzése óta 2324 órát üzemelt. A kijelzőn az SE váltakozik az előremenő hőmérséklettel.","cause":"","fix":"• Végezze el a kazán éves égési és biztonsági ellenőrzését.\n• A szervizellenőrzés után tárolja a 0 értéket az 5.A szervizfunkcióban (szervizemlékeztető visszaállítása), hogy visszaállítsa a szervizintervallumot.","machine":true}
+  }
+}

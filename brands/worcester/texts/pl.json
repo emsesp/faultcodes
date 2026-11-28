@@ -1,0 +1,29 @@
+{
+  "lang": "pl",
+  "notice": "Brak gwarancji, że wyjaśnienia są poprawne lub kompletne: kody usterek i sposoby ich usunięcia mogą się różnić w zależności od generacji urządzeń i wersji oprogramowania. Używasz na własną odpowiedzialność; stosuj się do dokumentacji urządzenia i skorzystaj z pomocy wykwalifikowanego instalatora.",
+  "classes": {
+    "1": {"title":"Kategoria 1","meaning":"Urządzenie jest zablokowane, dopóki nie zostanie wyłączone i ponownie włączone."},
+    "2": {"title":"Kategoria 2","meaning":"Urządzenie jest zablokowane, dopóki przyczyna usterki nie zostanie usunięta."},
+    "3": {"title":"Kategoria 3","meaning":"Urządzenie nadal pracuje z ograniczoną funkcjonalnością."},
+    "4": {"title":"Kategoria 4","meaning":"Urządzenie jest zablokowane i zaryglowane (przycisk reset i dioda LED usterki migają), dopóki przyczyna usterki nie zostanie usunięta, a urządzenie odblokowane. Odblokowanie: nacisnąć przycisk reset na 3 sekundy i zwolnić. Po zwolnieniu urządzenie uruchamia się ponownie."},
+    "2-4": {"title":"Kategoria 2 lub 4","meaning":"W zależności od przyczyny urządzenie jest zablokowane, dopóki przyczyna usterki nie zostanie usunięta (kategoria 2), albo jest zablokowane i zaryglowane, dopóki przyczyna nie zostanie usunięta, a urządzenie odblokowane (kategoria 4)."}
+  },
+  "codes": {
+    "w-0001": {"title":"Pompa o regulowanej charakterystyce pracowała na sucho.","cause":"","fix":"Postępować krok po kroku według tabeli wyszukiwania usterek (tabela 9, strona 11 broszury serwisowej).","machine":true},
+    "w-0002": {"title":"Uszkodzony czujnik NTC zasobnika buforowego (Heat Bank). Urządzenie nadal jest dostępne dla zapotrzebowania na ogrzewanie.","cause":"","fix":"Postępować krok po kroku według tabeli wyszukiwania usterek (tabela 10, strona 12 broszury serwisowej).","machine":true},
+    "w-0003": {"title":"Uszkodzony zewnętrzny termostat ogrzewania podłogowego. Urządzenie NIE jest dostępne dla zapotrzebowania.","cause":"","fix":"Postępować krok po kroku według tabeli wyszukiwania usterek (tabela 11, strona 12 broszury serwisowej).","machine":true},
+    "w-0004": {"title":"Uszkodzony czujnik NTC wody. (Kocioł nadal wytwarza ciepłą wodę, ale z mniejszą dokładnością temperatury.)","cause":"","fix":"Postępować krok po kroku według tabeli wyszukiwania usterek (tabela 12, strona 13 broszury serwisowej).","machine":true},
+    "w-0005": {"title":"Przerwana komunikacja BUS z programatorem (nie odebrano wartości zadanej).","cause":"","fix":"Postępować krok po kroku według tabeli wyszukiwania usterek (tabela 13, strona 14 broszury serwisowej).","machine":true},
+    "w-0006": {"title":"Nie wykryto wtyku kodującego.","cause":"","fix":"Postępować krok po kroku według tabeli wyszukiwania usterek (tabela 14, strona 15 broszury serwisowej).","machine":true},
+    "w-0007": {"title":"Zbyt niska prędkość obrotowa wentylatora.","cause":"","fix":"Postępować krok po kroku według tabeli wyszukiwania usterek (tabela 15, strona 15 broszury serwisowej).","machine":true},
+    "w-0008": {"title":"Usterka czujnika temperatury zewnętrznej (przerwa lub zwarcie).","cause":"","fix":"Postępować krok po kroku według tabeli wyszukiwania usterek (tabela 16, strona 16 broszury serwisowej).","machine":true},
+    "w-0009": {"title":"Uszkodzony czujnik NTC temperatury zasilania.","cause":"","fix":"Postępować krok po kroku według tabeli wyszukiwania usterek (tabela 17, strona 16 broszury serwisowej).","machine":true},
+    "w-0010": {"title":"Zadziałał obwód zabezpieczenia temperaturowego.","cause":"","fix":"Postępować krok po kroku według tabeli wyszukiwania usterek (tabela 18, strona 18 broszury serwisowej).","machine":true},
+    "w-0011": {"title":"Podczas pracy: nie wykryto płomienia.","cause":"","fix":"Postępować krok po kroku według tabeli wyszukiwania usterek (tabela 19, strona 21 broszury serwisowej).","machine":true},
+    "w-0012": {"title":"Usterka wewnętrzna.","cause":"","fix":"Postępować krok po kroku według tabeli wyszukiwania usterek (tabela 20, strona 21 broszury serwisowej).","machine":true},
+    "w-0013": {"title":"Mimo wyłączenia urządzenia nadal wykrywany jest płomień.","cause":"","fix":"Postępować krok po kroku według tabeli wyszukiwania usterek (tabela 21, strona 22 broszury serwisowej).","machine":true},
+    "w-0014": {"title":"Po wyłączeniu urządzenia wykrywany jest płomień.","cause":"","fix":"Postępować krok po kroku według tabeli wyszukiwania usterek (tabela 22, strona 23 broszury serwisowej).","machine":true},
+    "w-0015": {"title":"Przycisk reset został naciśnięty przypadkowo.","cause":"","fix":"• Nacisnąć przycisk reset na 3 sekundy i zwolnić. Po zwolnieniu urządzenie uruchamia się ponownie.","machine":true},
+    "w-0016": {"title":"Palnik pracował 2324 godziny od ostatniej kontroli kotła. Wyświetlacz pokazuje SE naprzemiennie z temperaturą zasilania.","cause":"","fix":"• Wykonać coroczną kontrolę spalania i bezpieczeństwa kotła.\n• Po przeglądzie zapisać wartość 0 w funkcji serwisowej 5.A (resetowanie przypomnienia serwisowego), aby zresetować interwał serwisowy.","machine":true}
+  }
+}

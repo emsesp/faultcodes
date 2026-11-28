@@ -1,0 +1,29 @@
+{
+  "lang": "sk",
+  "notice": "Žiadna záruka, že vysvetlenia sú správne alebo úplné: kódy porúch a opatrenia sa môžu líšiť medzi generáciami zariadení a verziami softvéru. Používanie na vlastné riziko; riaďte sa dokumentáciou zariadenia a obráťte sa na kvalifikovaného inštalatéra.",
+  "classes": {
+    "1": {"title":"Kategória 1","meaning":"Zariadenie je zablokované, kým sa nevypne a znova nezapne."},
+    "2": {"title":"Kategória 2","meaning":"Zariadenie je zablokované, kým sa neodstráni príčina poruchy."},
+    "3": {"title":"Kategória 3","meaning":"Zariadenie naďalej pracuje s obmedzenou funkciou."},
+    "4": {"title":"Kategória 4","meaning":"Zariadenie je zablokované a uzamknuté (tlačidlo reset a LED indikátor poruchy blikajú), kým sa neodstráni príčina poruchy a zariadenie sa neodomkne. Odomknutie: stlačte tlačidlo reset na 3 sekundy a pustite ho. Po pustení sa zariadenie znova spustí."},
+    "2-4": {"title":"Kategória 2 alebo 4","meaning":"V závislosti od príčiny je zariadenie zablokované, kým sa neodstráni príčina poruchy (kategória 2), alebo je zablokované a uzamknuté, kým sa neodstráni príčina a zariadenie sa neodomkne (kategória 4)."}
+  },
+  "codes": {
+    "w-0001": {"title":"Čerpadlo s regulovanou charakteristikou bežalo nasucho.","cause":"","fix":"Postupujte krok za krokom podľa tabuľky na vyhľadávanie porúch (tabuľka 9, strana 11 servisného zošita).","machine":true},
+    "w-0002": {"title":"Poškodený NTC snímač zásobníka (Heat Bank). Zariadenie je naďalej k dispozícii pre požiadavky na vykurovanie.","cause":"","fix":"Postupujte krok za krokom podľa tabuľky na vyhľadávanie porúch (tabuľka 10, strana 12 servisného zošita).","machine":true},
+    "w-0003": {"title":"Poškodený externý termostat podlahového kúrenia. Zariadenie NIE JE k dispozícii pre požiadavky.","cause":"","fix":"Postupujte krok za krokom podľa tabuľky na vyhľadávanie porúch (tabuľka 11, strana 12 servisného zošita).","machine":true},
+    "w-0004": {"title":"Poškodený NTC snímač vody. (Kotol naďalej vyrába teplú vodu, ale s menšou presnosťou teploty.)","cause":"","fix":"Postupujte krok za krokom podľa tabuľky na vyhľadávanie porúch (tabuľka 12, strana 13 servisného zošita).","machine":true},
+    "w-0005": {"title":"Komunikácia BUS s programátorom je prerušená (požadovaná hodnota nebola prijatá).","cause":"","fix":"Postupujte krok za krokom podľa tabuľky na vyhľadávanie porúch (tabuľka 13, strana 14 servisného zošita).","machine":true},
+    "w-0006": {"title":"Kódovacia zástrčka nebola rozpoznaná.","cause":"","fix":"Postupujte krok za krokom podľa tabuľky na vyhľadávanie porúch (tabuľka 14, strana 15 servisného zošita).","machine":true},
+    "w-0007": {"title":"Príliš nízke otáčky ventilátora.","cause":"","fix":"Postupujte krok za krokom podľa tabuľky na vyhľadávanie porúch (tabuľka 15, strana 15 servisného zošita).","machine":true},
+    "w-0008": {"title":"Porucha snímača vonkajšej teploty (prerušenie alebo skrat).","cause":"","fix":"Postupujte krok za krokom podľa tabuľky na vyhľadávanie porúch (tabuľka 16, strana 16 servisného zošita).","machine":true},
+    "w-0009": {"title":"Poškodený NTC snímač teploty vykurovacej vody (prívod).","cause":"","fix":"Postupujte krok za krokom podľa tabuľky na vyhľadávanie porúch (tabuľka 17, strana 16 servisného zošita).","machine":true},
+    "w-0010": {"title":"Zareagoval bezpečnostný teplotný obvod.","cause":"","fix":"Postupujte krok za krokom podľa tabuľky na vyhľadávanie porúch (tabuľka 18, strana 18 servisného zošita).","machine":true},
+    "w-0011": {"title":"Počas prevádzky: plameň nebol zistený.","cause":"","fix":"Postupujte krok za krokom podľa tabuľky na vyhľadávanie porúch (tabuľka 19, strana 21 servisného zošita).","machine":true},
+    "w-0012": {"title":"Vnútorná porucha.","cause":"","fix":"Postupujte krok za krokom podľa tabuľky na vyhľadávanie porúch (tabuľka 20, strana 21 servisného zošita).","machine":true},
+    "w-0013": {"title":"Hoci sa zariadenie vypne, plameň sa stále zisťuje.","cause":"","fix":"Postupujte krok za krokom podľa tabuľky na vyhľadávanie porúch (tabuľka 21, strana 22 servisného zošita).","machine":true},
+    "w-0014": {"title":"Po vypnutí zariadenia sa zisťuje plameň.","cause":"","fix":"Postupujte krok za krokom podľa tabuľky na vyhľadávanie porúch (tabuľka 22, strana 23 servisného zošita).","machine":true},
+    "w-0015": {"title":"Tlačidlo reset bolo stlačené omylom.","cause":"","fix":"• Stlačte tlačidlo reset na 3 sekundy a pustite ho. Po pustení sa zariadenie znova spustí.","machine":true},
+    "w-0016": {"title":"Horák bežal 2324 hodín od poslednej kontroly kotla. Displej zobrazuje SE striedavo s teplotou vykurovacej vody.","cause":"","fix":"• Vykonajte každoročnú kontrolu spaľovania a bezpečnosti kotla.\n• Po servisnej prehliadke uložte hodnotu 0 v servisnej funkcii 5.A (reset servisnej pripomienky), aby ste vynulovali servisný interval.","machine":true}
+  }
+}

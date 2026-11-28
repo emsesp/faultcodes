@@ -40,7 +40,13 @@
       "default": "en",
       "version": "2026-11-28",
       "languages": [
-        "en"
+        "en",
+        "de",
+        "fr",
+        "hu",
+        "nl",
+        "pl",
+        "sk"
       ],
       "entries": 16
     }
