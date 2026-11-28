@@ -447,6 +447,31 @@ const typeOptions = (selected) => {
     h('optgroup', { label: `${sevName(sv)} – ${(SEV[sv] ?? SEV.unknown)[1].toLowerCase()}` },
       ...ids.filter((id) => sevOfClass(id) === sv).sort((a, b) => Number(a) - Number(b) || a.localeCompare(b)).map((id) => h('option', { value: id, selected: id === selected }, typeLabel(id)))));
 };
+// a new type of message: the manufacturer has more than the list offers
+const createType = (severity, title, meaning) => {
+  const def = S.brand.default;
+  const base = slug(title).slice(0, 14).replace(/-+$/, '') || 'type';
+  let id = base;
+  for (let i = 2; S.brand.classes[id]; i++) id = `${base.slice(0, 12).replace(/-+$/, '')}-${i}`;
+  S.brand.classes[id] = { severity };
+  S.texts[def].classes[id] = { title, meaning };
+  return id;
+};
+// the small form to add a type; onCreated gets the id of the new type
+const typeForm = (onCreated) => {
+  const msg = h('div');
+  const sev = h('select', { 'aria-label': 'How serious' }, ...Object.entries(SEV).map(([k, v]) => h('option', { value: k, selected: k === 'warn' }, `${v[0]} – ${v[1]}`)));
+  const title = h('input', { placeholder: `Name of the type, in ${langName(S.brand.default)}`, 'aria-label': 'Name of the type' });
+  const meaning = h('textarea', { 'aria-label': 'What the type means', placeholder: 'What does it mean when a code has this type? (optional)' });
+  return h('div', { class: 'picker' },
+    h('label', {}, 'How serious is a code of this type?'), sev,
+    h('label', {}, `Name of the type (in ${langName(S.brand.default)})`), title,
+    h('label', {}, 'What it means'), meaning, msg,
+    h('div', { class: 'row', style: 'margin-top:10px' }, h('button', { class: 'primary', onclick: () => {
+      if (!title.value.trim()) return msg.replaceChildren(h('div', { class: 'msg err' }, 'Give the type a name.'));
+      onCreated(createType(sev.value, title.value.trim(), meaning.value.trim()));
+    } }, 'Add the type')));
+};
 const sevDot = (c) => h('span', { class: 'sev', title: sevName(sevOfClass(c)), style: `background:${(SEV[sevOfClass(c)] ?? SEV.unknown)[2]}` });
 
 const viewCodes = () => {
@@ -590,6 +615,16 @@ const openEntry = (id) => {
   const showHint = () => { typeHint.textContent = cls.value ? (SEV[sevOfClass(cls.value)] ?? SEV.unknown)[1] : 'Not sure? Choose the type whose description fits best.'; };
   cls.onchange = showHint;
   showHint();
+  const typeBox = h('div');
+  const typeLink = h('button', { class: 'link', onclick: () => {
+    if (typeBox.firstChild) { typeBox.replaceChildren(); return; }
+    typeBox.replaceChildren(typeForm((newId) => {
+      cls.replaceChildren(...(isNew ? [h('option', { value: '' }, 'Choose how serious it is…')] : []), ...typeOptions(newId));
+      cls.value = newId;
+      showHint();
+      typeBox.replaceChildren();
+    }));
+  } }, 'The type you need is not in the list? Add a type');
   const pickerBox = h('div');
   const summary = h('p', { class: 'hint' });
   const updateSummary = () => { summary.textContent = all ? 'The code is used for every device of this manufacturer.' : (sel.size ? `Only for: ${[...sel].sort(sortNum).map(deviceName).join('; ')}` : 'Choose at least one device.'); };
@@ -662,7 +697,7 @@ const openEntry = (id) => {
       h('div', {}, h('label', {}, 'Code on the display'), code),
       h('div', {}, h('label', {}, 'Number after the code (if any)'), add)),
     h('p', { class: 'hint' }, 'Example: the display shows H08 and then 1018. Code = H08, number = 1018. Many devices show only a code.'),
-    h('label', {}, 'How serious is it?'), cls, typeHint,
+    h('label', {}, 'How serious is it?'), cls, typeHint, typeLink, typeBox,
     h('h3', {}, 'Which devices is it for?'),
     radio(true, 'All devices of this manufacturer'),
     radio(false, 'Only these devices'),
@@ -696,12 +731,11 @@ const viewSettings = () => {
     return h('div', { class: 'card' }, h('div', { class: 'row' }, sevDot(id), h('b', {}, firstLine(cur.title)), h('span', { class: 'muted' }, `${uses} codes`), !own && S.lang !== def ? h('span', { class: 'badge missing' }, 'not translated') : '', h('span', { class: 'grow' }), sev),
       h('label', {}, 'Title'), title, h('label', {}, 'What it means'), meaning);
   });
-  const addType = h('button', { onclick: () => {
-    let n = 1; let id = 'type-1'; while (b.classes[id]) id = `type-${++n}`;
-    b.classes[id] = { severity: 'warn' };
-    S.texts[def].classes[id] = { title: 'New type', meaning: '' };
-    renderAll();
-  } }, 'Add a type');
+  const addTypeBox = h('div');
+  const addType = h('div', {}, h('button', { onclick: () => {
+    if (addTypeBox.firstChild) { addTypeBox.replaceChildren(); return; }
+    addTypeBox.replaceChildren(typeForm(() => renderAll()));
+  } }, 'Add a type'), addTypeBox);
   const groups = Object.entries(b.scopes ?? {}).map(([id, sc]) => {
     const uses = S.codes.filter((r) => r[4] === id).length;
     return h('div', { class: 'card' }, h('div', { class: 'row' }, h('b', {}, sc.name), h('span', { class: 'muted' }, `${uses} codes`), h('span', { class: 'grow' }),
