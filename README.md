@@ -17,7 +17,7 @@ your product and a qualified installer. The texts remain the property of their m
 
 | Manufacturer | Language | Entries | Version | Download |
 | --- | --- | --- | --- | --- |
-| Buderus | Deutsch (`de`) | 1160 | 2026-11-22 | [buderus.de.json](packs/buderus/buderus.de.json) |
+| Buderus | Deutsch (`de`) | 1165 | 2026-11-28 | [buderus.de.json](packs/buderus/buderus.de.json) |
 | Junkers (Cerapur ZSB/ZWB ..-4C) | Deutsch (`de`) | 65 | 2026-11-28 | [junkers.de.json](packs/junkers/junkers.de.json) |
 | Nefit (ProLine HRC) | Nederlands (`nl`) | 95 | 2026-11-28 | [nefit.nl.json](packs/nefit/nefit.nl.json) |
 | Worcester (Greenstar CDi Classic) | English (`en`) | 16 | 2026-11-28 | [worcester.en.json](packs/worcester/worcester.en.json) |

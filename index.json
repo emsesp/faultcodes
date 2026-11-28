@@ -4,13 +4,13 @@
     {
       "brand": "buderus",
       "default": "de",
-      "version": "2026-11-22",
+      "version": "2026-11-28",
       "languages": [
         "de",
         "en",
         "nl"
       ],
-      "entries": 1160
+      "entries": 1165
     },
     {
       "brand": "junkers",
@@ -36,7 +36,7 @@
         "de",
         "en"
       ],
-      "entries": 1182,
+      "entries": 1186,
       "extends": [
         "buderus"
       ],

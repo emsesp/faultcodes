@@ -1179,6 +1179,11 @@
     "b-1157": {"title":"Zu viele Wiederanläufe trotz Entriegelung","cause":"Es wurden laufend vorhandene Störungen\nnur entriegelt und nicht behoben\nGeräteelektronik defekt","fix":"Störungen, die zu den Entriegelungen geführt\nhaben, suchen und beheben\nGeräteelektronik austauschen"},
     "b-1158": {"title":"Zu viele Entriegelungen über Schnittstelle","cause":"Es wurden laufend vorhandene Störungen\nnur entriegelt und nicht behoben\nEs liegt eine Fehlfunktion des Basiscontroller\nvor, wodurch ständig entrigelt\nwird.\nEs liegt eine Fehlfunktion in der\nGeräteelektronik vor","fix":"Störungen, welche zu den Entriegelungen\ngeführt haben, suchen und beheben.\nBasiscontroller austauschen\nGeräteelektronik austauschen"},
     "b-1159": {"title":"Betriebsstatus für Wärmeanforderung","cause":"Warmwasserbetrieb aktiviert","fix":"Information: Aktueller Betriebszustand des Wärmeerzeugers"},
-    "b-1160": {"title":"Betriebsstatus für Wärmeanforderung","cause":"Wärmeanforderung für den Parallelbetrieb Heizung und Warmwasserbereitung vorhanden","fix":"Information: Aktueller Betriebszustand des Wärmeerzeugers"}
+    "b-1160": {"title":"Betriebsstatus für Wärmeanforderung","cause":"Wärmeanforderung für den Parallelbetrieb Heizung und Warmwasserbereitung vorhanden","fix":"Information: Aktueller Betriebszustand des Wärmeerzeugers"},
+    "b-1161": {"title":"Luftdruckschalter hängt","cause":"Der Luftdruckschalter fällt trotz ausgeschaltetem Gebläse nicht ab.\nDiese Funktion ist zurzeit nicht aktiv.","fix":""},
+    "b-1162": {"title":"Luftdruckschalter offen","cause":"Der Luftdruckschalter meldet keinen Kontakt, obwohl das Gebläse eingeschaltet ist.\nDiese Funktion ist zurzeit nicht aktiv.","fix":""},
+    "b-1163": {"title":"Keine Bildung der Hauptflamme","cause":"Es hat sich in der zweiten Sicherheitszeit keine Hauptflamme gebildet.\nDiese Funktion ist zurzeit nicht aktiv.","fix":""},
+    "b-1164": {"title":"Magnetventil 1 undicht","cause":"Das Ventilprüfsystem hat eine unzulässig hohe Leckrate bei Magnetventil 1 erkannt.\nGasarmatur auf Verschmutzung prüfen. Gasfilter vorhanden?","fix":"Gasarmatur austauschen"},
+    "b-1165": {"title":"Systemfehler","cause":"Spule der Gasarmatur oder Anschlusskabel der Gasarmatur defekt\nAnschlusskabel der Gasarmatur prüfen\nGasarmatur defekt","fix":"Anschlusskabel austauschen\nGasarmatur austauschen"}
   }
 }

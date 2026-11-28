@@ -1,8 +1,8 @@
 {
   "brand": "buderus",
-  "version": "2026-11-22",
+  "version": "2026-11-28",
   "default": "de",
-  "source": "Transcribed by the maintainer from a Buderus service document (PDF) and corrected over time",
+  "source": "Transcribed by the maintainer from a Buderus service document (PDF) and corrected over time. The entries 3Y 559, 3P 560, 6A 558, 8P 580 and 9L 234 are from the Logamatic EMS Servicehandbuch (Buderus, 01/2009), Fehlertabellen.",
   "license": "not specified; the texts remain the property of the manufacturer",
   "applies": {
     "unbranded_with_boiler": true
