@@ -1,0 +1,29 @@
+{
+  "lang": "en",
+  "notice": "No guarantee that the explanations are correct or complete: fault codes and remedies can change between product generations and software versions. Use at your own risk and follow the documentation of your product and a qualified installer.",
+  "classes": {
+    "1": {"title":"Category 1","meaning":"The appliance is disabled until it has been switched off and then on again."},
+    "2": {"title":"Category 2","meaning":"The appliance is disabled until the cause of the fault has been eliminated."},
+    "3": {"title":"Category 3","meaning":"The appliance continues to operate with limited function."},
+    "4": {"title":"Category 4","meaning":"The appliance is disabled and locked (button reset and fault indicator LED are flashing) until the cause of the fault has been eliminated and the appliance unlocked. Unlocking the appliance: press the reset button for 3 seconds and release it. After releasing it the appliance re-starts."},
+    "2-4": {"title":"Category 2 or 4","meaning":"Depending on the cause the appliance is disabled until the cause of the fault has been eliminated (category 2), or it is disabled and locked until the cause has been eliminated and the appliance unlocked (category 4)."}
+  },
+  "codes": {
+    "w-0001": {"title":"Controlled characteristic pump has run dry.","cause":"","fix":"Follow the fault-finding table step by step (Table 9, page 11 of the service booklet)."},
+    "w-0002": {"title":"Tank (Heat Bank) NTC sensor defective. Appliance still available for heating demands.","cause":"","fix":"Follow the fault-finding table step by step (Table 10, page 12 of the service booklet)."},
+    "w-0003": {"title":"External under floor heating thermostat defective. Appliance NOT available for demands.","cause":"","fix":"Follow the fault-finding table step by step (Table 11, page 12 of the service booklet)."},
+    "w-0004": {"title":"Water NTC sensor defective. (Boiler still produces hot water but at a lesser degree of accuracy over the temperature.)","cause":"","fix":"Follow the fault-finding table step by step (Table 12, page 13 of the service booklet)."},
+    "w-0005": {"title":"BUS communication to the programmer interrupted (set value not received).","cause":"","fix":"Follow the fault-finding table step by step (Table 13, page 14 of the service booklet)."},
+    "w-0006": {"title":"Code plug not detected.","cause":"","fix":"Follow the fault-finding table step by step (Table 14, page 15 of the service booklet)."},
+    "w-0007": {"title":"Fan speed too low.","cause":"","fix":"Follow the fault-finding table step by step (Table 15, page 15 of the service booklet)."},
+    "w-0008": {"title":"Outside temperature sensor fault (open or short circuit).","cause":"","fix":"Follow the fault-finding table step by step (Table 16, page 16 of the service booklet)."},
+    "w-0009": {"title":"Flow temperature NTC sensor defective.","cause":"","fix":"Follow the fault-finding table step by step (Table 17, page 16 of the service booklet)."},
+    "w-0010": {"title":"Safety temperature circuit has tripped.","cause":"","fix":"Follow the fault-finding table step by step (Table 18, page 18 of the service booklet)."},
+    "w-0011": {"title":"During operation: flame not detected.","cause":"","fix":"Follow the fault-finding table step by step (Table 19, page 21 of the service booklet)."},
+    "w-0012": {"title":"Internal failure.","cause":"","fix":"Follow the fault-finding table step by step (Table 20, page 21 of the service booklet)."},
+    "w-0013": {"title":"Although appliance switches off, flame still detected.","cause":"","fix":"Follow the fault-finding table step by step (Table 21, page 22 of the service booklet)."},
+    "w-0014": {"title":"After appliance switches off flame is detected.","cause":"","fix":"Follow the fault-finding table step by step (Table 22, page 23 of the service booklet)."},
+    "w-0015": {"title":"Reset button pressed inadvertently.","cause":"","fix":"• Press the reset button for 3 seconds and release it. After releasing the button the appliance re-starts."},
+    "w-0016": {"title":"The burner has run for 2324 hours since the boiler has been checked last. The display shows SE flashing alternately with the flow temperature.","cause":"","fix":"• Do the annual combustion and safety check for the boiler.\n• After the service inspection store 0 in service function 5.A (Reset service reminder) to reset the service interval."}
+  }
+}

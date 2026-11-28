@@ -131,6 +131,44 @@ For all of this to show, the Web UI needs to:
 - show a hint for `"f"` (original text, translation missing) and `"m"` (machine translated, not reviewed);
 - show a message when a brand has no pack.
 
+## 9a. What the first documents showed
+
+Lists made so far (all from official documents of the manufacturers, with the source in `brand.json`):
+
+| Brand | Document | Entries | Language | Scope |
+| --- | --- | --- | --- | --- |
+| Buderus | service document (PDF), by the maintainer | 1160 | de | the whole brand |
+| Junkers | Cerapur ZSB 14-4C / ZSB 24-4C / ZWB 30-4C, installation and maintenance manual 6720830597 (2015/01), table 37 | 65 | de | devices named "Cerapur" |
+| Nefit | ProLine HRC 24/CW3, HRC 24/CW4, HRC 30/CW5, installation instruction 6 720 646 227 (2013/04), table 25 | 95 | nl | devices named "Proline" |
+| Worcester | Greenstar CDi Classic, service booklet 6 720 830 033 (2014/08), chapter 4 | 16 | en | devices named "Greenstar" |
+
+What we learned:
+
+1. **The additional code is the stable part.** The Junkers manual says it: "Zusatz-Code: Diese Zahl identifiziert die Meldung eindeutig."
+   The letters on the display change with the product generation: the message "flame not detected" is `EA 227` on the
+   Cerapur and `6A 227` on the Nefit ProLine and the Buderus list; "fan too fast" is `C6 215` and `3Y 215`. The same
+   number means the same message. So a pack for a brand family should be looked up by code and number, and when the
+   code is not found, by the number alone.
+2. **Buderus and Nefit share a table.** 73 of the 95 codes of the Nefit ProLine (code and number) are in the Buderus list
+   with the same meaning (`0Y 276`, `1C 210`, `6A 227`, `9A 235`, ...). The Junkers Cerapur table is of an older
+   generation: only 4 of its 47 codes (code and number) are in the Buderus list, but many numbers are the same.
+   These are facts from three documents, not yet a rule; they are the reason for `applies.brands` and for looking up by number.
+3. **The tables have different shapes.** Junkers and Nefit have code, additional code, class, description and remedy
+   (Junkers also has the letters O/R/B/V for operating, non-blocking, blocking and locking; Nefit marks blocking and
+   locking with icons). Worcester (UK) has only the code and a category, with a step by step flow chart for each fault:
+   the list has the headline, and points to the flow chart. Nothing in the format had to change; `scope` and the
+   classes carry the differences.
+4. **Not every row is a fault code.** Operating displays (Junkers `– 200`, Nefit `-H 200`) have a number but sometimes
+   no letters, and tables of faults without a code on the display (Junkers table 38) exist. The operating rows are
+   in the lists; the faults without a code are not.
+5. **Checks that worked.** The text of every entry was compared with the text layer of the PDF by a script, the codes and
+   numbers with the text layer and with the page image. That found a dozen small differences in the first pass
+   (missing words, a full stop). Keep the check (`pdftotext` and a short script) for every new document.
+
+Open points: the Cerapur and ProLine entries apply to "devices named Cerapur / Proline", which is wider than the models
+in the document; a device with another generation of the same name may show other meanings. A person with such a device
+should check a few codes and, if needed, add a more exact group of devices.
+
 ## 10. Order of work
 
 1. Ask proddy (Discord): do brands share fault tables? Are the formats of `lastcode` / `errorcode` the same?

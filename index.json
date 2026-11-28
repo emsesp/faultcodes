@@ -27,6 +27,15 @@
         "nl"
       ],
       "entries": 95
+    },
+    {
+      "brand": "worcester",
+      "default": "en",
+      "version": "2026-11-28",
+      "languages": [
+        "en"
+      ],
+      "entries": 16
     }
   ]
 }

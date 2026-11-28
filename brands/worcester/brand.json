@@ -1,0 +1,20 @@
+{
+  "brand": "worcester",
+  "version": "2026-11-28",
+  "default": "en",
+  "source": "Worcester Greenstar CDi Classic: Engineer's Service Booklet, 6 720 830 033 (2014/08) UK/IE, chapter 4 Rectifying faults (tables 6 and 9 to 24)",
+  "license": "not specified; the texts remain the property of the manufacturer",
+  "applies": {
+    "unbranded_with_boiler": true
+  },
+  "scopes": {
+    "greenstar-cdi": {"name":"Greenstar CDi Classic (combination, system, regular)","names":["Greenstar"],"source":"Worcester Greenstar CDi Classic: Engineer's Service Booklet, 6 720 830 033 (2014/08) UK/IE, chapter 4 Rectifying faults (tables 6 and 9 to 24)"}
+  },
+  "classes": {
+    "1": {"severity":"error"},
+    "2": {"severity":"error"},
+    "3": {"severity":"warn"},
+    "4": {"severity":"error"},
+    "2-4": {"severity":"error"}
+  }
+}

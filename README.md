@@ -18,6 +18,9 @@ your product and a qualified installer. The texts remain the property of their m
 | Manufacturer | Language | Entries | Version | Download |
 | --- | --- | --- | --- | --- |
 | Buderus | Deutsch (`de`) | 1160 | 2026-11-22 | [buderus.de.json](packs/buderus.de.json) |
+| Junkers (Cerapur ZSB/ZWB ..-4C) | Deutsch (`de`) | 65 | 2026-11-28 | [junkers.de.json](packs/junkers.de.json) |
+| Nefit (ProLine HRC) | Nederlands (`nl`) | 95 | 2026-11-28 | [nefit.nl.json](packs/nefit.nl.json) |
+| Worcester (Greenstar CDi Classic) | English (`en`) | 16 | 2026-11-28 | [worcester.en.json](packs/worcester.en.json) |
 
 Use the download button of GitHub ("Download raw file") to save the file, then install it in the Web UI.
 A pack is only used for devices of its manufacturer, because the same code can mean something else for
