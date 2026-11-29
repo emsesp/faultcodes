@@ -882,10 +882,10 @@ const viewSend = () => {
   const sendBtn = h('button', { class: 'primary big', onclick: () => {
     const text = suggestionText();
     const title = encodeURIComponent(`Suggestion: ${S.brand.brand} fault codes`);
-    const url = `https://github.com/${repo}/issues/new?title=${title}&body=${encodeURIComponent(text)}`;
+    const url = `https://github.com/${repo}/issues/new?labels=suggestion&title=${title}&body=${encodeURIComponent(text)}`;
     if (url.length > 7500) {
       navigator.clipboard?.writeText(text).catch(() => {});
-      window.open(`https://github.com/${repo}/issues/new?title=${title}`, '_blank', 'noopener');
+      window.open(`https://github.com/${repo}/issues/new?labels=suggestion&title=${title}`, '_blank', 'noopener');
       out.replaceChildren(h('div', { class: 'msg info' }, 'Your changes are too many for a link. The text was copied: paste it into the big field on the GitHub page that just opened, and press "Submit new issue".'));
     } else {
       window.open(url, '_blank', 'noopener');
