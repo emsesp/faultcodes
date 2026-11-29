@@ -21,7 +21,9 @@ Not to be confused with the firmware *Modules* page (licensed code modules); pac
 1. The user downloads the pack of the manufacturer and language from a page that lists packs, for example
    the README of this repository.
 2. In the Web UI the user drops the file on the *Download/Upload* page (*Settings*). A file with the type `faultpack` is
-   installed **without a restart**; the Dashboard only shows the installed packs and links to that page.
+   installed **without a restart**; the Dashboard only shows the installed packs and links to that page. A pack is only accepted when the system has a
+   device of its brand (or of a brand named in `applies.brands`): a pack of another brand is never used and would only take
+   space on the gateway.
 3. The Web UI validates the file, compresses it and uploads it to the gateway, which stores it. The gateway
    needs no internet connection and no HTTPS client.
 4. From then on every browser reads the pack from the gateway.
