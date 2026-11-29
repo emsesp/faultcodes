@@ -2,9 +2,9 @@
 
 Explanations of fault codes (what a code means, the possible cause and what to do) for the
 [EMS-ESP](https://github.com/emsesp/EMS-ESP32) Web UI. They are not part of the firmware: you download the
-pack of your manufacturer and language and install it on the gateway from a file (*System menu >
-Maintenance & faults > Fault code packs > Install from a file*). After that every browser shows the
-explanations, also without internet.
+pack of your manufacturer and language and drop the file on the *Download/Upload* page of the Web UI
+(*Settings*). The gateway stores it without a restart; after that every browser shows the explanations, also without
+internet. The installed packs are listed in the System menu under *Maintenance & faults*.
 
 **Add or correct a code in your browser, without programming: [the editor](https://beabel.github.io/EMS-ESP-faultcodes/editor/).**
 
@@ -29,7 +29,7 @@ drafts** (the Web UI shows a hint) until somebody who speaks the language has re
 The Nefit pack contains the Buderus list after its own entries, because both brands share one table (see [FORMAT.md](FORMAT.md)).
 The version is the date of the list; compare it with the version shown in the Web UI (*Fault code packs*) to see whether a newer file is here.
 
-Use the download button of GitHub ("Download raw file") to save the file, then install it in the Web UI.
+Use the download button of GitHub ("Download raw file") to save the file, then drop it on the *Download/Upload* page of the Web UI.
 A pack is only used for devices of its manufacturer, because the same code can mean something else for
 another one. For a brand whose series have different tables, entries can be limited to a series (scope), and a pack
 can name more brands that share its table.

@@ -85,6 +85,7 @@ export const buildPack = (name, lang) => {
   const source = bases.length ? `${own.brand.source}; plus the entries of ${bases.map((n) => `${n}: ${all.get(n).brand.source}`).join('; plus ')}` : own.brand.source;
   const version = chain.map((n) => all.get(n).brand.version).sort().at(-1);
   return {
+    type: 'faultpack', // the header the Download/Upload page of EMS-ESP recognizes
     format: 1,
     brand: own.brand.brand,
     lang,

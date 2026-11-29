@@ -20,7 +20,8 @@ Not to be confused with the firmware *Modules* page (licensed code modules); pac
 
 1. The user downloads the pack of the manufacturer and language from a page that lists packs, for example
    the README of this repository.
-2. In the Web UI (*System menu > Maintenance & faults*) the user installs the pack **from the file**.
+2. In the Web UI the user drops the file on the *Download/Upload* page (*Settings*). A file with the type `faultpack` is
+   installed **without a restart**; the Dashboard only shows the installed packs and links to that page.
 3. The Web UI validates the file, compresses it and uploads it to the gateway, which stores it. The gateway
    needs no internet connection and no HTTPS client.
 4. From then on every browser reads the pack from the gateway.
@@ -41,6 +42,7 @@ repository is such a list) or a download area. Name the files `<brand>.<lang>.js
 
 ```json
 {
+  "type": "faultpack",
   "format": 1,
   "brand": "buderus",
   "lang": "de",
@@ -58,6 +60,8 @@ repository is such a list) or a download area. Name the files `<brand>.<lang>.js
 }
 ```
 
+- `type`: always `"faultpack"`. Like the other files EMS-ESP creates (`systembackup`, `heatingbackup`), a pack starts with its
+  type, so the *Download/Upload* page knows what to do with the file. `version` is the version of the list.
 - `brand`: lower case, exactly as the devices report their brand (e.g. `buderus`).
 - `lang`: the language code of the Web UI (`en`, `de`, `fr`, `nl`, ...).
 - `version`: any string that sorts by date, shown to the user, so that a newer file can be recognized (the Web UI does not check for updates itself).
@@ -121,9 +125,9 @@ so the Web UI does not offer installing packs there.
 
 - *System menu > Maintenance & faults*: cards for the last fault, the last controller fault and the service code with
   title, severity, cause and remedy; a lookup for a code shown on a display; the list of the installed packs (admins can
-  remove them), installing a pack from a file, and a link to a list of packs. When a device with a known brand reports a
+  remove them), a link to the *Download/Upload* page (where a pack is installed), and a link to a list of packs. When a device with a known brand reports a
   fault code and no pack is installed, the fault card says so.
-- The Web UI validates every file before uploading it: `format`, `brand`, `lang`, `version`, size, the
+- The Web UI validates every file before uploading it: `type`, `format`, `brand`, `lang`, `version`, size, the
   structure of `classes` and `codes`.
 
 ## 8. Security

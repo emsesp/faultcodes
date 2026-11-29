@@ -47,6 +47,7 @@ const checkPack = (file) => {
     return [`not valid JSON: ${e.message}`];
   }
   if (!isObject(p)) return ['not an object'];
+  if (p.type !== 'faultpack') problems.push('type must be "faultpack"');
   if (p.format !== 1) problems.push('format must be 1');
   if (!isText(p.brand) || !NAME.test(p.brand)) problems.push('brand: a-z, 0-9, -');
   if (!isText(p.lang) || !NAME.test(p.lang)) problems.push('lang: a-z, 0-9, -');
