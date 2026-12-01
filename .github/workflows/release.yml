@@ -1,0 +1,30 @@
+name: Release
+
+# A tag like v2026-11-28 publishes the packs and index.json as the files of a release.
+# Users download a pack from there and upload it on the Download/Upload page of the Web UI.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/validate.mjs
+      - run: node tools/build.mjs --check
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" packs/*/*.json index.json \
+            --title "Fault code packs ${GITHUB_REF_NAME#v}" \
+            --generate-notes
