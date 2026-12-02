@@ -17,7 +17,10 @@
     "A": {"title":"-","meaning":"• Systeemfout"},
     "B": {"title":"-","meaning":"• Blokkerend"},
     "L": {"title":"onbekend (geen informatie in de storingscode-pdf van Buderus)","meaning":"onbekend (geen informatie in de storingscode-pdf van Buderus)"},
-    "U": {"title":"onbekend (geen toewijzing in de storingscode-pdf van Buderus)","meaning":"onbekend (geen toewijzing in de storingscode-pdf van Buderus)"}
+    "U": {"title":"onbekend (geen toewijzing in de storingscode-pdf van Buderus)","meaning":"onbekend (geen toewijzing in de storingscode-pdf van Buderus)"},
+    "WA": {"title":"Warmtepomp – alarm","meaning":"• Alarm uit de alarmlijst van het servicehandboek van de warmtepomp\n• Het warmtepompbedrijf (of de betreffende functie) is geblokkeerd of beperkt.\n• Afhankelijk van de code wordt de zoemer geactiveerd; het alarm wordt gereset nadat de oorzaak is verholpen."},
+    "WI": {"title":"Warmtepomp – informatie","meaning":"• Informatiemelding uit de alarmlijst van het servicehandboek van de warmtepomp\n• Vroege melding van een mogelijke latere storingsoorzaak, extra informatie voor de technicus\n• Rechtvaardigt op zich geen vervanging van onderdelen, tenzij de melding langdurige storingen veroorzaakt."},
+    "WS": {"title":"Warmtepomp – systeem-/regelaarmelding","meaning":"• Melding van de bedieningseenheid of het systeem (EMS-bus, configuratie, toebehoren) uit de alarmlijst van het servicehandboek van de warmtepomp"}
   },
   "codes": {
     "b-0001": {"title":"Voorloopfase pomp in de binnenunit","cause":"Bedrijfsmelding, geen storing","fix":"","machine":true},

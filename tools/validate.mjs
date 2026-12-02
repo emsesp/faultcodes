@@ -8,6 +8,8 @@ import { PACKS_DIR, listBrands, loadBrand } from './lib.mjs';
 
 const SEVERITIES = ['info', 'service', 'warn', 'error', 'unknown'];
 const NAME = /^[a-z0-9-]{1,24}$/;
+// in a pack, the scopes of an included base list are named "<base>:<id>" (see build.mjs)
+const PACK_SCOPE = /^(?:[a-z0-9-]{1,24}:)?[a-z0-9-]{1,24}$/;
 const ID = /^[a-z0-9]+-\d{4,}$/;
 const VERSION = /^[A-Za-z0-9._-]{1,32}$/;
 const MAX_BYTES = 2_000_000;
@@ -16,12 +18,12 @@ const isObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v)
 const isText = (v) => typeof v === 'string';
 
 // the scopes of a brand or pack: { id: { name, products?: [numbers], names?: [text], source?: text } }
-const checkScopes = (scopes, where, problems) => {
+const checkScopes = (scopes, where, problems, idPattern = NAME) => {
   if (scopes === undefined) return;
   if (!isObject(scopes)) return problems.push(`${where}: scopes must be an object`);
   for (const [id, sc] of Object.entries(scopes)) {
     const bad = (m) => problems.push(`${where}: scope ${id}: ${m}`);
-    if (!NAME.test(id)) bad('the id is a-z, 0-9, -');
+    if (!idPattern.test(id)) bad(idPattern === NAME ? 'the id is a-z, 0-9, -' : 'the id is a-z, 0-9, -, optionally after "<base>:"');
     if (!isObject(sc) || !isText(sc.name) || !sc.name) { bad('a name is required'); continue; }
     if (sc.products !== undefined && !(Array.isArray(sc.products) && sc.products.every((n) => Number.isInteger(n) && n >= 0))) bad('products is a list of product ids');
     if (sc.names !== undefined && !(Array.isArray(sc.names) && sc.names.every((n) => isText(n) && n.trim()))) bad('names is a list of texts');
@@ -55,7 +57,7 @@ const checkPack = (file) => {
   if (!isText(p.source) || p.source === '') problems.push('source is required');
   if (!isText(p.license) || p.license === '') problems.push('license is required');
   if (p.notice !== undefined && !isText(p.notice)) problems.push('notice must be text');
-  checkScopes(p.scopes, 'pack', problems);
+  checkScopes(p.scopes, 'pack', problems, PACK_SCOPE);
   checkApplies(p.applies, 'pack', problems);
   if (!isObject(p.classes)) problems.push('classes must be an object');
   else {
