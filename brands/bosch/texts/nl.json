@@ -1,0 +1,12 @@
+{
+  "lang": "nl",
+  "notice": "Geen garantie dat de uitleg juist of volledig is: codes en oplossingen kunnen verschillen tussen productgeneraties en softwareversies. Gebruik op eigen risico en volg de documentatie van uw product en een erkend installateur.",
+  "classes": {
+    "WA": {"title":"Warmtepomp – alarm","meaning":"• Alarm uit de alarmlijst van het servicehandboek van de warmtepomp\n• Het warmtepompbedrijf (of de betreffende functie) is geblokkeerd of beperkt.\n• Afhankelijk van de code wordt de zoemer geactiveerd; het alarm wordt gereset nadat de oorzaak is verholpen."},
+    "WI": {"title":"Warmtepomp – informatie","meaning":"• Informatiemelding uit de alarmlijst van het servicehandboek van de warmtepomp\n• Vroege melding van een mogelijke latere storingsoorzaak, extra informatie voor de technicus\n• Rechtvaardigt op zich geen vervanging van onderdelen, tenzij de melding langdurige storingen veroorzaakt."},
+    "WS": {"title":"Warmtepomp – systeem-/regelaarmelding","meaning":"• Melding van de bedieningseenheid of het systeem (EMS-bus, configuratie, toebehoren) uit de alarmlijst van het servicehandboek van de warmtepomp"}
+  },
+  "codes": {
+
+  }
+}

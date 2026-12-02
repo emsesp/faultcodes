@@ -1,0 +1,12 @@
+{
+  "lang": "en",
+  "notice": "No guarantee that the explanations are correct or complete: codes and remedies can change between product generations and software versions. Use at your own risk and follow the documentation of your product and a qualified installer.",
+  "classes": {
+    "WA": {"title":"Heat pump – alarm","meaning":"• Alarm from the alarm list of the heat pump service manual\n• Heat pump operation (or the affected function) is blocked or limited.\n• Depending on the code the buzzer is activated; the alarm is reset when the cause has been removed."},
+    "WI": {"title":"Heat pump – information","meaning":"• Information message from the alarm list of the heat pump service manual\n• Early notice of a possible later cause of faults, additional information for the technician\n• Does not justify replacing components by itself, unless it causes lasting faults."},
+    "WS": {"title":"Heat pump – system/controller message","meaning":"• Message of the control unit or the system (EMS bus, configuration, accessories) from the alarm list of the heat pump service manual"}
+  },
+  "codes": {
+
+  }
+}

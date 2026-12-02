@@ -23,6 +23,7 @@ bus device is sold under several brand names:
 | Buderus | Logamax Plus GB022/GB122/GB162/GB192, Logano GB125/GB212/KB195i, Logamatic MC10/MC110/MC400/TC100/BC400, GB*72, Hybrid Manager |
 | Buderus (heat pumps) | AW semi monobloc service manual 6721872875 (German translation of 13.04.2026), chapter 6.1 alarm list, https://bosch-ch-de.boschhc-documents.com/download/file/file/6721872875.pdf | 233 (218 codes) | de | `hp-aw-semi-monobloc`: product 8 (CS5800i, CS6800i, WLW176i, WLW186i) |
 | Buderus (heat pumps) | CS 7800i LW / WSW 196i.2 service manual (German translation of 15.02.2023), chapter 3.1 alarm list, https://www.buderus.de/resource/blob/43038/e8bd293964d56cfcb105333032d98bf2/Servicehandbuch_CS_7800i_LW_LWM-DE-20230622.pdf | 199 (196 codes) | de | `hp-cs7800i-lw`: product 172 (… WLW196i/WSW196i) |
+| Bosch (heat pumps) | the same two service manuals as the Buderus heat pump entries (they cover both brands) | 432 | de | `hp-aw-semi-monobloc` (product 8), `hp-cs7800i-lw` (product 172) |
 | Junkers | Cerapur (Top, Aero, GC2200W), Suprapur-o, Smartline, Condens GC9000, thermostats FW100-FW500, FR10-FR120, FB10/FB100 |
 | Nefit | Trendline, Proline, Topline, Ecomline Excellent, Enviline, Moduline 100-400, EasyControl |
 | Bosch, Worcester (Greenstar) | Greenstar 2000/8000/Si/ErP/HIU/30Ri, Condens 5000i/GC9000, Compress, CS5800i/CS6800i, C1200W, GC7000F, EasyControl CT200, CR/CW thermostats |

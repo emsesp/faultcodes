@@ -2,6 +2,17 @@
   "format": 1,
   "brands": [
     {
+      "brand": "bosch",
+      "default": "de",
+      "version": "2026-12-02",
+      "languages": [
+        "de",
+        "en",
+        "nl"
+      ],
+      "entries": 432
+    },
+    {
       "brand": "buderus",
       "default": "de",
       "version": "2026-12-02",
