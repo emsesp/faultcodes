@@ -9,7 +9,7 @@ This is a working document: it says what to do, in which order, and what we will
   **Worcester** (see 9a). The Web UI part is a pull request to EMS-ESP (emsesp/EMS-ESP32#3493).
 - The repository is prepared for more: one folder per brand, **scopes** for product series, **aliases** for brands that
   share a table (`applies.brands`), one text file per language with fallback to the original language, an
-  [editor](../editor/index.html) in the browser (https://beabel.github.io/EMS-ESP-faultcodes/editor/), and `tools/translate.mjs` for translations without a service.
+  [editor](https://docs.emsesp.org/faultcode-editor) in the browser (part of the EMS-ESP documentation), and `tools/translate.mjs` for translations without a service.
 - The Web UI uses a pack only for devices of its brand (and aliases). Nothing is shown for a brand without a pack.
 
 ## 2. Which devices matter
@@ -96,7 +96,7 @@ checking the table. The tools do not shorten that, the review does.
 
 - `.github/ISSUE_TEMPLATE/missing-code.yml`: a form for "my device shows a code that has no explanation" with brand,
   product id (EMS-ESP shows it), code, additional code, and the text from the manual or the display.
-- The editor (`editor/index.html`) is made for people who do not program: choose devices from a list (and add a missing
+- The editor (in the EMS-ESP documentation) is made for people who do not program: choose devices from a list (and add a missing
   one), plain words instead of codes and ids, a draft that is kept in the browser, and one button that sends the
   changes as a GitHub issue. A maintainer applies it with `tools/apply-suggestion.mjs` after reading it.
 - Later (needs the Web UI): a link on the fault card of an unknown code that opens this form with brand, product id and

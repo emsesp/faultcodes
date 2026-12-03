@@ -6,7 +6,7 @@ pack of your manufacturer and language and drop the file on the *Download/Upload
 (*Settings*). The gateway stores it without a restart; after that every browser shows the explanations, also without
 internet. The installed packs are listed in the System menu under *Maintenance & faults*.
 
-**Add or correct a code in your browser, without programming: [the editor](https://beabel.github.io/EMS-ESP-faultcodes/editor/).**
+**Add or correct a code in your browser, without programming: [the editor](https://docs.emsesp.org/faultcode-editor).** How it works: [Adding Fault Codes](https://docs.emsesp.org/Adding-Faultcodes).
 
 ## No warranty
 
@@ -29,7 +29,7 @@ drafts** (the Web UI shows a hint) until somebody who speaks the language has re
 The Nefit pack contains the Buderus list after its own entries, because both brands share one table (see [FORMAT.md](FORMAT.md)).
 The version is the date of the list; compare it with the version shown in the Web UI (*Fault code packs*) to see whether a newer file is here.
 
-Use the download button of GitHub ("Download raw file") to save the file, then drop it on the *Download/Upload* page of the Web UI.
+Download the file from the [latest release](https://github.com/emsesp/faultcodes/releases/latest) (every pack is attached to it), or use the download button of GitHub ("Download raw file") on the file here, to save it, then drop it on the *Download/Upload* page of the Web UI.
 A pack is only used for devices of its manufacturer, because the same code can mean something else for
 another one. For a brand whose series have different tables, entries can be limited to a series (scope), and a pack
 can name more brands that share its table.
@@ -41,7 +41,7 @@ More manufacturers are planned; how we get their codes and texts is in [docs/PLA
 Everybody can help: add a missing code, fix a text, translate, or start the list of another manufacturer. You do
 not need to program anything.
 
-**The easy way: [the editor](https://beabel.github.io/EMS-ESP-faultcodes/editor/)** (the page `editor/index.html` of this repository; it also works as a file on your computer)
+**The easy way: [the editor](https://docs.emsesp.org/faultcode-editor)** (a page of the EMS-ESP documentation, see [Adding Fault Codes](https://docs.emsesp.org/Adding-Faultcodes))
 
 1. Press *Open the lists*. Search your code, or press *Add a code*.
 2. Write what the display shows, how serious it is, and what it means. Choose the **devices** the code is for from
@@ -53,7 +53,7 @@ Your work stays in your browser until you send it, also if you close the page. A
 maintainers before it is used. The texts must be ones you may share: from the display or the manual of your own
 device (see NOTICE.md).
 
-A code without an explanation, and no wish to use [the editor](https://beabel.github.io/EMS-ESP-faultcodes/editor/)? Open an issue with the form "A code has no
+A code without an explanation, and no wish to use [the editor](https://docs.emsesp.org/faultcode-editor)? Open an issue with the form "A code has no
 explanation".
 
 **For maintainers**

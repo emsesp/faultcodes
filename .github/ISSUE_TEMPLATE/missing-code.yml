@@ -9,7 +9,7 @@ body:
         Thank you. Please only send what you may share (see NOTICE.md): the text of your display or of the manual of your
         own device. Do not add names, addresses or photos of your home.
 
-        Prefer to fix or add the text yourself? Use the editor: https://beabel.github.io/EMS-ESP-faultcodes/editor/
+        Prefer to fix or add the text yourself? Use the editor: https://docs.emsesp.org/faultcode-editor
   - type: input
     id: brand
     attributes:
