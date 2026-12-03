@@ -2,15 +2,26 @@
   "format": 1,
   "brands": [
     {
-      "brand": "buderus",
+      "brand": "bosch",
       "default": "de",
-      "version": "2026-11-28",
+      "version": "2026-12-02",
       "languages": [
         "de",
         "en",
         "nl"
       ],
-      "entries": 1237
+      "entries": 432
+    },
+    {
+      "brand": "buderus",
+      "default": "de",
+      "version": "2026-12-02",
+      "languages": [
+        "de",
+        "en",
+        "nl"
+      ],
+      "entries": 1669
     },
     {
       "brand": "junkers",
@@ -30,13 +41,13 @@
     {
       "brand": "nefit",
       "default": "nl",
-      "version": "2026-11-28",
+      "version": "2026-12-02",
       "languages": [
         "nl",
         "de",
         "en"
       ],
-      "entries": 1257,
+      "entries": 1689,
       "extends": [
         "buderus"
       ],

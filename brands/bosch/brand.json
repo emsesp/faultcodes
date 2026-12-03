@@ -1,0 +1,19 @@
+{
+  "brand": "bosch",
+  "version": "2026-12-02",
+  "default": "de",
+  "source": "Heat pump alarm lists of two public service manuals, which cover the Bosch and Buderus models: Servicehandbuch AW semi monobloc 6721872875 (Bosch Compress 5800i/6800i AW, Buderus Logatherm WLW176i/186i, IVT AirX 500), chapter 6.1 Alarmliste, https://bosch-ch-de.boschhc-documents.com/download/file/file/6721872875.pdf; Servicehandbuch CS 7800i LW / CS 7800i LW M / WSW 196i.2, chapter 3.1 Alarm Liste, https://www.buderus.de/resource/blob/43038/e8bd293964d56cfcb105333032d98bf2/Servicehandbuch_CS_7800i_LW_LWM-DE-20230622.pdf. The same entries are in the Buderus list.",
+  "license": "not specified; the texts remain the property of the manufacturer",
+  "applies": {
+    "unbranded_with_boiler": true
+  },
+  "scopes": {
+    "hp-aw-semi-monobloc": {"name":"Compress 5800i/6800i AW, Logatherm WLW176i/WLW186i, AirX 500","products":[8],"names":["WLW176i","WLW186i","CS5800i","CS6800i"],"source":"Servicehandbuch AW semi monobloc (Bosch Compress 5800i/6800i AW, Buderus Logatherm WLW176i/186i, IVT AirX 500), 6721872875, deutsche Übersetzung der englischen Version vom 13.04.2026, Kapitel 6.1 Alarmliste (Seiten 22-93), https://bosch-ch-de.boschhc-documents.com/download/file/file/6721872875.pdf"},
+    "hp-cs7800i-lw": {"name":"Compress 7800i LW, Logatherm WSW196i.2","products":[172],"names":["WSW196i","7800i"],"source":"Servicehandbuch CS 7800i LW / CS 7800i LW M / WSW 196i.2 (Buderus/Bosch), deutsche Übersetzung der englischen Version vom 15.02.2023, Kapitel 3.1 Alarm Liste (Seiten 8-44), https://www.buderus.de/resource/blob/43038/e8bd293964d56cfcb105333032d98bf2/Servicehandbuch_CS_7800i_LW_LWM-DE-20230622.pdf"}
+  },
+  "classes": {
+    "WA": {"severity":"error"},
+    "WI": {"severity":"warn"},
+    "WS": {"severity":"warn"}
+  }
+}
