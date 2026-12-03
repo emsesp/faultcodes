@@ -1,6 +1,6 @@
 {
   "brand": "bosch",
-  "version": "2026-12-02",
+  "version": "2026-12-03",
   "default": "de",
   "source": "Heat pump alarm lists of two public service manuals, which cover the Bosch and Buderus models: Servicehandbuch AW semi monobloc 6721872875 (Bosch Compress 5800i/6800i AW, Buderus Logatherm WLW176i/186i, IVT AirX 500), chapter 6.1 Alarmliste, https://bosch-ch-de.boschhc-documents.com/download/file/file/6721872875.pdf; Servicehandbuch CS 7800i LW / CS 7800i LW M / WSW 196i.2, chapter 3.1 Alarm Liste, https://www.buderus.de/resource/blob/43038/e8bd293964d56cfcb105333032d98bf2/Servicehandbuch_CS_7800i_LW_LWM-DE-20230622.pdf. The same entries are in the Buderus list.",
   "license": "not specified; the texts remain the property of the manufacturer",
