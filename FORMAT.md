@@ -174,8 +174,8 @@ packs/<brand>/      the packs for the Web UI, one folder per manufacturer (gener
   fewer.
 - **Build**: `node tools/build.mjs` writes the packs and `index.json`; `node tools/build.mjs --check` fails when
   the files in the repository are out of date. `node tools/validate.mjs` checks the source files and the packs.
-- **Editor**: `editor/index.html` shows and edits the source files in a browser, published at
-  https://beabel.github.io/EMS-ESP-faultcodes/editor/ (see README). One entry per line
+- **Editor**: the Fault Code Editor of the EMS-ESP documentation shows and edits the source files in a browser: https://docs.emsesp.org/faultcode-editor
+  (guide: https://docs.emsesp.org/Adding-Faultcodes; its source is `src/components/FaultCodeEditor` in emsesp/docs). One entry per line
   in the files makes a changed text one changed line in a pull request.
 - A one-time conversion from a pack to source files: `node tools/migrate.mjs packs/<brand>/<brand>.<lang>.json`.
 - **Translations by sentence**: `node tools/lines.mjs export <brand>` writes every different sentence of a list once, in
