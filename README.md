@@ -6,7 +6,9 @@ pack of your manufacturer and language and drop the file on the *Download/Upload
 (*Settings*). The gateway stores it without a restart; after that every browser shows the explanations, also without
 internet. The installed packs are listed in the System menu under *Maintenance & faults*.
 
-**Add or correct a code in your browser, without programming: [the editor](https://docs.emsesp.org/faultcode-editor).** How it works: [Adding Fault Codes](https://docs.emsesp.org/Adding-Faultcodes).
+**A code has no explanation, or the explanation is wrong? [Open the form "A code has no explanation"](https://github.com/emsesp/faultcodes/issues/new?template=missing-code.yml).** It is the quickest way for a single code: fill in the fields and send it, you only need a free GitHub account.
+
+Several codes, a new language or a whole manual: [the editor](https://docs.emsesp.org/faultcode-editor) works in your browser, without programming. How it works: [Adding Fault Codes](https://docs.emsesp.org/Adding-Faultcodes).
 
 ## No warranty
 
@@ -45,7 +47,15 @@ More manufacturers are planned; how we get their codes and texts is in [docs/PLA
 Everybody can help: add a missing code, fix a text, translate, or start the list of another manufacturer. You do
 not need to program anything.
 
-**The easy way: [the editor](https://docs.emsesp.org/faultcode-editor)** (a page of the EMS-ESP documentation, see [Adding Fault Codes](https://docs.emsesp.org/Adding-Faultcodes))
+**One code (the easy way): [the form "A code has no explanation"](https://github.com/emsesp/faultcodes/issues/new?template=missing-code.yml)**
+
+Fill in the brand, the device and its product id (as the Devices page of the Web UI shows them), the code and additional code
+from the Dashboard, what the display or the manual says, and where the text comes from. Say whether the code has no
+explanation, the explanation is wrong, or it is missing in your language. You need a free GitHub account. The maintainers
+check every suggestion before it is used. Please do not send complete PDFs: only texts from the display or the manual of your
+own device, or from a public manual (a link is enough), see NOTICE.md.
+
+**Several codes, translations or a new manufacturer: [the editor](https://docs.emsesp.org/faultcode-editor)** (a page of the EMS-ESP documentation, see [Adding Fault Codes](https://docs.emsesp.org/Adding-Faultcodes))
 
 1. Press *Open the lists*. Search your code, or press *Add a code*.
 2. Write what the display shows, how serious it is, and what it means. Choose the **devices** the code is for from
@@ -56,9 +66,6 @@ not need to program anything.
 Your work stays in your browser until you send it, also if you close the page. A suggestion is checked by the
 maintainers before it is used. The texts must be ones you may share: from the display or the manual of your own
 device (see NOTICE.md).
-
-A code without an explanation, and no wish to use [the editor](https://docs.emsesp.org/faultcode-editor)? Open an issue with the form
-[A code has no explanation](https://github.com/emsesp/faultcodes/issues/new?template=missing-code.yml).
 
 **For maintainers**
 
