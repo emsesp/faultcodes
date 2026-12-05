@@ -20,7 +20,7 @@ your product and a qualified installer. The texts remain the property of their m
 | Manufacturer | Entries | Version | Languages (download) |
 | --- | --- | --- | --- |
 | Buderus (incl. heat pumps CS5800i/6800i AW, WLW176i/186i, CS7800i LW, WSW196i.2) | 1669 | 2026-12-03 | [de (original)](packs/buderus/buderus.de.json), [en](packs/buderus/buderus.en.json), [nl](packs/buderus/buderus.nl.json) |
-| Bosch (heat pumps Compress 5800i/6800i AW, Compress 7800i LW) | 432 | 2026-12-03 | [de (original)](packs/bosch/bosch.de.json), [en](packs/bosch/bosch.en.json), [nl](packs/bosch/bosch.nl.json) |
+| Bosch (heat pumps Compress 5800i/6800i AW, Compress 7800i LW; boilers Condens 5000 W ZSB 30-2 A, ZWB 37-2 A) | 453 | 2026-12-05 | [de (original)](packs/bosch/bosch.de.json), [en](packs/bosch/bosch.en.json), [nl](packs/bosch/bosch.nl.json) |
 | Junkers (Cerapur ZSB/ZWB ..-4C) | 65 | 2026-11-28 | [de (original)](packs/junkers/junkers.de.json), [en](packs/junkers/junkers.en.json), [fr](packs/junkers/junkers.fr.json), [hu](packs/junkers/junkers.hu.json), [nl](packs/junkers/junkers.nl.json), [pl](packs/junkers/junkers.pl.json), [sk](packs/junkers/junkers.sk.json) |
 | Nefit (ProLine HRC, and the Buderus list) | 1689 | 2026-12-03 | [nl (original)](packs/nefit/nefit.nl.json), [de](packs/nefit/nefit.de.json), [en](packs/nefit/nefit.en.json) |
 | Worcester (Greenstar CDi Classic) | 16 | 2026-11-28 | [en (original)](packs/worcester/worcester.en.json), [de](packs/worcester/worcester.de.json), [fr](packs/worcester/worcester.fr.json), [hu](packs/worcester/worcester.hu.json), [nl](packs/worcester/worcester.nl.json), [pl](packs/worcester/worcester.pl.json), [sk](packs/worcester/worcester.sk.json) |
@@ -34,6 +34,9 @@ Download the file from the [latest release](https://github.com/emsesp/faultcodes
 A pack is only used for devices of its manufacturer, because the same code can mean something else for
 another one. For a brand whose series have different tables, entries can be limited to a series (scope), and a pack
 can name more brands that share its table.
+
+Some devices send no brand (EMS-ESP shows an empty brand): set it on the *Customizations* page of the Web UI (select the
+device, *Rename*), otherwise the pack of the manufacturer is not used for that device.
 
 More manufacturers are planned; how we get their codes and texts is in [docs/PLAN.md](docs/PLAN.md).
 
@@ -54,8 +57,8 @@ Your work stays in your browser until you send it, also if you close the page. A
 maintainers before it is used. The texts must be ones you may share: from the display or the manual of your own
 device (see NOTICE.md).
 
-A code without an explanation, and no wish to use [the editor](https://docs.emsesp.org/faultcode-editor)? Open an issue with the form "A code has no
-explanation".
+A code without an explanation, and no wish to use [the editor](https://docs.emsesp.org/faultcode-editor)? Open an issue with the form
+[A code has no explanation](https://github.com/emsesp/faultcodes/issues/new?template=missing-code.yml).
 
 **For maintainers**
 
@@ -77,6 +80,10 @@ explanation".
   node tools/validate.mjs
   node tools/build.mjs --check
   ```
+
+  `validate.mjs` also checks the size of the packs: the gateway accepts 256 KB compressed, so a pack above 180 KB is a
+  warning and above 240 KB an error. It refuses entries that are the same twice (same code, additional code, scope,
+  class and text).
 
 ## Using the packs elsewhere
 
