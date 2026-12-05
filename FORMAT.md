@@ -74,6 +74,8 @@ repository is such a list) or a download area. Name the files `<brand>.<lang>.js
   The severity is part of the pack, so every manufacturer can define its own classes.
 - `codes`: `[code, additional code or null, class id, title, cause, remedy]`. The additional code is optional
   because not every manufacturer has one. Entries can be left empty (`""`).
+  EMS-ESP always shows the additional code of a fault. An entry with `null` is used when no entry matches the additional
+  code of the device, so a document that lists codes without an additional code needs one entry per code, not one per number.
   A row can have a 7th value: `"f"` means the text is the one of the original language because a translation is
   missing, `"m"` means the text is machine translated and not reviewed (`""` when there is only a scope). The Web UI
   can show a hint for these. An 8th value is the id of a **scope** (below).
@@ -116,6 +118,7 @@ Rules in the firmware:
 
 - `brand` and `lang` only `a-z`, `0-9`, `-`; the file name is built from them, never taken from the upload.
 - Upload size limited to 256 KB compressed, at most 16 packs; refused when less than 32 KB of free space would stay.
+  `node tools/validate.mjs` warns from 180 KB and fails from 240 KB compressed, so a list does not reach the limit by surprise.
 - Written to a temporary file and renamed, so a failed upload leaves the old pack intact.
 - Nothing is parsed or kept in RAM on the gateway; the file is stored and streamed as is.
 - Not part of the settings backup (a pack can be installed again).

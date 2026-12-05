@@ -3,6 +3,7 @@
 //        node tools/validate.mjs <pack file> ...   only these pack files
 import { readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 import { PACKS_DIR, listBrands, loadBrand } from './lib.mjs';
 
@@ -13,6 +14,10 @@ const PACK_SCOPE = /^(?:[a-z0-9-]{1,24}:)?[a-z0-9-]{1,24}$/;
 const ID = /^[a-z0-9]+-\d{4,}$/;
 const VERSION = /^[A-Za-z0-9._-]{1,32}$/;
 const MAX_BYTES = 2_000_000;
+// The gateway refuses a pack larger than 256 KB compressed (FORMAT.md, section 6). A pack above WARN_GZ_KB is a warning,
+// above FAIL_GZ_KB an error, so that a list never grows past the limit by surprise.
+const WARN_GZ_KB = 180;
+const FAIL_GZ_KB = 240;
 
 const isObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isText = (v) => typeof v === 'string';
@@ -38,10 +43,14 @@ const checkApplies = (a, where, problems) => {
 };
 
 // ---- a pack file (what the Web UI installs) ----
+const warnings = [];
 const checkPack = (file) => {
   const problems = [];
   const text = readFileSync(file, 'utf8');
   if (text.length > MAX_BYTES) problems.push('file larger than 2 MB');
+  const gzKb = Math.ceil(gzipSync(text).length / 1024);
+  if (gzKb > FAIL_GZ_KB) problems.push(`${gzKb} KB compressed: the gateway accepts 256 KB, the limit here is ${FAIL_GZ_KB} KB; limit entries to scopes or split the list`);
+  else if (gzKb > WARN_GZ_KB) warnings.push(`${file}: ${gzKb} KB compressed, getting close to the 256 KB the gateway accepts (warning from ${WARN_GZ_KB} KB)`);
   let p;
   try {
     p = JSON.parse(text);
@@ -130,6 +139,7 @@ export const checkBrand = (name) => {
 
   const ids = new Set();
   const seen = new Set();
+  const byKey = new Map();
   codes.forEach((r, i) => {
     const ok = Array.isArray(r) && (r.length === 4 || (r.length === 5 && isText(r[4]))) && ID.test(r[0]) && isText(r[1]) && (r[2] === null || typeof r[2] === 'number') && isText(r[3]);
     if (!ok) return problems.push(`codes.json[${i}]: [id, code, additional code or null, class, optional scope]`);
@@ -140,11 +150,24 @@ export const checkBrand = (name) => {
     const key = `${r[1]}|${r[2]}|${r[4] ?? ''}`;
     if (seen.has(key)) info.push(`code ${r[1]} (${r[2]}) has more than one entry (variants${r[4] ? ` of scope ${r[4]}` : ''}); fine if the texts differ`);
     seen.add(key);
+    byKey.set(key, [...(byKey.get(key) ?? []), [r[0], r[3]]]);
   });
 
   if (!texts[brand.default]) {
     problems.push(`texts/${brand.default}.json (the default language) is missing`);
     return { problems, info };
+  }
+  // the same code, additional code and scope twice with the same class and text is a duplicate (a mistake, e.g. a list imported twice)
+  const defText = texts[brand.default].codes ?? {};
+  for (const [key, list] of byKey) {
+    if (list.length < 2) continue;
+    const same = new Map();
+    for (const [id, cls] of list) {
+      const x = defText[id];
+      const sig = x ? JSON.stringify([cls, x.title, x.cause, x.fix]) : id;
+      same.set(sig, [...(same.get(sig) ?? []), id]);
+    }
+    for (const ids2 of same.values()) if (ids2.length > 1) problems.push(`duplicate entries with the same text: ${ids2.join(', ')} (${key.replaceAll('|', ' | ')})`);
   }
   for (const [lang, t] of Object.entries(texts)) {
     const where = `texts/${lang}.json`;
@@ -195,4 +218,5 @@ for (const f of packs) {
   problems.slice(0, 20).forEach((m) => console.log(`     ${m}`));
   if (problems.length) failed = true;
 }
+warnings.forEach((m) => console.log(`WARN ${m}`));
 process.exit(failed ? 1 : 0);
