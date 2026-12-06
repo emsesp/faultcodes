@@ -43,7 +43,7 @@ body:
     id: source
     attributes:
       label: Where does the text come from
-      description: Title and edition of the document, and the page
+      description: Title and edition of the document, and the page. For a text that also applies to your device, say how you know (the display of your own device, or a document and its page)
     validations:
       required: true
   - type: dropdown
@@ -54,5 +54,12 @@ body:
         - A code without an explanation
         - The explanation is wrong
         - The explanation is missing in my language
+        - The explanation of another brand or device also applies to my device
     validations:
       required: true
+  - type: input
+    id: also
+    attributes:
+      label: Only for "also applies to my device"
+      description: The brand and the code of the entry you found (for example Buderus H08 1018). Your own brand and product id go in the fields above
+      placeholder: "Buderus H08 1018"
