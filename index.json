@@ -15,13 +15,13 @@
     {
       "brand": "buderus",
       "default": "de",
-      "version": "2026-12-03",
+      "version": "2026-12-06",
       "languages": [
         "de",
         "en",
         "nl"
       ],
-      "entries": 1669
+      "entries": 1673
     },
     {
       "brand": "junkers",
@@ -41,13 +41,13 @@
     {
       "brand": "nefit",
       "default": "nl",
-      "version": "2026-12-03",
+      "version": "2026-12-06",
       "languages": [
         "nl",
         "de",
         "en"
       ],
-      "entries": 1689,
+      "entries": 1692,
       "extends": [
         "buderus"
       ],
