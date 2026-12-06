@@ -8,6 +8,8 @@ internet. The installed packs are listed in the System menu under *Maintenance &
 
 **A code has no explanation, or the explanation is wrong? [Open the form "A code has no explanation"](https://github.com/emsesp/faultcodes/issues/new?template=missing-code.yml).** It is the quickest way for a single code: fill in the fields and send it, you only need a free GitHub account.
 
+**Look a code up first: [Fault code lookup](https://docs.emsesp.org/faultcode-lookup).** It shows which codes the lists explain, and where each text comes from. Every entry has a button to report a problem with it, and a button "Applies to my device too" for when the explanation of another brand is also right for your device. Both open the form with the fields filled in.
+
 Several codes, a new language or a whole manual: [the editor](https://docs.emsesp.org/faultcode-editor) works in your browser, without programming. How it works: [Adding Fault Codes](https://docs.emsesp.org/Adding-Faultcodes).
 
 ## No warranty
@@ -51,7 +53,7 @@ not need to program anything.
 
 Fill in the brand, the device and its product id (as the Devices page of the Web UI shows them), the code and additional code
 from the Dashboard, what the display or the manual says, and where the text comes from. Say whether the code has no
-explanation, the explanation is wrong, or it is missing in your language. You need a free GitHub account. The maintainers
+explanation, the explanation is wrong, it is missing in your language, or the explanation of another brand also applies to your device (then name that brand, code and additional code). You need a free GitHub account. The maintainers
 check every suggestion before it is used. Please do not send complete PDFs: only texts from the display or the manual of your
 own device, or from a public manual (a link is enough), see NOTICE.md.
 
