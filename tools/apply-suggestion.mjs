@@ -97,7 +97,8 @@ for (const c of data.changes) {
   }
   if (c.add != null && !Number.isInteger(c.add)) die(`${label}: the number after the code must be a whole number`);
   if (!brand.classes[c.type]) die(`${label}: unknown type "${c.type}" (types: ${Object.keys(brand.classes).join(', ')})`);
-  const scope = scopeFor(c.devices ?? [], c.group);
+  if (c.scope != null && !brand.scopes?.[c.scope]) die(`${label}: brand has no scope "${c.scope}"`);
+  const scope = c.scope ?? scopeFor(c.devices ?? [], c.group);
   if (c.op === 'add') {
     const id = c.id && ID.test(c.id) && !codes.some((r) => r[0] === c.id) ? c.id : nextId();
     if (!c.texts?.[brand.default]) die(`${label}: the text in the original language (${brand.default}) is required`);
