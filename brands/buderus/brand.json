@@ -1,6 +1,6 @@
 {
   "brand": "buderus",
-  "version": "2026-12-03",
+  "version": "2026-12-06",
   "default": "de",
   "source": "Transcribed by the maintainer from a Buderus service document (PDF), corrected over time and compared with the Servicehandbuch of 08/2017 (see below), whose text is used where it contains the code. The entries 3Y 559, 3P 560, 6A 558, 8P 580 and 9L 234 are from the Logamatic EMS Servicehandbuch (Buderus, 01/2009), Fehlertabellen. Further entries are from the Logamatic EMS and EMS plus Servicehandbuch (Buderus, 08/2017), tables of the faults and operating messages. Heat pump entries (scopes hp-aw-semi-monobloc and hp-cs7800i-lw) are from the alarm lists of two public service manuals: https://bosch-ch-de.boschhc-documents.com/download/file/file/6721872875.pdf and https://www.buderus.de/resource/blob/43038/e8bd293964d56cfcb105333032d98bf2/Servicehandbuch_CS_7800i_LW_LWM-DE-20230622.pdf.",
   "license": "not specified; the texts remain the property of the manufacturer",
