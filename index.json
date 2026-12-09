@@ -4,13 +4,13 @@
     {
       "brand": "bosch",
       "default": "de",
-      "version": "2026-12-06",
+      "version": "2026-12-09",
       "languages": [
         "de",
         "en",
         "nl"
       ],
-      "entries": 453
+      "entries": 454
     },
     {
       "brand": "buderus",

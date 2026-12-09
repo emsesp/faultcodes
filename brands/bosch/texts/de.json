@@ -5,7 +5,8 @@
     "WA": {"title":"Wärmepumpe – Alarm","meaning":"• Alarm aus der Alarmliste des Servicehandbuchs der Wärmepumpe\n• Der Wärmepumpenbetrieb (oder die betroffene Funktion) ist gesperrt oder eingeschränkt.\n• Je nach Code wird der Summer aktiviert; der Alarm wird nach Beheben der Ursache zurückgesetzt."},
     "WI": {"title":"Wärmepumpe – Information","meaning":"• Informationsmeldung aus der Alarmliste des Servicehandbuchs der Wärmepumpe\n• Frühzeitiger Hinweis auf eine mögliche spätere Störungsursache, als zusätzliche Information für den Techniker\n• Rechtfertigt allein keinen Tausch von Bauteilen, es sei denn, die Meldung verursacht langwierige Störungen."},
     "WS": {"title":"Wärmepumpe – System-/Reglermeldung","meaning":"• Meldung der Bedieneinheit oder des Systems (EMS-Bus, Konfiguration, Zubehör) aus der Alarmliste des Servicehandbuchs der Wärmepumpe"},
-    "CB": {"title":"Condens 5000 W – Fehler im Display","meaning":"• Fehlercode der Heatronic-3-Regelung, wie er im Display des Geräts angezeigt wird\n• Ein Warnton ertönt. Blinkt die Reset-Taste, diese gedrückt halten, bis das Display den normalen Zustand anzeigt; andernfalls das Gerät am Hauptschalter aus- und wieder einschalten.\n• Das Handbuch nennt keine Schwere."}
+    "CB": {"title":"Condens 5000 W – Fehler im Display","meaning":"• Fehlercode der Heatronic-3-Regelung, wie er im Display des Geräts angezeigt wird\n• Ein Warnton ertönt. Blinkt die Reset-Taste, diese gedrückt halten, bis das Display den normalen Zustand anzeigt; andernfalls das Gerät am Hauptschalter aus- und wieder einschalten.\n• Das Handbuch nennt keine Schwere."},
+    "CS": {"title":"Serviceanzeige – Wartung\n(Reset möglich)","meaning":"• Betroffenes Produkt uneingeschränkt in Betrieb\n• Service erforderlich, um einer Störung vorzubeugen\n• Manueller Reset nach Service erforderlich\n• Bsp.: Betriebsstunden des Brenners bis zum nächsten Service\nüberschritten"}
   },
   "codes": {
     "bo-0001": {"title":"Keine Kommunikation zwischen Systemregler und Fernbedienung","cause":"Raumsensor zeigt Fehlercode A21 / A22 / A23 / A24 an, je nachdem welchen Heizkreis 1-4 er steuert. Der Raumsensor wurde zunächst erfolgreich installiert, dann fehlte das EMS-Bus-Signal auf dem übergeordnenten Regler (Display).\n\nMögliche Ursachen:\nSchlechte EMS-Verbindung zwischen Display und Installer-Board.","fix":"Beide Enden der EMS-Verkabelung zwischen den Boards überprüfen."},
@@ -460,6 +461,7 @@
     "bo-0450": {"title":"Interner Datenfehler.","cause":"","fix":"• Heatronic 3 auf Standardeinstellungen zurücksetzen (Servicefunktion 8.E).","machine":true},
     "bo-0451": {"title":"Flamme erkannt, obwohl das Gerät ausgeschaltet ist.","cause":"","fix":"• Elektroden prüfen; bei Bedarf austauschen.\n• Abgassystem prüfen; bei Bedarf reinigen oder reparieren.\n• Leiterplatte auf Feuchtigkeit prüfen; bei Bedarf trocknen.","machine":true},
     "bo-0452": {"title":"Flamme erkannt, nachdem das Gas abgeschaltet wurde.","cause":"","fix":"• Gasventil prüfen; bei Bedarf austauschen.\n• Kondensatsiphon reinigen.\n• Elektroden und Leitung prüfen; bei Bedarf austauschen.\n• Abgassystem prüfen; bei Bedarf reinigen oder reparieren.","machine":true},
-    "bo-0453": {"title":"Reset wurde irrtümlich gedrückt.","cause":"","fix":"• Reset erneut drücken.\n• Kabelbaum zum Sicherheitstemperaturbegrenzer und zum Gasventil auf Erdschluss prüfen.","machine":true}
+    "bo-0453": {"title":"Reset wurde irrtümlich gedrückt.","cause":"","fix":"• Reset erneut drücken.\n• Kabelbaum zum Sicherheitstemperaturbegrenzer und zum Gasventil auf Erdschluss prüfen.","machine":true},
+    "bo-0454": {"title":"Service Zeit abgelaufen","cause":"","fix":"Wartung durchführen"}
   }
 }
