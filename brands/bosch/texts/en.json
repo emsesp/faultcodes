@@ -5,7 +5,8 @@
     "WA": {"title":"Heat pump – alarm","meaning":"• Alarm from the alarm list of the heat pump service manual\n• Heat pump operation (or the affected function) is blocked or limited.\n• Depending on the code the buzzer is activated; the alarm is reset when the cause has been removed."},
     "WI": {"title":"Heat pump – information","meaning":"• Information message from the alarm list of the heat pump service manual\n• Early notice of a possible later cause of faults, additional information for the technician\n• Does not justify replacing components by itself, unless it causes lasting faults."},
     "WS": {"title":"Heat pump – system/controller message","meaning":"• Message of the control unit or the system (EMS bus, configuration, accessories) from the alarm list of the heat pump service manual"},
-    "CB": {"title":"Condens 5000 W – fault on the display","meaning":"• Fault code of the Heatronic 3 control unit, as shown on the display of the appliance\n• A warning tone sounds. If the reset button flashes, press and hold it until the display shows the normal status; otherwise switch the appliance off and on at the main switch.\n• The manual does not state a severity."}
+    "CB": {"title":"Condens 5000 W – fault on the display","meaning":"• Fault code of the Heatronic 3 control unit, as shown on the display of the appliance\n• A warning tone sounds. If the reset button flashes, press and hold it until the display shows the normal status; otherwise switch the appliance off and on at the main switch.\n• The manual does not state a severity."},
+    "CS": {"title":"Service display – maintenance (reset possible)","meaning":"• Affected product fully in operation\n• Service required to prevent a fault\n• Manual reset required after service\n• E.g.: burner operating hours until the next service exceeded"}
   },
   "codes": {
     "bo-0001": {"title":"No communication between system controller and remote control","cause":"Room sensor shows fault code A21 / A22 / A23 / A24, depending on which heating circuit 1-4 it controls. The room sensor was first installed successfully, then the EMS bus signal was missing on the master controller (display).\n\nPossible causes:\nPoor EMS connection between display and installer board.","fix":"Check both ends of the EMS wiring between the boards.","machine":true},
@@ -460,6 +461,7 @@
     "bo-0450": {"title":"Internal data error.","cause":"","fix":"• Restore Heatronic 3 to standard settings (service function 8.E)."},
     "bo-0451": {"title":"A flame is detected although the appliance is switched off.","cause":"","fix":"• Check electrodes; replace if required.\n• Check flue gas system; clean or repair if required.\n• Check PCB for moisture; dry if required."},
     "bo-0452": {"title":"A flame is detected after the gas has been switched off.","cause":"","fix":"• Check gas valve; replace if required.\n• Clean condensate trap.\n• Check electrodes and lead; replace if required.\n• Check flue gas system; clean or repair if required."},
-    "bo-0453": {"title":"Reset was pressed in error.","cause":"","fix":"• Press reset again.\n• Check cable harness to high limit safety cut-out and gas valve for earth connection."}
+    "bo-0453": {"title":"Reset was pressed in error.","cause":"","fix":"• Press reset again.\n• Check cable harness to high limit safety cut-out and gas valve for earth connection."},
+    "bo-0454": {"title":"Service time expired","cause":"","fix":"Carry out maintenance","machine":true}
   }
 }

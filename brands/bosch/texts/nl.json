@@ -4,9 +4,10 @@
   "classes": {
     "WA": {"title":"Warmtepomp – alarm","meaning":"• Alarm uit de alarmlijst van het servicehandboek van de warmtepomp\n• Het warmtepompbedrijf (of de betreffende functie) is geblokkeerd of beperkt.\n• Afhankelijk van de code wordt de zoemer geactiveerd; het alarm wordt gereset nadat de oorzaak is verholpen."},
     "WI": {"title":"Warmtepomp – informatie","meaning":"• Informatiemelding uit de alarmlijst van het servicehandboek van de warmtepomp\n• Vroege melding van een mogelijke latere storingsoorzaak, extra informatie voor de technicus\n• Rechtvaardigt op zich geen vervanging van onderdelen, tenzij de melding langdurige storingen veroorzaakt."},
-    "WS": {"title":"Warmtepomp – systeem-/regelaarmelding","meaning":"• Melding van de bedieningseenheid of het systeem (EMS-bus, configuratie, toebehoren) uit de alarmlijst van het servicehandboek van de warmtepomp"}
+    "WS": {"title":"Warmtepomp – systeem-/regelaarmelding","meaning":"• Melding van de bedieningseenheid of het systeem (EMS-bus, configuratie, toebehoren) uit de alarmlijst van het servicehandboek van de warmtepomp"},
+    "CS": {"title":"Servicemelding – onderhoud (reset mogelijk)","meaning":"• Betrokken product volledig in bedrijf\n• Service nodig om een storing te voorkomen\n• Handmatige reset na service vereist\n• Bijv.: branderbedrijfsuren tot de volgende service overschreden"}
   },
   "codes": {
-
+    "bo-0454": {"title":"Servicetijd verlopen","cause":"","fix":"Voer onderhoud uit","machine":true}
   }
 }
