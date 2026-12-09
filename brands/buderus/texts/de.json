@@ -1695,6 +1695,9 @@
     "b-1670": {"title":"Das Gerät befindet sich im Schornsteinfegerbetrieb. Nach 30 Minuten wird der Schornsteinfegerbetrieb automatisch deaktiviert (→ Kapitel 12.1, Seite 60).","cause":"","fix":""},
     "b-1671": {"title":"Der Kodierstecker (KIM) wird nicht erkannt.","cause":"","fix":"Mit der Servicefunktion i22 “KIM-Nummer” die KIM-Nummer auslesen (→ Kapitel 10.2.1, Seite 51) und mit der Tabelle 100 auf Seite 88 vergleichen.\nKIM abziehen und neu aufstecken. Bei Bedarf austauschen."},
     "b-1672": {"title":"Abgastemperaturfühler (Kabelbruch)","cause":"Sobald am Abgastemperaturfühler eine zu niedrige Temperatur ( -15 °C) gemessen wird, wird diese Störungsanzeige erzeugt.","fix":"Fühlerleitung und Steckverbindungen überprüfen, gegebenenfalls austauschen.\nAbgastemperaturfühler austauschen.\nFeuerungsautomaten austauschen."},
-    "b-1673": {"title":"Magnetventil II undicht","cause":"Das Magnetventil II ist undicht.","fix":"Gasventil tauschen."}
+    "b-1673": {"title":"Magnetventil II undicht","cause":"Das Magnetventil II ist undicht.","fix":"Gasventil tauschen."},
+    "b-1674": {"title":"Abgastest","cause":"","fix":""},
+    "b-1675": {"title":"Servicemode","cause":"","fix":""},
+    "b-1676": {"title":"Der Kessel befindet sich im WW-Betrieb und hat Heizungsanforderung","cause":"","fix":""}
   }
 }
