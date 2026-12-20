@@ -5,13 +5,13 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-import { PACKS_DIR, ROOT, listBrands, loadBrand, loadStore } from './lib.mjs';
+import { KEY, PACKS_DIR, ROOT, listBrands, loadBrand, loadStore } from './lib.mjs';
 
 const SEVERITIES = ['info', 'service', 'warn', 'error', 'unknown'];
 const NAME = /^[a-z0-9-]{1,24}$/;
 // in a pack, the scopes of an included base list are named "<base>:<id>" (see build.mjs)
 const PACK_SCOPE = /^(?:[a-z0-9-]{1,24}:)?[a-z0-9-]{1,24}$/;
-const ID = /^[a-z0-9]+-\d{4,}$/;
+const ID = KEY; // the key of an entry (see lib.mjs): code and number, a variant gets -v and a hash
 const VERSION = /^[A-Za-z0-9._-]{1,32}$/;
 const MAX_BYTES = 2_000_000;
 // The gateway refuses a pack larger than 256 KB compressed (FORMAT.md, section 6). A pack above WARN_GZ_KB is a warning,

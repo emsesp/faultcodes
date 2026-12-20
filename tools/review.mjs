@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import { join } from 'node:path';
 
-import { ROOT, formatBrand, listBrands, loadBrand, loadStore, saveBrand } from './lib.mjs';
+import { ROOT, entryKey, formatBrand, listBrands, loadBrand, loadStore, saveBrand } from './lib.mjs';
 
 const args = process.argv.slice(2);
 const portAt = args.indexOf('--port');
@@ -148,12 +148,12 @@ if (flag('apply')) {
   const dec = saved();
   const used = new Set();
   const stats = { shared: 0, replaced: 0, filled: 0, created: 0, attached: 0 };
-  const nextId = (() => {
-    const prefix = view.codes[0]?.[0].split('-')[0] ?? sug.brand.slice(0, 1);
-    let n = 0;
-    for (const r of store.rows) { const m = new RegExp(`^${prefix}-(\\d+)$`).exec(r[0]); if (m) n = Math.max(n, Number(m[1])); }
-    return () => `${prefix}-${String(++n).padStart(4, '0')}`;
-  })();
+  const taken = new Set(store.rows.map((r) => r[0]));
+  const nextId = (c) => {
+    const key = entryKey(c.code, c.add, taken, `${c.cls}|${c.title}`);
+    taken.add(key);
+    return key;
+  };
   const scopeId = scopeSpec?.id ?? '';
   for (const it of cases) {
     const c = cands.find((x) => x.key === it.key);
@@ -170,7 +170,7 @@ if (flag('apply')) {
       continue;
     }
     if (d === 'variant' || !it.id) {
-      const id = nextId();
+      const id = nextId(c);
       view.codes.push([id, c.code, c.add, c.cls, ...(scopeId ? [scopeId] : [])]);
       for (const [l, x] of Object.entries(c.texts)) { view.texts[l] ??= { lang: l, classes: {}, codes: {} }; view.texts[l].codes[id] = { title: x.title, cause: x.cause ?? '', fix: x.fix ?? '' }; }
       used.add(c.cls);

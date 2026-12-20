@@ -176,9 +176,13 @@ packs/<brand>/      the packs for the Web UI, one folder per manufacturer (gener
   have the same code, additional code, class and text, and when a brand uses an entry in two of its lists. The same code
   with a *different* meaning (another series) stays a separate entry (a variant). A class used by an entry must exist in
   every brand that uses the entry. The pack of a brand is made of the entries whose `applies` names the brand.
-- **Ids**: every entry has an id (`b-0001`, `b-0002`, ...) that never changes and is never used twice. The texts of
-  all languages refer to it, so a translation always stays with its entry, also when the code or the class is
-  corrected. A new entry gets the next number.
+- **Keys**: every entry has a key that never changes and is never used twice: the code and the number, in lower case
+  (`a11-1039`; `0a` for a message without number; characters other than a-z and 0-9 in the code become `_`). A second
+  entry with the same code and number (another fault under the same message) gets `-v` and six characters of a hash of
+  its first title and class (`h06-1016-v3fa9c2`). The key is chosen when the entry is created and is not changed when
+  the code, the class or the text are corrected, because the texts of all languages refer to it. Because the key comes
+  from the content, two people who add different entries at the same time cannot get the same key (the older numbered ids
+  such as `b-0285` caused conflicts).
 - **Texts**: `entries/texts/<lang>.json` has the texts of the entries, `brands/<brand>/texts/<lang>.json` is `{ "lang", "notice", "classes": { id: {title, meaning} } }`.
   `"machine": true` on an entry marks a machine translation that nobody has reviewed. Editing the text removes
   the mark.

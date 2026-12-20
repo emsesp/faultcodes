@@ -1,5 +1,6 @@
 // Shared by build.mjs, validate.mjs and the other tools: reading and writing the entries and the files of a brand.
 // The layout of a brand is described in FORMAT.md ("Source files").
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -71,6 +72,19 @@ export const formatBrandTexts = (t) => {
   const classes = Object.entries(t.classes ?? {}).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`);
   lines.push(`  "classes": {\n${classes.join(',\n')}\n  }`);
   return `{\n${lines.join(',\n')}\n}\n`;
+};
+
+// the key of an entry: the code and the number ("a11-1039", "0a" without number). A second entry with the same code and
+// number (another fault under the same message) gets "-v" and six characters of a hash of its first title and class.
+// The key never changes afterwards, so two people who add entries at the same time cannot get the same key.
+export const KEY = /^[a-z0-9_]+(-\d+)?(-v[0-9a-f]{6})?$/;
+export const entryKey = (code, add, taken, seed = '') => {
+  const base = `${String(code).toLowerCase().replace(/[^a-z0-9]/g, '_')}${add === null || add === undefined ? '' : `-${add}`}`;
+  if (!taken.has(base)) return base;
+  const h = (x) => createHash('sha1').update(x).digest('hex').slice(0, 6);
+  let key = `${base}-v${h(seed)}`;
+  for (let i = 1; taken.has(key); i++) key = `${base}-v${h(`${seed}|${i}`)}`;
+  return key;
 };
 
 let storeCache = null;
