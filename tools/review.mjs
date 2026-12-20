@@ -107,6 +107,8 @@ for (const c of cands) {
     continue;
   }
   const same = (rowsByKey.get(`${c.code}|${c.add}`) ?? []).filter((r) => old[r[0]] && !r[4].includes(SCOPE_TOKEN) && r[4].some(overlapsDevices));
+  // already used by this group of devices (the manual was taken in before): nothing to do
+  if (!same.length && (rowsByKey.get(`${c.code}|${c.add}`) ?? []).some((r) => old[r[0]] && r[4].includes(SCOPE_TOKEN))) { Object.assign(item, { kind: 'done', proposal: 'skip' }); cases.push(item); continue; }
   const ok = same.filter((r) => classOk(r[3], c.cls));
   const best = (ok.length ? ok : same).map((r) => ({ r, d: dice(old[r[0]].title, c.title) })).sort((x, y) => y.d - x.d)[0];
   if (!best) { Object.assign(item, { kind: 'new', proposal: 'variant' }); cases.push(item); continue; }
@@ -123,7 +125,7 @@ for (const c of cands) {
 }
 
 const count = (k) => cases.filter((x) => x.kind === k).length;
-const summary = () => `${cases.length} entries in the suggestion: ${count('auto')} the same fault as an existing entry (only the wording differs), ${count('title') + count('class') + count('fill')} to decide (title very different ${count('title')}, class differs ${count('class')}, existing entry has gaps ${count('fill')}), ${count('attach')} codes without number, ${count('new')} new.`;
+const summary = () => `${cases.length} entries in the suggestion: ${count('auto')} the same fault as an existing entry (only the wording differs), ${count('title') + count('class') + count('fill')} to decide (title very different ${count('title')}, class differs ${count('class')}, existing entry has gaps ${count('fill')}), ${count('attach')} codes without number, ${count('new')} new, ${count('done')} already in the group.`;
 
 if (flag('report')) {
   console.log(`# Comparison: ${file}\n\n${summary()}\n`);
@@ -169,6 +171,7 @@ if (flag('apply')) {
       }
       continue;
     }
+    if (it.kind === 'done' || d === 'skip') continue;
     if (d === 'variant' || !it.id) {
       const id = nextId(c);
       view.codes.push([id, c.code, c.add, c.cls, ...(scopeId ? [scopeId] : [])]);

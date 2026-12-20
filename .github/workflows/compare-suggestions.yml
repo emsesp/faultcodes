@@ -1,0 +1,30 @@
+name: Compare suggestions
+
+# A suggestion from the editor ("Suggestion: ...") gets a comment that says which of its codes exist already (in any brand),
+# which differ, and which are new, so a maintainer sees at once what to decide. The issue text is only read as data.
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  compare:
+    if: startsWith(github.event.issue.title, 'Suggestion:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body.txt"
+          node tools/issue-compare.mjs "$RUNNER_TEMP/body.txt" > "$RUNNER_TEMP/comment.md"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue comment ${{ github.event.issue.number }} --repo "${{ github.repository }}" --body-file "$RUNNER_TEMP/comment.md" --edit-last --create-if-none
