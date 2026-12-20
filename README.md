@@ -82,7 +82,9 @@ device (see NOTICE.md).
   imported (`node tools/translate.mjs`, or sentence by sentence with `node tools/lines.mjs` for long lists; see
   FORMAT.md). Imported machine translations are marked until someone reviews them.
 - The list of devices in the editor (`data/devices.json`) comes from EMS-ESP:
-  `node tools/devices.mjs <path to src/core/device_library.h>`.
+  `node tools/devices.mjs` (downloads the current device_library.h of EMS-ESP32). The workflow `devices.yml` checks it
+  every week and opens a pull request when EMS-ESP knows new devices; `validate.mjs` fails when a group of devices uses
+  a product id that is not in the list.
 - Check before you commit:
 
   ```

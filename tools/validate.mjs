@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-import { PACKS_DIR, listBrands, loadBrand, loadStore } from './lib.mjs';
+import { PACKS_DIR, ROOT, listBrands, loadBrand, loadStore } from './lib.mjs';
 
 const SEVERITIES = ['info', 'service', 'warn', 'error', 'unknown'];
 const NAME = /^[a-z0-9-]{1,24}$/;
@@ -248,6 +248,17 @@ if (files.length === 0) {
   console.log(`${ep.length ? 'FAIL' : 'ok  '} entries (${loadStore().rows.length})`);
   ep.slice(0, 30).forEach((m) => console.log(`     ${m}`));
   if (ep.length) failed = true;
+  // the product ids of the groups of devices must exist in data/devices.json (the list of EMS-ESP), else the group never matches
+  const known = new Set(JSON.parse(readFileSync(join(ROOT, 'data', 'devices.json'), 'utf8')).devices.map((d) => d.p));
+  const unknown = [];
+  for (const name of listBrands()) {
+    for (const [id, sc] of Object.entries(loadBrand(name).brand.scopes ?? {})) {
+      for (const p of sc.products ?? []) if (!known.has(p)) unknown.push(`${name}:${id} uses product id ${p}, which is not in data/devices.json (node tools/devices.mjs updates the list)`);
+    }
+  }
+  console.log(`${unknown.length ? 'FAIL' : 'ok  '} product ids of the device groups`);
+  unknown.forEach((m) => console.log(`     ${m}`));
+  if (unknown.length) failed = true;
   for (const name of listBrands()) {
     const { problems, info } = checkBrand(name);
     console.log(`${problems.length ? 'FAIL' : 'ok  '} brands/${name}`);
