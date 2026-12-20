@@ -21,7 +21,7 @@
         "en",
         "nl"
       ],
-      "entries": 1728
+      "entries": 1727
     },
     {
       "brand": "junkers",
@@ -47,7 +47,7 @@
         "de",
         "en"
       ],
-      "entries": 1747,
+      "entries": 1746,
       "extends": [
         "buderus"
       ],
