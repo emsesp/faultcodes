@@ -17,16 +17,16 @@ Several codes, a new language or a whole manual: [the editor](https://docs.emses
 **The explanations are provided as they are, without any guarantee that they are correct or complete.**
 Fault codes and remedies change between product generations and software versions, and mistakes are possible,
 because the data was taken from the manufacturers' documents by hand and with scripts, and mistakes can remain. Use them at your own risk and always follow the documentation of
-your product and a qualified installer. The texts remain the property of their manufacturers; see [NOTICE.md](NOTICE.md).
+your product and a qualified installer. The texts remain the property of their manufacturers; see [NOTICE.md](NOTICE.md). The manuals the lists are made from, with links, are in [MANUALS.md](MANUALS.md).
 
 ## Packs
 
 | Manufacturer | Entries | Version | Languages (download) |
 | --- | --- | --- | --- |
-| Buderus (incl. heat pumps CS5800i/6800i AW, WLW176i/186i, CS7800i LW, WSW196i.2; boiler GB172i.2) | 1724 | 2026-12-20 | [de (original)](packs/buderus/buderus.de.json), [en](packs/buderus/buderus.en.json), [nl](packs/buderus/buderus.nl.json) |
+| Buderus (incl. heat pumps CS5800i/6800i AW, WLW176i/186i, CS7800i LW, WSW196i.2; boiler GB172i.2) | 1723 | 2026-12-20 | [de (original)](packs/buderus/buderus.de.json), [en](packs/buderus/buderus.en.json), [nl](packs/buderus/buderus.nl.json) |
 | Bosch (heat pumps Compress 5800i/6800i AW, Compress 7800i LW; boilers Condens 5000 W ZSB 30-2 A, ZWB 37-2 A, Condens 8000iF) | 543 | 2026-12-20 | [de (original)](packs/bosch/bosch.de.json), [en](packs/bosch/bosch.en.json), [nl](packs/bosch/bosch.nl.json) |
 | Junkers (Cerapur ZSB/ZWB ..-4C) | 65 | 2026-11-28 | [de (original)](packs/junkers/junkers.de.json), [en](packs/junkers/junkers.en.json), [fr](packs/junkers/junkers.fr.json), [hu](packs/junkers/junkers.hu.json), [nl](packs/junkers/junkers.nl.json), [pl](packs/junkers/junkers.pl.json), [sk](packs/junkers/junkers.sk.json) |
-| Nefit (ProLine HRC, and the Buderus list) | 1743 | 2026-12-20 | [nl (original)](packs/nefit/nefit.nl.json), [de](packs/nefit/nefit.de.json), [en](packs/nefit/nefit.en.json) |
+| Nefit (ProLine HRC, and the Buderus list) | 1742 | 2026-12-20 | [nl (original)](packs/nefit/nefit.nl.json), [de](packs/nefit/nefit.de.json), [en](packs/nefit/nefit.en.json) |
 | Worcester (Greenstar CDi Classic) | 16 | 2026-11-28 | [en (original)](packs/worcester/worcester.en.json), [de](packs/worcester/worcester.de.json), [fr](packs/worcester/worcester.fr.json), [hu](packs/worcester/worcester.hu.json), [nl](packs/worcester/worcester.nl.json), [pl](packs/worcester/worcester.pl.json), [sk](packs/worcester/worcester.sk.json) |
 
 The language marked *original* is the one of the manufacturer's document. The other languages are **machine translated
