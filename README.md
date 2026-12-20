@@ -76,6 +76,13 @@ device (see NOTICE.md).
   codes, texts, groups of devices and new devices, and asks for nothing else. Look at `git diff`, then
   `node tools/validate.mjs` and `node tools/build.mjs`, and commit. (A new manufacturer comes as files: the editor can
   save them into a clone of the repository.)
+- A suggestion gets a comment from the workflow `compare-suggestions.yml`: which of its codes exist already (in any brand),
+  which differ, which are new. For a whole manual (a suggestion file with many codes) `node tools/review.mjs <file>`
+  opens a page with old and new text side by side and a clear choice for each case; `--apply` then takes the decisions
+  into the lists without copying anything that exists already (see the head of the tool).
+- Every entry has a key made of its code and number (`a11-1039`), see FORMAT.md. A machine translation notes the text it was
+  made from, so a translation of a text that was corrected later is not shown any more (and is offered for translation again).
+- `MANUALS.md` (written by `node tools/manuals.mjs`) lists the manuals the lists are made from; `sources.json` has the data.
 - You can also work with the files by hand: they are in `entries/` and `brands/<brand>/` (see [FORMAT.md](FORMAT.md), section 10).
   You do not need to change `packs/`: they are built with `node tools/build.mjs`.
 - Translations: the missing texts of a language can be exported, translated with any tool or by a person, and
