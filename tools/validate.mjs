@@ -1,7 +1,7 @@
 // Checks the source files in brands/ and the packs in packs/ against FORMAT.md.
 // Usage: node tools/validate.mjs            everything
 //        node tools/validate.mjs <pack file> ...   only these pack files
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
@@ -259,6 +259,28 @@ if (files.length === 0) {
   console.log(`${unknown.length ? 'FAIL' : 'ok  '} product ids of the device groups`);
   unknown.forEach((m) => console.log(`     ${m}`));
   if (unknown.length) failed = true;
+  // sources.json: the manuals the lists are made from (links only, never the documents)
+  const srcProblems = [];
+  const srcFile = join(ROOT, 'sources.json');
+  if (existsSync(srcFile)) {
+    const seen = new Set();
+    for (const x of JSON.parse(readFileSync(srcFile, 'utf8')).sources ?? []) {
+      const at = `sources.json ${x.id}`;
+      if (!/^[a-z0-9-]{1,40}$/.test(x.id ?? '') || seen.has(x.id)) srcProblems.push(`${at}: the id must be new: a-z, 0-9, -`);
+      seen.add(x.id);
+      if (typeof x.title !== 'string' || !x.title.trim()) srcProblems.push(`${at}: a title is needed`);
+      if (x.url && !/^https:\/\/\S+$/.test(x.url)) srcProblems.push(`${at}: the url must be an https address`);
+      for (const l of x.lists ?? []) {
+        const b = listBrands().includes(l.brand) ? loadBrand(l.brand).brand : null;
+        if (!b) srcProblems.push(`${at}: no brand ${l.brand}`);
+        else if (l.scope && !b.scopes?.[l.scope]) srcProblems.push(`${at}: brand ${l.brand} has no group ${l.scope}`);
+      }
+      if (!Array.isArray(x.lists) || !x.lists.length) srcProblems.push(`${at}: lists is needed`);
+    }
+    console.log(`${srcProblems.length ? 'FAIL' : 'ok  '} sources.json`);
+    srcProblems.forEach((m) => console.log(`     ${m}`));
+    if (srcProblems.length) failed = true;
+  }
   for (const name of listBrands()) {
     const { problems, info } = checkBrand(name);
     console.log(`${problems.length ? 'FAIL' : 'ok  '} brands/${name}`);
