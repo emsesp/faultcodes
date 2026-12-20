@@ -17,16 +17,16 @@ Several codes, a new language or a whole manual: [the editor](https://docs.emses
 **The explanations are provided as they are, without any guarantee that they are correct or complete.**
 Fault codes and remedies change between product generations and software versions, and mistakes are possible,
 because the data was taken from the manufacturers' documents by hand and with scripts, and mistakes can remain. Use them at your own risk and always follow the documentation of
-your product and a qualified installer. The texts remain the property of their manufacturers; see [NOTICE.md](NOTICE.md).
+your product and a qualified installer. The texts remain the property of their manufacturers; see [NOTICE.md](NOTICE.md). The manuals the lists are made from, with links, are in [MANUALS.md](MANUALS.md).
 
 ## Packs
 
 | Manufacturer | Entries | Version | Languages (download) |
 | --- | --- | --- | --- |
-| Buderus (incl. heat pumps CS5800i/6800i AW, WLW176i/186i, CS7800i LW, WSW196i.2; boiler GB172i.2) | 1728 | 2026-12-20 | [de (original)](packs/buderus/buderus.de.json), [en](packs/buderus/buderus.en.json), [nl](packs/buderus/buderus.nl.json) |
-| Bosch (heat pumps Compress 5800i/6800i AW, Compress 7800i LW; boilers Condens 5000 W ZSB 30-2 A, ZWB 37-2 A) | 454 | 2026-12-09 | [de (original)](packs/bosch/bosch.de.json), [en](packs/bosch/bosch.en.json), [nl](packs/bosch/bosch.nl.json) |
+| Buderus (incl. heat pumps CS5800i/6800i AW, WLW176i/186i, CS7800i LW, WSW196i.2; boiler GB172i.2) | 1723 | 2026-12-20 | [de (original)](packs/buderus/buderus.de.json), [en](packs/buderus/buderus.en.json), [nl](packs/buderus/buderus.nl.json) |
+| Bosch (heat pumps Compress 5800i/6800i AW, Compress 7800i LW; boilers Condens 5000 W ZSB 30-2 A, ZWB 37-2 A, Condens 8000iF) | 543 | 2026-12-20 | [de (original)](packs/bosch/bosch.de.json), [en](packs/bosch/bosch.en.json), [nl](packs/bosch/bosch.nl.json) |
 | Junkers (Cerapur ZSB/ZWB ..-4C) | 65 | 2026-11-28 | [de (original)](packs/junkers/junkers.de.json), [en](packs/junkers/junkers.en.json), [fr](packs/junkers/junkers.fr.json), [hu](packs/junkers/junkers.hu.json), [nl](packs/junkers/junkers.nl.json), [pl](packs/junkers/junkers.pl.json), [sk](packs/junkers/junkers.sk.json) |
-| Nefit (ProLine HRC, and the Buderus list) | 1747 | 2026-12-20 | [nl (original)](packs/nefit/nefit.nl.json), [de](packs/nefit/nefit.de.json), [en](packs/nefit/nefit.en.json) |
+| Nefit (ProLine HRC, and the Buderus list) | 1742 | 2026-12-20 | [nl (original)](packs/nefit/nefit.nl.json), [de](packs/nefit/nefit.de.json), [en](packs/nefit/nefit.en.json) |
 | Worcester (Greenstar CDi Classic) | 16 | 2026-11-28 | [en (original)](packs/worcester/worcester.en.json), [de](packs/worcester/worcester.de.json), [fr](packs/worcester/worcester.fr.json), [hu](packs/worcester/worcester.hu.json), [nl](packs/worcester/worcester.nl.json), [pl](packs/worcester/worcester.pl.json), [sk](packs/worcester/worcester.sk.json) |
 
 The language marked *original* is the one of the manufacturer's document. The other languages are **machine translated
@@ -76,13 +76,22 @@ device (see NOTICE.md).
   codes, texts, groups of devices and new devices, and asks for nothing else. Look at `git diff`, then
   `node tools/validate.mjs` and `node tools/build.mjs`, and commit. (A new manufacturer comes as files: the editor can
   save them into a clone of the repository.)
-- You can also work with the files by hand: they are in `brands/<brand>/` (see [FORMAT.md](FORMAT.md), section 10).
+- A suggestion gets a comment from the workflow `compare-suggestions.yml`: which of its codes exist already (in any brand),
+  which differ, which are new. For a whole manual (a suggestion file with many codes) `node tools/review.mjs <file>`
+  opens a page with old and new text side by side and a clear choice for each case; `--apply` then takes the decisions
+  into the lists without copying anything that exists already (see the head of the tool).
+- Every entry has a key made of its code and number (`a11-1039`), see FORMAT.md. A machine translation notes the text it was
+  made from, so a translation of a text that was corrected later is not shown any more (and is offered for translation again).
+- `MANUALS.md` (written by `node tools/manuals.mjs`) lists the manuals the lists are made from; `sources.json` has the data.
+- You can also work with the files by hand: they are in `entries/` and `brands/<brand>/` (see [FORMAT.md](FORMAT.md), section 10).
   You do not need to change `packs/`: they are built with `node tools/build.mjs`.
 - Translations: the missing texts of a language can be exported, translated with any tool or by a person, and
   imported (`node tools/translate.mjs`, or sentence by sentence with `node tools/lines.mjs` for long lists; see
   FORMAT.md). Imported machine translations are marked until someone reviews them.
 - The list of devices in the editor (`data/devices.json`) comes from EMS-ESP:
-  `node tools/devices.mjs <path to src/core/device_library.h>`.
+  `node tools/devices.mjs` (downloads the current device_library.h of EMS-ESP32). The workflow `devices.yml` checks it
+  every week and opens a pull request when EMS-ESP knows new devices; `validate.mjs` fails when a group of devices uses
+  a product id that is not in the list.
 - Check before you commit:
 
   ```

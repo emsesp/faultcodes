@@ -1,0 +1,397 @@
+{
+  "format": 1,
+  "note": "The public documents the fault code lists are made from. Only the metadata of a document is stored here, never the document itself (see NOTICE.md). Checked by tools/validate.mjs.",
+  "sources": [
+    {
+      "id": "aw-semi-monobloc",
+      "title": "Servicehandbuch AW semi monobloc (Bosch Compress 5800i/6800i AW, Buderus Logatherm WLW176i/186i, IVT AirX 500)",
+      "number": "6721872875",
+      "edition": "German translation of the English version of 13.04.2026",
+      "lang": "de",
+      "where": "chapter 6.1 Alarmliste, pages 22-93",
+      "url": "https://bosch-ch-de.boschhc-documents.com/download/file/file/6721872875.pdf",
+      "lists": [
+        {
+          "brand": "bosch",
+          "scope": "hp-aw-semi-monobloc"
+        },
+        {
+          "brand": "buderus",
+          "scope": "hp-aw-semi-monobloc"
+        }
+      ],
+      "pages": "22-93",
+      "sha256": "a2b4cd85670053af6e3da5613f56bad6a99cea800c7bb024e724ad09ad8b455c",
+      "bytes": 8604847,
+      "fetched": "2026-12-05",
+      "profile": "add-code",
+      "layout": {
+        "headers": {
+          "add": "Fehlercode",
+          "code": "Code(s)",
+          "level": "Display",
+          "title": "Alarmtext",
+          "definition": "Alarmdefinition",
+          "cause": "Mögliche",
+          "fix": "Aktion"
+        },
+        "texts": {
+          "cause": [
+            "definition",
+            "cause"
+          ]
+        },
+        "defaultClass": "WS"
+      }
+    },
+    {
+      "id": "cs7800i-lw",
+      "title": "Servicehandbuch CS 7800i LW / CS 7800i LW M / WSW 196i.2",
+      "number": null,
+      "edition": "German translation of the English version of 15.02.2023",
+      "lang": "de",
+      "where": "chapter 3.1 Alarm Liste, pages 8-44",
+      "url": "https://www.buderus.de/resource/blob/43038/e8bd293964d56cfcb105333032d98bf2/Servicehandbuch_CS_7800i_LW_LWM-DE-20230622.pdf",
+      "lists": [
+        {
+          "brand": "bosch",
+          "scope": "hp-cs7800i-lw"
+        },
+        {
+          "brand": "buderus",
+          "scope": "hp-cs7800i-lw"
+        }
+      ],
+      "pages": "8-44",
+      "sha256": "cf297e43c209085fafe25aa0f286136bb47d6dac8fa62898a6facbceb4adb65c",
+      "bytes": 1490230,
+      "fetched": "2026-12-05",
+      "profile": "add-code",
+      "layout": {
+        "headers": {
+          "add": "Fehler",
+          "code": "Code(s)",
+          "level": "Level",
+          "title": "Alarm",
+          "definition": "Fehlerbeschreibung",
+          "cause": "Mögliche",
+          "fix": "Maßnahmen"
+        },
+        "texts": {
+          "cause": [
+            "definition",
+            "cause"
+          ]
+        },
+        "defaultClass": "WS"
+      }
+    },
+    {
+      "id": "condens-5000w",
+      "title": "Installation and servicing instructions Condens 5000 W ZSB 30-2 A / ZWB 37-2 A",
+      "number": "6 720 644 143",
+      "edition": "2016/04 NZ/AU",
+      "lang": "en",
+      "where": "chapter 17.2 Faults that are shown on the display, pages 67-69 (21 codes, no additional code)",
+      "url": "https://bosch-au-en-techdoc.boschhc-documents.com/download/file/file/6720644143.pdf",
+      "lists": [
+        {
+          "brand": "bosch",
+          "scope": "condens-5000w"
+        }
+      ],
+      "pages": "67-69",
+      "sha256": "f8ce18927d096f8a71f6c6b8ffc4a242c4b375a1cb1ef983c42caf19d6d71644",
+      "bytes": 6955228,
+      "fetched": "2026-12-05",
+      "profile": "code",
+      "layout": {
+        "headers": {
+          "code": "Display",
+          "title": "Description",
+          "fix": "Remedy"
+        },
+        "fixMark": "B ",
+        "defaultClass": "CB"
+      }
+    },
+    {
+      "id": "cerapur-4c",
+      "title": "Junkers Cerapur ZSB 14-4C, ZSB 24-4C, ZWB 30-4C: Installations- und Wartungsanleitung für den Fachmann",
+      "number": "6720830597",
+      "edition": "2015/01 DE/AT/CH",
+      "lang": "de",
+      "where": "Tabelle 37, pages 44-47",
+      "url": "https://junkers-at-de-c.boschhc-documents.com/download/pdf/file/6720830597",
+      "lists": [
+        {
+          "brand": "junkers",
+          "scope": "cerapur-4c"
+        }
+      ],
+      "sha256": "2d7dd90cbe9c0e5d721fae5d752fef59a847d53eab541c0b745fa897e279b0a1",
+      "bytes": 5714064,
+      "fetched": "2026-12-06",
+      "layouts": [
+        {
+          "pages": "53-56",
+          "layout": {
+            "headers": {
+              "code": "Störungs-",
+              "add": "Zusatz-",
+              "art": "klasse",
+              "title": "Beschreibung",
+              "fix": "Beseitigung"
+            },
+            "classMap": {
+              "O": "O",
+              "R": "R",
+              "B": "B",
+              "V": "V"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "proline-hrc",
+      "title": "Nefit ProLine HRC 24/CW3, HRC 24/CW4, HRC 30/CW5: Installatie-instructie Hoog Rendement Gaswandketel",
+      "number": "6 720 646 227",
+      "edition": "04/2013 NL",
+      "lang": "nl",
+      "where": "Tabel 25 Storingscodes, pages 31-34",
+      "url": "https://buderus-de-de.boschtt-documents.com/download/pdf/file/6720646227",
+      "lists": [
+        {
+          "brand": "nefit",
+          "scope": "proline-hrc"
+        }
+      ],
+      "sha256": "161d14b335f9dfc780c0c73fa1af915aa824dfe021a76b59d50b892e0fde0ddb",
+      "bytes": 4825663,
+      "fetched": "2026-12-06",
+      "layouts": [
+        {
+          "pages": "31-34",
+          "layout": {
+            "headers": {
+              "code": "Displaycode",
+              "art": "Soort",
+              "title": "Betekenis",
+              "fix": "Oplossing"
+            },
+            "between": {
+              "add": [
+                "code",
+                "art"
+              ]
+            },
+            "spaced": true,
+            "classMap": {
+              "2": "B",
+              "3": "V",
+              "2 + 3": "BV"
+            },
+            "defaultClass": "N",
+            "align": "left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "greenstar-cdi",
+      "title": "Worcester Greenstar CDi Classic: Engineer's Service Booklet",
+      "number": "6 720 830 033",
+      "edition": "2014/08 UK/IE",
+      "lang": "en",
+      "where": "chapter 4 Rectifying faults, tables 6 and 9 to 24",
+      "url": "https://buderus-de-de.boschtt-documents.com/download/pdf/file/6720830033",
+      "lists": [
+        {
+          "brand": "worcester",
+          "scope": "greenstar-cdi"
+        }
+      ],
+      "sha256": "fdd2c36b6412c1263ffbb096073dda4804dc36e474325ae546274c2dca7f2077",
+      "bytes": 2316541,
+      "fetched": "2026-12-06"
+    },
+    {
+      "id": "logamatic-ems-2017",
+      "title": "Logamatic EMS and EMS plus Servicehandbuch (tables of the faults and operating messages)",
+      "number": null,
+      "edition": "08/2017",
+      "lang": "de",
+      "where": "Fehler- und Betriebsmeldungstabellen; used to compare and correct the main list",
+      "url": null,
+      "lists": [
+        {
+          "brand": "buderus",
+          "scope": null
+        }
+      ]
+    },
+    {
+      "id": "logamatic-ems-2009",
+      "title": "Logamatic EMS Servicehandbuch (Fehlertabellen)",
+      "number": null,
+      "edition": "01/2009",
+      "lang": "de",
+      "where": "entries 3Y 559, 3P 560, 6A 558, 8P 580, 9L 234",
+      "url": null,
+      "lists": [
+        {
+          "brand": "buderus",
+          "scope": null
+        }
+      ]
+    },
+    {
+      "id": "buderus-service-document",
+      "title": "Buderus service document (PDF), transcribed by the maintainer; the public source still has to be found",
+      "number": null,
+      "edition": null,
+      "lang": "de",
+      "where": "main list without scope, 1669 lines",
+      "url": null,
+      "lists": [
+        {
+          "brand": "buderus",
+          "scope": null
+        }
+      ]
+    },
+    {
+      "id": "buderus-6720647778",
+      "title": "Logamax plus GB172-14 | GB172-20 | GB172-24 | GB172-24K: Installations- und Wartungsanleitung für die Fachkraft",
+      "number": "6720647778",
+      "edition": "2023/07 DE/AT/LU",
+      "lang": "de",
+      "where": "chapter 16.3 Betriebs- und Störungsanzeigen (Tab. 87, 88), pages 73-79",
+      "url": "https://buderus-de-de.boschtt-documents.com/download/pdf/file/6720647778",
+      "lists": [
+        {
+          "brand": "buderus",
+          "scope": null
+        }
+      ],
+      "sha256": "c21f64de517e8d1462515a65b9ad227ed118c4d2aeed37c954286fc33878f8d5",
+      "bytes": 13727578,
+      "fetched": "2026-12-05",
+      "pages": "73-79",
+      "profile": "code-add",
+      "layout": {
+        "headers": {
+          "code": "Störungs-",
+          "add": "Betriebs-",
+          "title": "Beschreibung",
+          "fix": "Beseitigung"
+        },
+        "sections": [
+          {
+            "match": "Betriebsanzeigen",
+            "class": "BC"
+          },
+          {
+            "match": "Blockierende St",
+            "class": "8"
+          },
+          {
+            "match": "Verriegelnde St",
+            "class": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "buderus-6720808438",
+      "title": "Logano plus GB212 IP (15...40 kW): Installations- und Wartungsanleitung für den Fachmann",
+      "number": "6720808438",
+      "edition": "2014/04 DE",
+      "lang": "de",
+      "where": "chapter 12.3 Betriebs- und Störungsanzeigen, pages 56-63",
+      "url": "https://buderus-de-de.boschtt-documents.com/download/pdf/file/6720808438",
+      "lists": [
+        {
+          "brand": "buderus",
+          "scope": null
+        }
+      ],
+      "sha256": "928f1034a3e0be81c652898cf2b90ed111f9542b8b54dd6d436655ae18a95e69",
+      "bytes": 8233479,
+      "fetched": "2026-12-05",
+      "pages": "56-63",
+      "profile": "code-add",
+      "layout": {
+        "headers": {
+          "art": "Art1)",
+          "code": "SC2)",
+          "add": "FC3)",
+          "title": "Störungsanzeige",
+          "cause": "Mögliche",
+          "fix": "Abhilfe"
+        },
+        "classMap": {
+          "V": "4",
+          "B": "10"
+        }
+      }
+    },
+    {
+      "id": "buderus-6721805071",
+      "title": "Logamax plus GB172i.2-24 T50 H: Installations- und Wartungsanleitung für die Fachkraft",
+      "number": "6721805071",
+      "edition": "2026/10 DE/LU",
+      "lang": "de",
+      "where": "chapter 10.1.2 Tabelle der Störungs-Codes (Tab. 73), pages 49-53 (52 codes, display shows -- plus the code)",
+      "url": "https://buderus-de-de.boschtt-documents.com/download/pdf/file/6721805071",
+      "lists": [
+        {
+          "brand": "buderus",
+          "scope": "gb172i2"
+        }
+      ],
+      "pages": "49-53",
+      "sha256": "29898d4e361f3693b28de29b64045619ea505b479747d717459ad4fafc8454a1",
+      "bytes": 9591548,
+      "fetched": "2026-12-20"
+    },
+    {
+      "id": "bosch-6720891661",
+      "title": "Condens 8000iF (GC8000iF-15/-22/-30/-40/-50): Installations- und Wartungsanleitung für den Fachmann",
+      "number": "6720891661",
+      "edition": "2023/10 DE/CH/AT",
+      "lang": "de",
+      "where": "chapter 12.4 Betriebs- und Störungsanzeigen, tables 29-31, pages 46-54",
+      "url": "https://bosch-ch-de.boschhc-documents.com/download/file/file/6720891661.pdf",
+      "lists": [
+        {
+          "brand": "bosch",
+          "scope": "condens-8000if"
+        }
+      ],
+      "pages": "46-54",
+      "sha256": "6c94e190ca3c57f2a55b23641944700e0be05a6f7f37aeb5728ea944420bfe9b",
+      "bytes": 35900105,
+      "fetched": "2026-12-20"
+    },
+    {
+      "id": "buderus-ems-plus",
+      "title": "Logamatic EMS plus: Servicehandbuch (Fehlertabellen, used to check the numbers of the main list)",
+      "number": "8737803973",
+      "edition": "2017/08 DE",
+      "lang": "de",
+      "where": "fault tables, for example A11 on page 172, A51 on pages 195-212, H20/H21 on page 292",
+      "url": "https://www.buderus.lu/resource/blob/78806/673856dd4782ba0c1c7e2a5ea452b329/servicehandbuch-ems-plus-data.pdf",
+      "lists": [
+        {
+          "brand": "buderus",
+          "scope": null
+        }
+      ],
+      "sha256": "fb8819575a4a8e03b8a3511bd39125ce731eeae70c56e429637e485f7d7a787a",
+      "bytes": 3299497,
+      "fetched": "2026-12-20"
+    }
+  ]
+}

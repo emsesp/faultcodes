@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { BRANDS_DIR, formatBrand, formatCodes, formatTexts, loadBrand, writeText } from './lib.mjs';
+import { BRANDS_DIR, KEY, entryKey, formatBrand, loadBrand, loadStore, saveBrand, srcHash, writeText } from './lib.mjs';
 
 const file = process.argv[2];
 const dry = process.argv.includes('--dry-run');
@@ -29,7 +29,7 @@ try {
 }
 
 const NAME = /^[a-z0-9-]{1,24}$/;
-const ID = /^[a-z0-9]+-\d{4,}$/;
+const ID = KEY;
 const isText = (v, max = 20000) => typeof v === 'string' && v.length <= max;
 const isProduct = (n) => Number.isInteger(n) && n >= 0 && n < 100000;
 
@@ -68,18 +68,18 @@ const scopeFor = (products, name) => {
   log.push(`group of devices added: ${nm}`);
   return id;
 };
-const nextId = () => {
-  const prefix = codes[0]?.[0].split('-')[0] ?? brand.brand.slice(0, 1);
-  let n = 0;
-  for (const r of codes) { const m = /-(\d+)$/.exec(r[0]); if (m) n = Math.max(n, Number(m[1])); }
-  return `${prefix}-${String(n + 1).padStart(4, '0')}`;
+const taken = new Set(loadStore().rows.map((r) => r[0]));
+const nextId = (c) => {
+  const key = entryKey(c.code, c.add ?? null, taken, `${c.type}|${c.texts?.[brand.default]?.title ?? ''}`);
+  taken.add(key);
+  return key;
 };
 const putTexts = (id, t) => {
   for (const [lang, x] of Object.entries(t ?? {})) {
     if (!NAME.test(lang)) die(`language code ${lang}`);
     if (!x || !isText(x.title) || !isText(x.cause) || !isText(x.fix)) die(`${id}: title, cause and fix must be text`);
     texts[lang] ??= { lang, classes: {}, codes: {} };
-    texts[lang].codes[id] = { title: x.title, cause: x.cause, fix: x.fix, ...(x.machine ? { machine: true } : {}) };
+    texts[lang].codes[id] = { title: x.title, cause: x.cause, fix: x.fix, ...(x.machine ? { machine: true, from: srcHash(t[brand.default]) } : {}) };
   }
 };
 
@@ -100,7 +100,7 @@ for (const c of data.changes) {
   if (c.scope != null && !brand.scopes?.[c.scope]) die(`${label}: brand has no scope "${c.scope}"`);
   const scope = c.scope ?? scopeFor(c.devices ?? [], c.group);
   if (c.op === 'add') {
-    const id = c.id && ID.test(c.id) && !codes.some((r) => r[0] === c.id) ? c.id : nextId();
+    const id = c.id && ID.test(c.id) && !taken.has(c.id) ? c.id : nextId(c);
     if (!c.texts?.[brand.default]) die(`${label}: the text in the original language (${brand.default}) is required`);
     codes.push([id, c.code, c.add ?? null, c.type, ...(scope ? [scope] : [])]);
     putTexts(id, c.texts);
@@ -125,11 +125,6 @@ if (dry) {
 brand.version = new Date().toISOString().slice(0, 10);
 const dir = join(BRANDS_DIR, data.brand);
 writeText(join(dir, 'brand.json'), formatBrand(brand));
-writeText(join(dir, 'codes.json'), formatCodes(codes));
-const order = codes.map((r) => r[0]);
-for (const [lang, t] of Object.entries(texts)) {
-  const ordered = {};
-  for (const id of order) if (t.codes[id]) ordered[id] = t.codes[id];
-  writeText(join(dir, 'texts', `${lang}.json`), formatTexts({ ...t, codes: ordered }));
-}
+// entries and texts: an entry that exists (also for another brand) is changed once, a new one is added
+saveBrand(data.brand, { codes, texts });
 console.log('written. Next: node tools/validate.mjs && node tools/build.mjs, then review with git diff.');

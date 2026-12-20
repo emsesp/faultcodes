@@ -154,33 +154,50 @@ so the Web UI does not offer installing packs there.
 
 ## 10. Source files in the repository
 
-The packs in `packs/` are generated. What people edit are the **source files** in `brands/<brand>/`:
+The packs in `packs/` are generated. What people edit are the **source files**: the entries in `entries/` and the data of
+a brand in `brands/<brand>/`:
 
 ```
+entries/
+  codes.json        one row per entry: [id, code, additional code or null, class, applies]
+  texts/de.json     the texts of the entries in one language: { "lang", "codes": { id: {title, cause, fix} } }
+  texts/en.json     (one file per language: de, en, nl, ...)
 brands/buderus/
   brand.json        brand, version, default language, source, license, applies, devices, scopes, the severity of every class
-  codes.json        one row per entry: [id, code, additional code or null, class, optional scope], the same for every language
-  texts/de.json     the texts of one language: notice, class titles and meanings, and the texts of the entries
-  texts/en.json     (one file per language: de, en, nl, ...)
+  texts/de.json     per language: notice and the titles and meanings of the classes
 data/devices.json   the devices EMS-ESP recognizes (generated from its device list, used by the editor)
-index.json          the brands and languages (generated, read by the editor)
+index.json          the brands and languages (generated, read by the editor); per brand also "products" (product ids) and "names" (device names) of its groups of devices, so a program can suggest the pack that fits a device
 packs/<brand>/      the packs for the Web UI, one folder per manufacturer (generated)
 ```
 
-- **Ids**: every entry has an id (`b-0001`, `b-0002`, ...) that never changes and is never used twice. The texts of
-  all languages refer to it, so a translation always stays with its entry, also when the code or the class is
-  corrected. A new entry gets the next number.
-- **Texts**: `texts/<lang>.json` is `{ "lang", "notice", "classes": { id: {title, meaning} }, "codes": { id: {title, cause, fix} } }`.
+- **Every entry exists once.** `applies` says where an entry is used: `"buderus"` is the main list of the brand, `"buderus:hp-cs7800i-lw"`
+  a group of devices (scope) of the brand. The same text for another brand or device is **not** a second entry: the
+  token of that brand or group is added to `applies` ("also valid for"). `node tools/validate.mjs` fails when two entries
+  have the same code, additional code, class and text, and when a brand uses an entry in two of its lists. The same code
+  with a *different* meaning (another series) stays a separate entry (a variant). A class used by an entry must exist in
+  every brand that uses the entry. The pack of a brand is made of the entries whose `applies` names the brand.
+- **Class alias**: a class in `brand.json` can list the older classes it replaces (`"V": {"severity": "error", "alias": ["0", "2", "4", "6"]}`). `tools/review.mjs` treats a manual's class and its alias as the same class when it compares a new manual with the entries. Groups of devices that several brands share (same id) must be defined the same in every brand; `validate.mjs` checks that.
+- **Keys**: every entry has a key that never changes and is never used twice: the code and the number, in lower case
+  (`a11-1039`; `0a` for a message without number; characters other than a-z and 0-9 in the code become `_`). A second
+  entry with the same code and number (another fault under the same message) gets `-v` and six characters of a hash of
+  its first title and class (`h06-1016-v3fa9c2`). The key is chosen when the entry is created and is not changed when
+  the code, the class or the text are corrected, because the texts of all languages refer to it. Because the key comes
+  from the content, two people who add different entries at the same time cannot get the same key (the older numbered ids
+  such as `b-0285` caused conflicts).
+- **Texts**: `entries/texts/<lang>.json` has the texts of the entries, `brands/<brand>/texts/<lang>.json` is `{ "lang", "notice", "classes": { id: {title, meaning} } }`.
   `"machine": true` on an entry marks a machine translation that nobody has reviewed. Editing the text removes
   the mark.
+  `"from"` on a machine translation is six characters of a hash of the original text it was translated from. When the
+  original text is corrected later, the hash no longer fits: the pack then shows the original text instead of the old
+  translation (flag `f`), `validate.mjs` lists these as OUTDATED, and `translate.mjs export` offers them again.
 - **Default language**: the language of `default` in `brand.json` has every text; the other languages may have
   fewer.
 - **Build**: `node tools/build.mjs` writes the packs and `index.json`; `node tools/build.mjs --check` fails when
   the files in the repository are out of date. `node tools/validate.mjs` checks the source files and the packs.
+  A group of devices in a pack gets `"manual"` (the link of the manual from `sources.json`) when that is known; programs may show it as a link to the original.
 - **Editor**: the Fault Code Editor of the EMS-ESP documentation shows and edits the source files in a browser: https://docs.emsesp.org/faultcode-editor
   (guide: https://docs.emsesp.org/Adding-Faultcodes; its source is `src/components/FaultCodeEditor` in emsesp/docs). One entry per line
   in the files makes a changed text one changed line in a pull request.
-- A one-time conversion from a pack to source files: `node tools/migrate.mjs packs/<brand>/<brand>.<lang>.json`.
 - **Translations by sentence**: `node tools/lines.mjs export <brand>` writes every different sentence of a list once, in
   files of 100; a translator (a person, a website or an AI chat) fills the matching `.tr.json` files, and
   `node tools/lines.mjs compose <brand>` puts the entries together again as machine translated texts. Long lists repeat

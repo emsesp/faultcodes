@@ -1,17 +1,17 @@
 // Checks the source files in brands/ and the packs in packs/ against FORMAT.md.
 // Usage: node tools/validate.mjs            everything
 //        node tools/validate.mjs <pack file> ...   only these pack files
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-import { PACKS_DIR, listBrands, loadBrand } from './lib.mjs';
+import { KEY, PACKS_DIR, isStale, ROOT, listBrands, loadBrand, loadStore } from './lib.mjs';
 
 const SEVERITIES = ['info', 'service', 'warn', 'error', 'unknown'];
 const NAME = /^[a-z0-9-]{1,24}$/;
 // in a pack, the scopes of an included base list are named "<base>:<id>" (see build.mjs)
 const PACK_SCOPE = /^(?:[a-z0-9-]{1,24}:)?[a-z0-9-]{1,24}$/;
-const ID = /^[a-z0-9]+-\d{4,}$/;
+const ID = KEY; // the key of an entry (see lib.mjs): code and number, a variant gets -v and a hash
 const VERSION = /^[A-Za-z0-9._-]{1,32}$/;
 const MAX_BYTES = 2_000_000;
 // The gateway refuses a pack larger than 256 KB compressed (FORMAT.md, section 6). A pack above WARN_GZ_KB is a warning,
@@ -133,6 +133,7 @@ export const checkBrand = (name) => {
   else {
     for (const [id, c] of Object.entries(brand.classes)) {
       if (!isObject(c) || !SEVERITIES.includes(c.severity)) problems.push(`brand.json: class ${id}: severity of ${SEVERITIES.join('/')}`);
+      else if (c.alias !== undefined && !(Array.isArray(c.alias) && c.alias.every((a) => isText(a) && a !== id))) problems.push(`brand.json: class ${id}: alias is a list of the older class ids this class replaces`);
     }
   }
   if (!Array.isArray(codes)) return { problems: [...problems, 'codes.json must be a list'], info };
@@ -182,22 +183,121 @@ export const checkBrand = (name) => {
     }
     let missing = 0;
     let machine = 0;
+    let stale = 0;
     for (const [id, x] of Object.entries(t.codes ?? {})) {
       if (!ids.has(id)) problems.push(`${where}: ${id} is not in codes.json`);
       if (!isObject(x) || !isText(x.title) || !isText(x.cause) || !isText(x.fix)) problems.push(`${where}: ${id}: title, cause and fix must be text`);
       else if (x.machine !== undefined && x.machine !== true) problems.push(`${where}: ${id}: machine can only be true`);
+      if (isObject(x) && x.from !== undefined && !/^[0-9a-f]{6}$/.test(x.from)) problems.push(`${where}: ${id}: from is six hex characters`);
       if (isObject(x) && x.machine) machine++;
+      if (isStale(x, texts[brand.default]?.codes?.[id])) stale++;
     }
     for (const id of ids) if (!t.codes?.[id]) missing++;
     if (lang === brand.default && missing) problems.push(`${where}: ${missing} entries have no text`);
-    info.push(`${lang}: ${ids.size - missing} of ${ids.size} entries translated${machine ? `, ${machine} machine translated` : ''}`);
+    info.push(`${lang}: ${ids.size - missing} of ${ids.size} entries translated${machine ? `, ${machine} machine translated` : ''}${stale ? `, ${stale} OUTDATED (the original text changed; shown as original until translated again: node tools/translate.mjs export)` : ''}`);
   }
   return { problems, info };
+};
+
+// ---- the entries (entries/): every fault code exists once; where it is used is only a list of tokens ----
+// Rules that keep the lists free of copies without anybody having to compare by hand:
+//  - an entry is used by a brand once ("<brand>" or "<brand>:<scope>"), the scope must exist in that brand
+//  - two entries with the same code, additional code, class and text are one entry: add the second brand/scope to
+//    the "applies" of the first instead of a copy
+//  - every text belongs to an entry
+export const checkEntries = () => {
+  const problems = [];
+  const store = loadStore(true);
+  const brands = new Map(listBrands().map((n) => [n, loadBrand(n)]));
+  const ids = new Set();
+  store.rows.forEach((r, i) => {
+    const ok = Array.isArray(r) && r.length === 5 && ID.test(r[0]) && isText(r[1]) && (r[2] === null || typeof r[2] === 'number') && isText(r[3]) && Array.isArray(r[4]) && r[4].length > 0 && r[4].every(isText);
+    if (!ok) return problems.push(`entries/codes.json[${i}]: [id, code, additional code or null, class, applies: ["<brand>" or "<brand>:<scope>", ...]]`);
+    if (ids.has(r[0])) problems.push(`entries/codes.json[${i}]: id ${r[0]} twice`);
+    ids.add(r[0]);
+    const used = new Set();
+    for (const t of r[4]) {
+      const [name, scope] = t.split(':');
+      const b = brands.get(name);
+      if (!b) { problems.push(`${r[0]}: applies "${t}": no brand ${name}`); continue; }
+      if (used.has(name)) problems.push(`${r[0]}: used twice by ${name} (${r[4].filter((x) => x === name || x.startsWith(`${name}:`)).join(', ')}); one entry can only be in one list of a brand`);
+      used.add(name);
+      if (scope !== undefined && !(isObject(b.brand.scopes) && scope in b.brand.scopes)) problems.push(`${r[0]}: applies "${t}": ${name} has no scope ${scope}`);
+    }
+  });
+  for (const [lang, t] of Object.entries(store.texts)) {
+    for (const id of Object.keys(t.codes ?? {})) if (!ids.has(id)) problems.push(`entries/texts/${lang}.json: ${id} is not an entry`);
+  }
+  // identical entries: the text in the language of the first brand that uses the entry
+  const same = new Map();
+  for (const r of store.rows) {
+    if (!Array.isArray(r[4]) || !r[4].length) continue;
+    const first = brands.get(r[4][0].split(':')[0]);
+    const lang = first?.brand.default;
+    const x = store.texts[lang]?.codes?.[r[0]];
+    if (!x) continue;
+    const sig = JSON.stringify([r[1], r[2], r[3], lang, x.title, x.cause, x.fix]);
+    same.set(sig, [...(same.get(sig) ?? []), r[0]]);
+  }
+  for (const list of same.values()) {
+    if (list.length > 1) problems.push(`the same entry exists ${list.length} times (${list.join(', ')}): keep one and add the other brands/scopes to its "applies"`);
+  }
+  return problems;
 };
 
 let failed = false;
 const files = process.argv.slice(2);
 if (files.length === 0) {
+  const ep = checkEntries();
+  console.log(`${ep.length ? 'FAIL' : 'ok  '} entries (${loadStore().rows.length})`);
+  ep.slice(0, 30).forEach((m) => console.log(`     ${m}`));
+  if (ep.length) failed = true;
+  // the product ids of the groups of devices must exist in data/devices.json (the list of EMS-ESP), else the group never matches
+  const known = new Set(JSON.parse(readFileSync(join(ROOT, 'data', 'devices.json'), 'utf8')).devices.map((d) => d.p));
+  const unknown = [];
+  for (const name of listBrands()) {
+    for (const [id, sc] of Object.entries(loadBrand(name).brand.scopes ?? {})) {
+      for (const p of sc.products ?? []) if (!known.has(p)) unknown.push(`${name}:${id} uses product id ${p}, which is not in data/devices.json (node tools/devices.mjs updates the list)`);
+    }
+  }
+  console.log(`${unknown.length ? 'FAIL' : 'ok  '} product ids of the device groups`);
+  unknown.forEach((m) => console.log(`     ${m}`));
+  if (unknown.length) failed = true;
+  // a group of devices that several brands share (same id) must be defined the same way everywhere
+  const groups = new Map();
+  const groupProblems = [];
+  for (const name of listBrands()) {
+    for (const [id, sc] of Object.entries(loadBrand(name).brand.scopes ?? {})) {
+      const sig = JSON.stringify([sc.name, sc.products ?? null, sc.names ?? null]);
+      if (groups.has(id) && groups.get(id).sig !== sig) groupProblems.push(`group ${id} differs between ${groups.get(id).brand} and ${name} (name, product ids and device names must be the same)`);
+      else if (!groups.has(id)) groups.set(id, { sig, brand: name });
+    }
+  }
+  console.log(`${groupProblems.length ? 'FAIL' : 'ok  '} groups of devices shared by brands`);
+  groupProblems.forEach((m) => console.log(`     ${m}`));
+  if (groupProblems.length) failed = true;
+  // sources.json: the manuals the lists are made from (links only, never the documents)
+  const srcProblems = [];
+  const srcFile = join(ROOT, 'sources.json');
+  if (existsSync(srcFile)) {
+    const seen = new Set();
+    for (const x of JSON.parse(readFileSync(srcFile, 'utf8')).sources ?? []) {
+      const at = `sources.json ${x.id}`;
+      if (!/^[a-z0-9-]{1,40}$/.test(x.id ?? '') || seen.has(x.id)) srcProblems.push(`${at}: the id must be new: a-z, 0-9, -`);
+      seen.add(x.id);
+      if (typeof x.title !== 'string' || !x.title.trim()) srcProblems.push(`${at}: a title is needed`);
+      if (x.url && !/^https:\/\/\S+$/.test(x.url)) srcProblems.push(`${at}: the url must be an https address`);
+      for (const l of x.lists ?? []) {
+        const b = listBrands().includes(l.brand) ? loadBrand(l.brand).brand : null;
+        if (!b) srcProblems.push(`${at}: no brand ${l.brand}`);
+        else if (l.scope && !b.scopes?.[l.scope]) srcProblems.push(`${at}: brand ${l.brand} has no group ${l.scope}`);
+      }
+      if (!Array.isArray(x.lists) || !x.lists.length) srcProblems.push(`${at}: lists is needed`);
+    }
+    console.log(`${srcProblems.length ? 'FAIL' : 'ok  '} sources.json`);
+    srcProblems.forEach((m) => console.log(`     ${m}`));
+    if (srcProblems.length) failed = true;
+  }
   for (const name of listBrands()) {
     const { problems, info } = checkBrand(name);
     console.log(`${problems.length ? 'FAIL' : 'ok  '} brands/${name}`);

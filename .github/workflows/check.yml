@@ -14,3 +14,5 @@ jobs:
           node-version: 22
       - run: node tools/validate.mjs
       - run: node tools/build.mjs --check
+      - run: node tools/manuals.mjs --check
+      - run: node tools/editor-contract.mjs

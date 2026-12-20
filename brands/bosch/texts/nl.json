@@ -2,12 +2,15 @@
   "lang": "nl",
   "notice": "Geen garantie dat de uitleg juist of volledig is: codes en oplossingen kunnen verschillen tussen productgeneraties en softwareversies. Gebruik op eigen risico en volg de documentatie van uw product en een erkend installateur.",
   "classes": {
+    "4": {"title":"Ernstige storing – vergrendelend (veiligheidsuitschakeling, handmatige reset door de gebruiker)","meaning":"• Betrokken product buiten bedrijf (vergrendelende storing)\n• Handmatige reset vereist\n• Bijv.: veiligheidssensor defect"},
+    "10": {"title":"Ernstige storing – blokkerend (veiligheidsuitschakeling)","meaning":"• Betrokken product buiten bedrijf (blokkerende storing)\n• Handmatige reset niet mogelijk\n• Storingsmelding wordt opgeheven nadat de oorzaak is verholpen.\n• Bijv.: oververhitting"},
+    "14": {"title":"Storing – installatiestoring","meaning":"• Betrokken product blijft met beperkte functie in bedrijf\n• Handmatige reset niet mogelijk\n• Storingsmelding wordt opgeheven nadat de oorzaak is verholpen.\n• Bijv.: buitentemperatuursensor defect"},
+    "18": {"title":"Servicemelding – onderhoud (reset mogelijk)","meaning":"• Betrokken product volledig in bedrijf\n• Service nodig om een storing te voorkomen\n• Handmatige reset na service vereist\n• Bijv.: branderbedrijfsuren tot de volgende service overschreden"},
     "WA": {"title":"Warmtepomp – alarm","meaning":"• Alarm uit de alarmlijst van het servicehandboek van de warmtepomp\n• Het warmtepompbedrijf (of de betreffende functie) is geblokkeerd of beperkt.\n• Afhankelijk van de code wordt de zoemer geactiveerd; het alarm wordt gereset nadat de oorzaak is verholpen."},
     "WI": {"title":"Warmtepomp – informatie","meaning":"• Informatiemelding uit de alarmlijst van het servicehandboek van de warmtepomp\n• Vroege melding van een mogelijke latere storingsoorzaak, extra informatie voor de technicus\n• Rechtvaardigt op zich geen vervanging van onderdelen, tenzij de melding langdurige storingen veroorzaakt."},
     "WS": {"title":"Warmtepomp – systeem-/regelaarmelding","meaning":"• Melding van de bedieningseenheid of het systeem (EMS-bus, configuratie, toebehoren) uit de alarmlijst van het servicehandboek van de warmtepomp"},
-    "CS": {"title":"Servicemelding – onderhoud (reset mogelijk)","meaning":"• Betrokken product volledig in bedrijf\n• Service nodig om een storing te voorkomen\n• Handmatige reset na service vereist\n• Bijv.: branderbedrijfsuren tot de volgende service overschreden"}
-  },
-  "codes": {
-    "bo-0454": {"title":"Servicetijd verlopen","cause":"","fix":"Voer onderhoud uit","machine":true}
+    "CS": {"title":"Servicemelding – onderhoud (reset mogelijk)","meaning":"• Betrokken product volledig in bedrijf\n• Service nodig om een storing te voorkomen\n• Handmatige reset na service vereist\n• Bijv.: branderbedrijfsuren tot de volgende service overschreden"},
+    "BC": {"title":"Bedrijfsmelding, geen storing.","meaning":"• Bedrijfsmelding, geen storing\n• Wordt niet getoond op het bedieningspaneel.\n• Bijv.: alleen EMS-warmteopwekker in bedrijf"},
+    "B": {"title":"-","meaning":"• Blokkerend"}
   }
 }

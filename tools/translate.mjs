@@ -15,7 +15,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { BRANDS_DIR, formatTexts, listBrands, loadBrand, readJson, writeText } from './lib.mjs';
+import { isStale, listBrands, loadBrand, readJson, saveBrand, srcHash } from './lib.mjs';
 
 const [cmd, ...rest] = process.argv.slice(2);
 const flags = new Set(rest.filter((a) => a.startsWith('--') && !/^--(chunk|out)$/.test(a)));
@@ -67,7 +67,8 @@ const exportTodo = () => {
   }
   const entries = [];
   for (const [id, code, add] of b.codes) {
-    if (!dst.codes?.[id]) entries.push([id, { code, add, [from]: src.codes[id], tr: null }]);
+    // missing, or a machine translation of a text that was corrected since
+    if (!dst.codes?.[id] || isStale(dst.codes[id], src.codes[id])) entries.push([id, { code, add, [from]: src.codes[id], tr: null }]);
   }
   const notice = dst.notice === undefined && src.notice !== undefined ? { [from]: src.notice, tr: null } : undefined;
   const size = Math.max(1, Number(opt('chunk', '100')));
@@ -124,8 +125,8 @@ const importDone = () => {
         if (!validTr(e.tr)) { console.log(`${f}: ${id}: tr needs title, cause and fix as text`); bad++; continue; }
         if (!e.tr.title.trim()) { console.log(`${f}: ${id}: the title is empty`); bad++; continue; }
         const old = t.codes[id];
-        if (old && !(replaceMachine && old.machine)) { skipped++; continue; }
-        t.codes[id] = { title: e.tr.title, cause: e.tr.cause, fix: e.tr.fix, ...(reviewed ? {} : { machine: true }) };
+        if (old && !(replaceMachine && old.machine) && !isStale(old, b.texts[b.brand.default]?.codes?.[id])) { skipped++; continue; }
+        t.codes[id] = { title: e.tr.title, cause: e.tr.cause, fix: e.tr.fix, ...(reviewed ? {} : { machine: true, from: srcHash(b.texts[b.brand.default]?.codes?.[id]) }) };
         added++;
       }
       for (const [id, c] of Object.entries(j.classes ?? {})) {
@@ -138,7 +139,7 @@ const importDone = () => {
     const ordered = {};
     for (const r of b.codes) if (t.codes[r[0]]) ordered[r[0]] = t.codes[r[0]];
     t.codes = ordered;
-    writeText(join(BRANDS_DIR, name, 'texts', `${lang}.json`), formatTexts(t));
+    saveBrand(name, { codes: b.codes, texts: { [lang]: t } });
     console.log(`${name} ${lang}: ${added} texts added${reviewed ? '' : ' (marked as machine translated)'}, ${skipped} skipped, ${bad} problems. Run node tools/build.mjs`);
   }
 };
