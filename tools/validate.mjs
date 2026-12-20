@@ -5,7 +5,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-import { KEY, PACKS_DIR, ROOT, listBrands, loadBrand, loadStore } from './lib.mjs';
+import { KEY, PACKS_DIR, isStale, ROOT, listBrands, loadBrand, loadStore } from './lib.mjs';
 
 const SEVERITIES = ['info', 'service', 'warn', 'error', 'unknown'];
 const NAME = /^[a-z0-9-]{1,24}$/;
@@ -182,15 +182,18 @@ export const checkBrand = (name) => {
     }
     let missing = 0;
     let machine = 0;
+    let stale = 0;
     for (const [id, x] of Object.entries(t.codes ?? {})) {
       if (!ids.has(id)) problems.push(`${where}: ${id} is not in codes.json`);
       if (!isObject(x) || !isText(x.title) || !isText(x.cause) || !isText(x.fix)) problems.push(`${where}: ${id}: title, cause and fix must be text`);
       else if (x.machine !== undefined && x.machine !== true) problems.push(`${where}: ${id}: machine can only be true`);
+      if (isObject(x) && x.from !== undefined && !/^[0-9a-f]{6}$/.test(x.from)) problems.push(`${where}: ${id}: from is six hex characters`);
       if (isObject(x) && x.machine) machine++;
+      if (isStale(x, texts[brand.default]?.codes?.[id])) stale++;
     }
     for (const id of ids) if (!t.codes?.[id]) missing++;
     if (lang === brand.default && missing) problems.push(`${where}: ${missing} entries have no text`);
-    info.push(`${lang}: ${ids.size - missing} of ${ids.size} entries translated${machine ? `, ${machine} machine translated` : ''}`);
+    info.push(`${lang}: ${ids.size - missing} of ${ids.size} entries translated${machine ? `, ${machine} machine translated` : ''}${stale ? `, ${stale} OUTDATED (the original text changed; shown as original until translated again: node tools/translate.mjs export)` : ''}`);
   }
   return { problems, info };
 };

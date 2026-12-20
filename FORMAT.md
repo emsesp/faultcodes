@@ -186,6 +186,9 @@ packs/<brand>/      the packs for the Web UI, one folder per manufacturer (gener
 - **Texts**: `entries/texts/<lang>.json` has the texts of the entries, `brands/<brand>/texts/<lang>.json` is `{ "lang", "notice", "classes": { id: {title, meaning} } }`.
   `"machine": true` on an entry marks a machine translation that nobody has reviewed. Editing the text removes
   the mark.
+  `"from"` on a machine translation is six characters of a hash of the original text it was translated from. When the
+  original text is corrected later, the hash no longer fits: the pack then shows the original text instead of the old
+  translation (flag `f`), `validate.mjs` lists these as OUTDATED, and `translate.mjs export` offers them again.
 - **Default language**: the language of `default` in `brand.json` has every text; the other languages may have
   fewer.
 - **Build**: `node tools/build.mjs` writes the packs and `index.json`; `node tools/build.mjs --check` fails when

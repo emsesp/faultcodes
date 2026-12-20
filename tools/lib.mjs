@@ -87,6 +87,12 @@ export const entryKey = (code, add, taken, seed = '') => {
   return key;
 };
 
+// "from" on a machine translation: six characters of a hash of the text it was translated from (title, cause, remedy of
+// the original language). When somebody corrects the original text, the hash no longer fits: build.mjs then shows the
+// original text instead of the old translation (flag f), and validate.mjs lists it, until it is translated again.
+export const srcHash = (x) => createHash('sha1').update(`${x?.title ?? ''}\n${x?.cause ?? ''}\n${x?.fix ?? ''}`).digest('hex').slice(0, 6);
+export const isStale = (own, src) => Boolean(own?.machine && own.from && src && own.from !== srcHash(src));
+
 let storeCache = null;
 
 export const loadStore = (fresh = false) => {

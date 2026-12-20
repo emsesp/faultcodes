@@ -19,7 +19,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { PACKS_DIR, ROOT, listBrands, loadBrand, writeText } from './lib.mjs';
+import { PACKS_DIR, ROOT, isStale, listBrands, loadBrand, writeText } from './lib.mjs';
 
 const check = process.argv.includes('--check');
 let differs = false;
@@ -65,7 +65,8 @@ export const buildPack = (name, lang) => {
       const key = `${code}|${add}`;
       // an entry of a base list is replaced by an entry of the brand with the same code and number
       if (i > 0 && taken.has(key)) continue;
-      const ownText = t?.codes?.[id];
+      // a machine translation of a text that was corrected since is not shown (the original text is, flag f)
+      const ownText = isStale(t?.codes?.[id], def.codes[id]) ? undefined : t?.codes?.[id];
       const x = ownText ?? def.codes[id];
       const row = [code, add, pre(cls), x.title, x.cause, x.fix];
       let flag = '';

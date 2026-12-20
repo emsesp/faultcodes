@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { BRANDS_DIR, KEY, entryKey, formatBrand, loadBrand, loadStore, saveBrand, writeText } from './lib.mjs';
+import { BRANDS_DIR, KEY, entryKey, formatBrand, loadBrand, loadStore, saveBrand, srcHash, writeText } from './lib.mjs';
 
 const file = process.argv[2];
 const dry = process.argv.includes('--dry-run');
@@ -79,7 +79,7 @@ const putTexts = (id, t) => {
     if (!NAME.test(lang)) die(`language code ${lang}`);
     if (!x || !isText(x.title) || !isText(x.cause) || !isText(x.fix)) die(`${id}: title, cause and fix must be text`);
     texts[lang] ??= { lang, classes: {}, codes: {} };
-    texts[lang].codes[id] = { title: x.title, cause: x.cause, fix: x.fix, ...(x.machine ? { machine: true } : {}) };
+    texts[lang].codes[id] = { title: x.title, cause: x.cause, fix: x.fix, ...(x.machine ? { machine: true, from: srcHash(t[brand.default]) } : {}) };
   }
 };
 
