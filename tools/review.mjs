@@ -74,9 +74,9 @@ const norm = (s) => (s ?? '').toLowerCase().replace(/[^a-z0-9äöüß]/g, '');
 const tri = (t) => { const x = `  ${norm(t)}  `; const m = new Map(); for (let i = 0; i < x.length - 2; i++) m.set(x.slice(i, i + 3), 1); return m; };
 const dice = (p, q) => { const A = tri(p), B = tri(q); let n = 0; for (const k of A.keys()) if (B.has(k)) n++; return (2 * n) / (A.size + B.size || 1); };
 // the numbers of the older lists and the letters of newer manuals mean the same
-const LOCK = new Set(['0', '2', '4', '6']);
-const BLOCK = new Set(['8', '10', '12']);
-const classOk = (old, neu) => old === neu || (neu === 'V' && LOCK.has(old)) || (neu === 'B' && BLOCK.has(old));
+// "alias" of a class in brand.json: the older classes it replaces (V = 0, 2, 4, 6; B = 8, 10, 12)
+const aliasOf = (k) => [...brands.values()].flatMap((b) => b.brand.classes[k]?.alias ?? []);
+const classOk = (old, neu) => old === neu || aliasOf(neu).includes(old) || aliasOf(old).includes(neu);
 
 const store = loadStore(true);
 const old = store.texts[lang]?.codes ?? {};

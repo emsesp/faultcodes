@@ -176,6 +176,7 @@ packs/<brand>/      the packs for the Web UI, one folder per manufacturer (gener
   have the same code, additional code, class and text, and when a brand uses an entry in two of its lists. The same code
   with a *different* meaning (another series) stays a separate entry (a variant). A class used by an entry must exist in
   every brand that uses the entry. The pack of a brand is made of the entries whose `applies` names the brand.
+- **Class alias**: a class in `brand.json` can list the older classes it replaces (`"V": {"severity": "error", "alias": ["0", "2", "4", "6"]}`). `tools/review.mjs` treats a manual's class and its alias as the same class when it compares a new manual with the entries. Groups of devices that several brands share (same id) must be defined the same in every brand; `validate.mjs` checks that.
 - **Keys**: every entry has a key that never changes and is never used twice: the code and the number, in lower case
   (`a11-1039`; `0a` for a message without number; characters other than a-z and 0-9 in the code become `_`). A second
   entry with the same code and number (another fault under the same message) gets `-v` and six characters of a hash of

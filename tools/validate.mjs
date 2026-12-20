@@ -133,6 +133,7 @@ export const checkBrand = (name) => {
   else {
     for (const [id, c] of Object.entries(brand.classes)) {
       if (!isObject(c) || !SEVERITIES.includes(c.severity)) problems.push(`brand.json: class ${id}: severity of ${SEVERITIES.join('/')}`);
+      else if (c.alias !== undefined && !(Array.isArray(c.alias) && c.alias.every((a) => isText(a) && a !== id))) problems.push(`brand.json: class ${id}: alias is a list of the older class ids this class replaces`);
     }
   }
   if (!Array.isArray(codes)) return { problems: [...problems, 'codes.json must be a list'], info };
@@ -262,6 +263,19 @@ if (files.length === 0) {
   console.log(`${unknown.length ? 'FAIL' : 'ok  '} product ids of the device groups`);
   unknown.forEach((m) => console.log(`     ${m}`));
   if (unknown.length) failed = true;
+  // a group of devices that several brands share (same id) must be defined the same way everywhere
+  const groups = new Map();
+  const groupProblems = [];
+  for (const name of listBrands()) {
+    for (const [id, sc] of Object.entries(loadBrand(name).brand.scopes ?? {})) {
+      const sig = JSON.stringify([sc.name, sc.products ?? null, sc.names ?? null]);
+      if (groups.has(id) && groups.get(id).sig !== sig) groupProblems.push(`group ${id} differs between ${groups.get(id).brand} and ${name} (name, product ids and device names must be the same)`);
+      else if (!groups.has(id)) groups.set(id, { sig, brand: name });
+    }
+  }
+  console.log(`${groupProblems.length ? 'FAIL' : 'ok  '} groups of devices shared by brands`);
+  groupProblems.forEach((m) => console.log(`     ${m}`));
+  if (groupProblems.length) failed = true;
   // sources.json: the manuals the lists are made from (links only, never the documents)
   const srcProblems = [];
   const srcFile = join(ROOT, 'sources.json');
