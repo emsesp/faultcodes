@@ -27,6 +27,10 @@ const index = { format: 1, brands: [] };
 
 const all = new Map(listBrands().map((n) => [n, loadBrand(n)]));
 
+// the link of the manual a group of devices was made from (sources.json), so a person can read the original
+const manuals = existsSync(join(ROOT, 'sources.json')) ? JSON.parse(readFileSync(join(ROOT, 'sources.json'), 'utf8')).sources : [];
+const manualOf = (brand, scope) => manuals.find((s) => s.url && s.lists.some((l) => l.brand === brand && (l.scope ?? null) === scope))?.url;
+
 // the brand itself and the lists it extends, in the order of priority; a list is only taken once
 export const chainOf = (name, seen = []) => {
   if (seen.includes(name)) throw new Error(`"extends" is circular: ${[...seen, name].join(' > ')}`);
@@ -60,7 +64,7 @@ export const buildPack = (name, lang) => {
       const tx = t?.classes?.[id] ?? def.classes[id];
       classes[pre(id)] = { title: tx.title, meaning: tx.meaning, severity: c.severity };
     }
-    for (const [id, sc] of Object.entries(b.brand.scopes ?? {})) scopes[pre(id)] = sc;
+    for (const [id, sc] of Object.entries(b.brand.scopes ?? {})) scopes[pre(id)] = manualOf(n, id) && !sc.manual ? { ...sc, manual: manualOf(n, id) } : sc;
     for (const [id, code, add, cls, scope] of b.codes) {
       const key = `${code}|${add}`;
       // an entry of a base list is replaced by an entry of the brand with the same code and number
@@ -129,6 +133,13 @@ for (const name of all.keys()) {
     version: buildPack(name, def).version,
     languages: own,
     entries,
+    // the devices the groups are for, so a program can suggest the list that fits a device (by product id or name)
+    ...(() => {
+      const sc = chainOf(name).flatMap((n) => Object.values(all.get(n).brand.scopes ?? {}));
+      const products = [...new Set(sc.flatMap((s) => s.products ?? []))].sort((x, y) => x - y);
+      const names = [...new Set(sc.flatMap((s) => s.names ?? []))].sort();
+      return { ...(products.length ? { products } : {}), ...(names.length ? { names } : {}) };
+    })(),
     ...(b.brand.extends?.length ? { extends: b.brand.extends, packLanguages: langs } : {})
   });
 }

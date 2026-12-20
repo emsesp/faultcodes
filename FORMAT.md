@@ -166,7 +166,7 @@ brands/buderus/
   brand.json        brand, version, default language, source, license, applies, devices, scopes, the severity of every class
   texts/de.json     per language: notice and the titles and meanings of the classes
 data/devices.json   the devices EMS-ESP recognizes (generated from its device list, used by the editor)
-index.json          the brands and languages (generated, read by the editor)
+index.json          the brands and languages (generated, read by the editor); per brand also "products" (product ids) and "names" (device names) of its groups of devices, so a program can suggest the pack that fits a device
 packs/<brand>/      the packs for the Web UI, one folder per manufacturer (generated)
 ```
 
@@ -193,6 +193,7 @@ packs/<brand>/      the packs for the Web UI, one folder per manufacturer (gener
 - **Default language**: the language of `default` in `brand.json` has every text; the other languages may have
   fewer.
 - **Build**: `node tools/build.mjs` writes the packs and `index.json`; `node tools/build.mjs --check` fails when
+  A group of devices in a pack gets `"manual"` (the link of the manual from `sources.json`) when that is known; programs may show it as a link to the original.
   the files in the repository are out of date. `node tools/validate.mjs` checks the source files and the packs.
 - **Editor**: the Fault Code Editor of the EMS-ESP documentation shows and edits the source files in a browser: https://docs.emsesp.org/faultcode-editor
   (guide: https://docs.emsesp.org/Adding-Faultcodes; its source is `src/components/FaultCodeEditor` in emsesp/docs). One entry per line
