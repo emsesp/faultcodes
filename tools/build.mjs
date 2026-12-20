@@ -29,7 +29,9 @@ const all = new Map(listBrands().map((n) => [n, loadBrand(n)]));
 
 // the link of the manual a group of devices was made from (sources.json), so a person can read the original
 const manuals = existsSync(join(ROOT, 'sources.json')) ? JSON.parse(readFileSync(join(ROOT, 'sources.json'), 'utf8')).sources : [];
-const manualOf = (brand, scope) => manuals.find((s) => s.url && s.lists.some((l) => l.brand === brand && (l.scope ?? null) === scope))?.url;
+// every manual with a link that a list (brand, group or null for the main list) is made from
+const manualsOf = (brand, scope) =>
+  manuals.filter((s) => s.url && s.lists.some((l) => l.brand === brand && (l.scope ?? null) === scope)).map((s) => ({ title: s.title, url: s.url }));
 
 // the brand itself and the lists it extends, in the order of priority; a list is only taken once
 export const chainOf = (name, seen = []) => {
@@ -64,7 +66,10 @@ export const buildPack = (name, lang) => {
       const tx = t?.classes?.[id] ?? def.classes[id];
       classes[pre(id)] = { title: tx.title, meaning: tx.meaning, severity: c.severity };
     }
-    for (const [id, sc] of Object.entries(b.brand.scopes ?? {})) scopes[pre(id)] = manualOf(n, id) && !sc.manual ? { ...sc, manual: manualOf(n, id) } : sc;
+    for (const [id, sc] of Object.entries(b.brand.scopes ?? {})) {
+      const ms = manualsOf(n, id);
+      scopes[pre(id)] = ms.length ? { ...sc, manuals: ms } : sc;
+    }
     for (const [id, code, add, cls, scope] of b.codes) {
       const key = `${code}|${add}`;
       // an entry of a base list is replaced by an entry of the brand with the same code and number
@@ -89,6 +94,7 @@ export const buildPack = (name, lang) => {
   const bases = chain.slice(1);
   const source = bases.length ? `${own.brand.source}; plus the entries of ${bases.map((n) => `${n}: ${all.get(n).brand.source}`).join('; plus ')}` : own.brand.source;
   const version = chain.map((n) => all.get(n).brand.version).sort().at(-1);
+  const mainManuals = chain.flatMap((n) => manualsOf(n, null));
   return {
     type: 'faultpack', // the header the Download/Upload page of EMS-ESP recognizes
     format: 1,
@@ -101,6 +107,7 @@ export const buildPack = (name, lang) => {
     ...(own.brand.applies ? { applies: own.brand.applies } : {}),
     ...(bases.length ? { extends: bases } : {}),
     ...(Object.keys(scopes).length ? { scopes } : {}),
+    ...(mainManuals.length ? { manuals: mainManuals } : {}),
     classes,
     codes: rows
   };

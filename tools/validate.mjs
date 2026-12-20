@@ -23,6 +23,12 @@ const isObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v)
 const isText = (v) => typeof v === 'string';
 
 // the scopes of a brand or pack: { id: { name, products?: [numbers], names?: [text], source?: text } }
+// a list of manuals in a pack: [{ title, url }], links are https only
+const checkManuals = (m, where, problems) => {
+  if (m === undefined) return;
+  if (!Array.isArray(m) || !m.every((x) => isObject(x) && typeof x.title === 'string' && x.title && /^https:\/\/[^\s"'<>]+$/.test(x.url ?? ''))) problems.push(`${where}: manuals must be a list of { title, https url }`);
+};
+
 const checkScopes = (scopes, where, problems, idPattern = NAME) => {
   if (scopes === undefined) return;
   if (!isObject(scopes)) return problems.push(`${where}: scopes must be an object`);
@@ -67,6 +73,8 @@ const checkPack = (file) => {
   if (!isText(p.license) || p.license === '') problems.push('license is required');
   if (p.notice !== undefined && !isText(p.notice)) problems.push('notice must be text');
   checkScopes(p.scopes, 'pack', problems, PACK_SCOPE);
+  checkManuals(p.manuals, 'pack', problems);
+  for (const [id, sc] of Object.entries(p.scopes ?? {})) checkManuals(sc.manuals, `pack scope ${id}`, problems);
   checkApplies(p.applies, 'pack', problems);
   if (!isObject(p.classes)) problems.push('classes must be an object');
   else {
