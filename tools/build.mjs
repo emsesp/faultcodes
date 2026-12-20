@@ -143,7 +143,10 @@ for (const name of all.keys()) {
     // the devices the groups are for, so a program can suggest the list that fits a device (by product id or name)
     ...(() => {
       const sc = chainOf(name).flatMap((n) => Object.values(all.get(n).brand.scopes ?? {}));
-      const products = [...new Set(sc.flatMap((s) => s.products ?? []))].sort((x, y) => x - y);
+      // the devices of the main list (brand.json "devices") count as well, otherwise a device only the main list is for
+      // (e.g. a GB212) would get no suggestion
+      const main = chainOf(name).flatMap((n) => all.get(n).brand.devices ?? []);
+      const products = [...new Set([...sc.flatMap((s) => s.products ?? []), ...main.map((d) => d.p)])].sort((x, y) => x - y);
       const names = [...new Set(sc.flatMap((s) => s.names ?? []))].sort();
       return { ...(products.length ? { products } : {}), ...(names.length ? { names } : {}) };
     })(),
