@@ -193,8 +193,8 @@ packs/<brand>/      the packs for the Web UI, one folder per manufacturer (gener
 - **Default language**: the language of `default` in `brand.json` has every text; the other languages may have
   fewer.
 - **Build**: `node tools/build.mjs` writes the packs and `index.json`; `node tools/build.mjs --check` fails when
-  A group of devices in a pack gets `"manual"` (the link of the manual from `sources.json`) when that is known; programs may show it as a link to the original.
   the files in the repository are out of date. `node tools/validate.mjs` checks the source files and the packs.
+  A group of devices in a pack gets `"manual"` (the link of the manual from `sources.json`) when that is known; programs may show it as a link to the original.
 - **Editor**: the Fault Code Editor of the EMS-ESP documentation shows and edits the source files in a browser: https://docs.emsesp.org/faultcode-editor
   (guide: https://docs.emsesp.org/Adding-Faultcodes; its source is `src/components/FaultCodeEditor` in emsesp/docs). One entry per line
   in the files makes a changed text one changed line in a pull request.
