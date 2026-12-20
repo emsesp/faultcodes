@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-import { PACKS_DIR, listBrands, loadBrand } from './lib.mjs';
+import { PACKS_DIR, listBrands, loadBrand, loadStore } from './lib.mjs';
 
 const SEVERITIES = ['info', 'service', 'warn', 'error', 'unknown'];
 const NAME = /^[a-z0-9-]{1,24}$/;
@@ -195,9 +195,59 @@ export const checkBrand = (name) => {
   return { problems, info };
 };
 
+// ---- the entries (entries/): every fault code exists once; where it is used is only a list of tokens ----
+// Rules that keep the lists free of copies without anybody having to compare by hand:
+//  - an entry is used by a brand once ("<brand>" or "<brand>:<scope>"), the scope must exist in that brand
+//  - two entries with the same code, additional code, class and text are one entry: add the second brand/scope to
+//    the "applies" of the first instead of a copy
+//  - every text belongs to an entry
+export const checkEntries = () => {
+  const problems = [];
+  const store = loadStore(true);
+  const brands = new Map(listBrands().map((n) => [n, loadBrand(n)]));
+  const ids = new Set();
+  store.rows.forEach((r, i) => {
+    const ok = Array.isArray(r) && r.length === 5 && ID.test(r[0]) && isText(r[1]) && (r[2] === null || typeof r[2] === 'number') && isText(r[3]) && Array.isArray(r[4]) && r[4].length > 0 && r[4].every(isText);
+    if (!ok) return problems.push(`entries/codes.json[${i}]: [id, code, additional code or null, class, applies: ["<brand>" or "<brand>:<scope>", ...]]`);
+    if (ids.has(r[0])) problems.push(`entries/codes.json[${i}]: id ${r[0]} twice`);
+    ids.add(r[0]);
+    const used = new Set();
+    for (const t of r[4]) {
+      const [name, scope] = t.split(':');
+      const b = brands.get(name);
+      if (!b) { problems.push(`${r[0]}: applies "${t}": no brand ${name}`); continue; }
+      if (used.has(name)) problems.push(`${r[0]}: used twice by ${name} (${r[4].filter((x) => x === name || x.startsWith(`${name}:`)).join(', ')}); one entry can only be in one list of a brand`);
+      used.add(name);
+      if (scope !== undefined && !(isObject(b.brand.scopes) && scope in b.brand.scopes)) problems.push(`${r[0]}: applies "${t}": ${name} has no scope ${scope}`);
+    }
+  });
+  for (const [lang, t] of Object.entries(store.texts)) {
+    for (const id of Object.keys(t.codes ?? {})) if (!ids.has(id)) problems.push(`entries/texts/${lang}.json: ${id} is not an entry`);
+  }
+  // identical entries: the text in the language of the first brand that uses the entry
+  const same = new Map();
+  for (const r of store.rows) {
+    if (!Array.isArray(r[4]) || !r[4].length) continue;
+    const first = brands.get(r[4][0].split(':')[0]);
+    const lang = first?.brand.default;
+    const x = store.texts[lang]?.codes?.[r[0]];
+    if (!x) continue;
+    const sig = JSON.stringify([r[1], r[2], r[3], lang, x.title, x.cause, x.fix]);
+    same.set(sig, [...(same.get(sig) ?? []), r[0]]);
+  }
+  for (const list of same.values()) {
+    if (list.length > 1) problems.push(`the same entry exists ${list.length} times (${list.join(', ')}): keep one and add the other brands/scopes to its "applies"`);
+  }
+  return problems;
+};
+
 let failed = false;
 const files = process.argv.slice(2);
 if (files.length === 0) {
+  const ep = checkEntries();
+  console.log(`${ep.length ? 'FAIL' : 'ok  '} entries (${loadStore().rows.length})`);
+  ep.slice(0, 30).forEach((m) => console.log(`     ${m}`));
+  if (ep.length) failed = true;
   for (const name of listBrands()) {
     const { problems, info } = checkBrand(name);
     console.log(`${problems.length ? 'FAIL' : 'ok  '} brands/${name}`);

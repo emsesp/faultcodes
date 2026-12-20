@@ -13,7 +13,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { BRANDS_DIR, formatTexts, loadBrand, writeText } from './lib.mjs';
+import { loadBrand, saveBrand } from './lib.mjs';
 
 const [cmd, name, ...rest] = process.argv.slice(2);
 const opt = (k, d) => {
@@ -122,7 +122,7 @@ if (cmd === 'export') {
       const ordered = {};
       for (const [id] of b.codes) if (t.codes[id]) ordered[id] = t.codes[id];
       t.codes = ordered;
-      writeText(join(BRANDS_DIR, name, 'texts', `${lang}.json`), formatTexts(t, b.codes.map((r) => r[0])));
+      saveBrand(name, { codes: b.codes, texts: { [lang]: t } });
     }
   }
   if (!Object.keys(maps).length) console.log('no translations found yet');

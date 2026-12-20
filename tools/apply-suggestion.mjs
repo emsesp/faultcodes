@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { BRANDS_DIR, formatBrand, formatCodes, formatTexts, loadBrand, writeText } from './lib.mjs';
+import { BRANDS_DIR, formatBrand, loadBrand, saveBrand, writeText } from './lib.mjs';
 
 const file = process.argv[2];
 const dry = process.argv.includes('--dry-run');
@@ -125,11 +125,6 @@ if (dry) {
 brand.version = new Date().toISOString().slice(0, 10);
 const dir = join(BRANDS_DIR, data.brand);
 writeText(join(dir, 'brand.json'), formatBrand(brand));
-writeText(join(dir, 'codes.json'), formatCodes(codes));
-const order = codes.map((r) => r[0]);
-for (const [lang, t] of Object.entries(texts)) {
-  const ordered = {};
-  for (const id of order) if (t.codes[id]) ordered[id] = t.codes[id];
-  writeText(join(dir, 'texts', `${lang}.json`), formatTexts({ ...t, codes: ordered }));
-}
+// entries and texts: an entry that exists (also for another brand) is changed once, a new one is added
+saveBrand(data.brand, { codes, texts });
 console.log('written. Next: node tools/validate.mjs && node tools/build.mjs, then review with git diff.');

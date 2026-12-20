@@ -15,7 +15,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { BRANDS_DIR, formatTexts, listBrands, loadBrand, readJson, writeText } from './lib.mjs';
+import { listBrands, loadBrand, readJson, saveBrand } from './lib.mjs';
 
 const [cmd, ...rest] = process.argv.slice(2);
 const flags = new Set(rest.filter((a) => a.startsWith('--') && !/^--(chunk|out)$/.test(a)));
@@ -138,7 +138,7 @@ const importDone = () => {
     const ordered = {};
     for (const r of b.codes) if (t.codes[r[0]]) ordered[r[0]] = t.codes[r[0]];
     t.codes = ordered;
-    writeText(join(BRANDS_DIR, name, 'texts', `${lang}.json`), formatTexts(t));
+    saveBrand(name, { codes: b.codes, texts: { [lang]: t } });
     console.log(`${name} ${lang}: ${added} texts added${reviewed ? '' : ' (marked as machine translated)'}, ${skipped} skipped, ${bad} problems. Run node tools/build.mjs`);
   }
 };

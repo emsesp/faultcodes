@@ -6,8 +6,5 @@
     "WI": {"title":"Warmtepomp – informatie","meaning":"• Informatiemelding uit de alarmlijst van het servicehandboek van de warmtepomp\n• Vroege melding van een mogelijke latere storingsoorzaak, extra informatie voor de technicus\n• Rechtvaardigt op zich geen vervanging van onderdelen, tenzij de melding langdurige storingen veroorzaakt."},
     "WS": {"title":"Warmtepomp – systeem-/regelaarmelding","meaning":"• Melding van de bedieningseenheid of het systeem (EMS-bus, configuratie, toebehoren) uit de alarmlijst van het servicehandboek van de warmtepomp"},
     "CS": {"title":"Servicemelding – onderhoud (reset mogelijk)","meaning":"• Betrokken product volledig in bedrijf\n• Service nodig om een storing te voorkomen\n• Handmatige reset na service vereist\n• Bijv.: branderbedrijfsuren tot de volgende service overschreden"}
-  },
-  "codes": {
-    "bo-0454": {"title":"Servicetijd verlopen","cause":"","fix":"Voer onderhoud uit","machine":true}
   }
 }

@@ -76,7 +76,7 @@ device (see NOTICE.md).
   codes, texts, groups of devices and new devices, and asks for nothing else. Look at `git diff`, then
   `node tools/validate.mjs` and `node tools/build.mjs`, and commit. (A new manufacturer comes as files: the editor can
   save them into a clone of the repository.)
-- You can also work with the files by hand: they are in `brands/<brand>/` (see [FORMAT.md](FORMAT.md), section 10).
+- You can also work with the files by hand: they are in `entries/` and `brands/<brand>/` (see [FORMAT.md](FORMAT.md), section 10).
   You do not need to change `packs/`: they are built with `node tools/build.mjs`.
 - Translations: the missing texts of a language can be exported, translated with any tool or by a person, and
   imported (`node tools/translate.mjs`, or sentence by sentence with `node tools/lines.mjs` for long lists; see
