@@ -217,21 +217,6 @@
       "fetched": "2026-12-06"
     },
     {
-      "id": "logamatic-ems-2017",
-      "title": "Logamatic EMS and EMS plus Servicehandbuch (tables of the faults and operating messages)",
-      "number": null,
-      "edition": "08/2017",
-      "lang": "de",
-      "where": "Fehler- und Betriebsmeldungstabellen; used to compare and correct the main list",
-      "url": null,
-      "lists": [
-        {
-          "brand": "buderus",
-          "scope": null
-        }
-      ]
-    },
-    {
       "id": "logamatic-ems-2009",
       "title": "Logamatic EMS Servicehandbuch (Fehlertabellen)",
       "number": null,
