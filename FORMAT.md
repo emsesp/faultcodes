@@ -166,7 +166,7 @@ brands/buderus/
   brand.json        brand, version, default language, source, license, applies, devices, scopes, the severity of every class
   texts/de.json     per language: notice and the titles and meanings of the classes
 data/devices.json   the devices EMS-ESP recognizes (generated from its device list, used by the editor)
-index.json          the brands and languages (generated, read by the editor); per brand also "products" (product ids) and "names" (device names) of its groups of devices, so a program can suggest the pack that fits a device
+index.json          the brands and languages (generated, read by the editor); per brand also "products" (product ids) and "names" (device names) of its groups of devices and of the `devices` of its main list, so a program can suggest the pack that fits a device
 packs/<brand>/      the packs for the Web UI, one folder per manufacturer (generated)
 ```
 

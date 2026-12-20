@@ -7,6 +7,10 @@
   "applies": {
     "unbranded_with_boiler": true
   },
+  "devices": [
+    {"p":131,"name":"GB212","type":"Boiler"},
+    {"p":170,"name":"Logano GB212","type":"Boiler"}
+  ],
   "scopes": {
     "gb172i2": {"name":"Logamax plus GB172i.2 (GB172i.2-24 T50 H)","products":[195],"source":"Installations- und Wartungsanleitung für die Fachkraft Logamax plus GB172i.2-24 T50 H, 6721805071, 2026/10 DE/LU, Kapitel 10.1.2 Tabelle der Störungs-Codes (Tab. 73), Seiten 49-53, https://buderus-de-de.boschtt-documents.com/download/pdf/file/6721805071"},
     "hp-aw-semi-monobloc": {"name":"Compress 5800i/6800i AW, Logatherm WLW176i/WLW186i, AirX 500","products":[8],"source":"Servicehandbuch AW semi monobloc (Bosch Compress 5800i/6800i AW, Buderus Logatherm WLW176i/186i, IVT AirX 500), 6721872875, deutsche Übersetzung der englischen Version vom 13.04.2026, Kapitel 6.1 Alarmliste (Seiten 22-93), https://bosch-ch-de.boschhc-documents.com/download/file/file/6721872875.pdf"},

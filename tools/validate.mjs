@@ -268,6 +268,12 @@ if (files.length === 0) {
       for (const p of sc.products ?? []) if (!known.has(p)) unknown.push(`${name}:${id} uses product id ${p}, which is not in data/devices.json (node tools/devices.mjs updates the list)`);
     }
   }
+  // the devices of a main list (brand.json "devices") must exist there as well
+  for (const name of listBrands()) {
+    for (const d of loadBrand(name).brand.devices ?? []) {
+      if (!known.has(d.p)) unknown.push(`${name}: devices lists product id ${d.p} (${d.name}), which is not in data/devices.json (node tools/devices.mjs updates the list)`);
+    }
+  }
   console.log(`${unknown.length ? 'FAIL' : 'ok  '} product ids of the device groups`);
   unknown.forEach((m) => console.log(`     ${m}`));
   if (unknown.length) failed = true;
