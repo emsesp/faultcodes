@@ -4,7 +4,7 @@
   "sources": [
     {
       "id": "aw-semi-monobloc",
-      "title": "Servicehandbuch AW semi monobloc (Bosch Compress 5800i/6800i AW, Buderus Logatherm WLW176i/186i, IVT AirX 500)",
+      "title": "Servicehandbuch Compress 5800i/6800i AW, Logatherm WLW176i/186i, AirX 500",
       "number": "6721872875",
       "edition": "German translation of the English version of 13.04.2026",
       "lang": "de",
@@ -46,7 +46,7 @@
     },
     {
       "id": "cs7800i-lw",
-      "title": "Servicehandbuch CS 7800i LW / CS 7800i LW M / WSW 196i.2",
+      "title": "Servicehandbuch Compress 7800i LW / LW M, Logatherm WSW196i.2",
       "number": null,
       "edition": "German translation of the English version of 15.02.2023",
       "lang": "de",
@@ -88,7 +88,7 @@
     },
     {
       "id": "condens-5000w",
-      "title": "Installation and servicing instructions Condens 5000 W ZSB 30-2 A / ZWB 37-2 A",
+      "title": "Installations- und Wartungsanleitung Condens 5000 W ZSB 30-2 A / ZWB 37-2 A (englisch)",
       "number": "6 720 644 143",
       "edition": "2016/04 NZ/AU",
       "lang": "en",
@@ -117,7 +117,7 @@
     },
     {
       "id": "cerapur-4c",
-      "title": "Junkers Cerapur ZSB 14-4C, ZSB 24-4C, ZWB 30-4C: Installations- und Wartungsanleitung für den Fachmann",
+      "title": "Installations- und Wartungsanleitung Cerapur ZSB 14-4C, ZSB 24-4C, ZWB 30-4C",
       "number": "6720830597",
       "edition": "2015/01 DE/AT/CH",
       "lang": "de",
@@ -155,7 +155,7 @@
     },
     {
       "id": "proline-hrc",
-      "title": "Nefit ProLine HRC 24/CW3, HRC 24/CW4, HRC 30/CW5: Installatie-instructie Hoog Rendement Gaswandketel",
+      "title": "Installationsanleitung ProLine HRC 24/CW3, HRC 24/CW4, HRC 30/CW5 (niederländisch)",
       "number": "6 720 646 227",
       "edition": "04/2013 NL",
       "lang": "nl",
@@ -200,7 +200,7 @@
     },
     {
       "id": "greenstar-cdi",
-      "title": "Worcester Greenstar CDi Classic: Engineer's Service Booklet",
+      "title": "Service-Heft Greenstar CDi Classic (englisch)",
       "number": "6 720 830 033",
       "edition": "2014/08 UK/IE",
       "lang": "en",
@@ -218,7 +218,7 @@
     },
     {
       "id": "logamatic-ems-2009",
-      "title": "Logamatic EMS Servicehandbuch (Fehlertabellen)",
+      "title": "Servicehandbuch Logamatic EMS (Fehlertabellen)",
       "number": null,
       "edition": "01/2009",
       "lang": "de",
@@ -233,7 +233,7 @@
     },
     {
       "id": "buderus-service-document",
-      "title": "Buderus service document (PDF), transcribed by the maintainer; the public source still has to be found",
+      "title": "Buderus-Servicedokument (PDF), vom Maintainer abgeschrieben, öffentliche Quelle noch offen",
       "number": null,
       "edition": null,
       "lang": "de",
@@ -248,7 +248,7 @@
     },
     {
       "id": "buderus-6720647778",
-      "title": "Logamax plus GB172-14 | GB172-20 | GB172-24 | GB172-24K: Installations- und Wartungsanleitung für die Fachkraft",
+      "title": "Installations- und Wartungsanleitung Logamax plus GB172-14/-20/-24/-24K",
       "number": "6720647778",
       "edition": "2023/07 DE/AT/LU",
       "lang": "de",
@@ -290,7 +290,7 @@
     },
     {
       "id": "buderus-6720808438",
-      "title": "Logano plus GB212 IP (15...40 kW): Installations- und Wartungsanleitung für den Fachmann",
+      "title": "Installations- und Wartungsanleitung Logano plus GB212 IP 15...40 kW (2014)",
       "number": "6720808438",
       "edition": "2014/04 DE",
       "lang": "de",
@@ -324,7 +324,7 @@
     },
     {
       "id": "buderus-6721805071",
-      "title": "Logamax plus GB172i.2-24 T50 H: Installations- und Wartungsanleitung für die Fachkraft",
+      "title": "Installations- und Wartungsanleitung Logamax plus GB172i.2-24 T50 H",
       "number": "6721805071",
       "edition": "2026/10 DE/LU",
       "lang": "de",
@@ -343,7 +343,7 @@
     },
     {
       "id": "bosch-6720891661",
-      "title": "Condens 8000iF (GC8000iF-15/-22/-30/-40/-50): Installations- und Wartungsanleitung für den Fachmann",
+      "title": "Installations- und Wartungsanleitung Condens 8000iF (GC8000iF-15 bis -50)",
       "number": "6720891661",
       "edition": "2023/10 DE/CH/AT",
       "lang": "de",
@@ -362,7 +362,7 @@
     },
     {
       "id": "buderus-ems-plus",
-      "title": "Logamatic EMS plus: Servicehandbuch (Fehlertabellen, used to check the numbers of the main list)",
+      "title": "Servicehandbuch Logamatic EMS plus (Fehlertabellen, 2017)",
       "number": "8737803973",
       "edition": "2017/08 DE",
       "lang": "de",
@@ -377,6 +377,45 @@
       "sha256": "fb8819575a4a8e03b8a3511bd39125ce731eeae70c56e429637e485f7d7a787a",
       "bytes": 3299497,
       "fetched": "2026-12-20"
+    },
+    {
+      "id": "buderus-6720862200",
+      "title": "Installations- und Wartungsanleitung Logano plus GB212-15...50 (2023)",
+      "number": "6720862200",
+      "edition": "2023/09 AT/CH/DE/LU",
+      "lang": "de",
+      "where": "chapter 11.4.3 Störungsanzeigen, pages 56-61 (45 codes, all of them in the main list)",
+      "url": "https://buderus-de-de.boschtt-documents.com/download/pdf/file/6720862200",
+      "lists": [
+        {
+          "brand": "buderus",
+          "scope": null
+        }
+      ],
+      "sha256": "9f8077753ad2c1ddbb0f48b58aed613c8bb433bc0843f1e0ff8c8a3d6e28e534",
+      "bytes": 34978662,
+      "fetched": "2026-12-21",
+      "layouts": [
+        {
+          "pages": "56-61",
+          "layout": {
+            "headers": {
+              "art": "Art1)",
+              "code": "SC2)",
+              "add": "FC3)",
+              "title": "Störungsanzeige",
+              "cause": "Mögliche",
+              "fix": "Abhilfe"
+            },
+            "align": "left",
+            "fixMark": "▶",
+            "classMap": {
+              "V": "4",
+              "B": "10"
+            }
+          }
+        }
+      ]
     }
   ]
 }
