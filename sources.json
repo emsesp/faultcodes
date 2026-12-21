@@ -382,6 +382,24 @@
           }
         }
       ]
+    },
+    {
+      "id": "buderus-6720815788",
+      "title": "Installationsanleitung Logamatic RC300 (EMS plus)",
+      "number": "6720815788",
+      "edition": "2015/06 DE",
+      "lang": "de",
+      "where": "chapter 8 Störungen beheben, Tab. 25 Störungsanzeigen, pages 48-51 (A01, A11, A31-A34, A41/A42, A51, A61-A64 with their additional codes, all in the main list; no class column, the classes of the list are not from this manual)",
+      "url": "https://buderus-de-de.boschtt-documents.com/download/pdf/file/6720815788",
+      "lists": [
+        {
+          "brand": "buderus",
+          "scope": null
+        }
+      ],
+      "sha256": "0cba55d8d0217544bb2f4b5d5861b46a679240f0466fa1f3f58e265b69197351",
+      "bytes": 3576621,
+      "fetched": "2026-12-21"
     }
   ]
 }
