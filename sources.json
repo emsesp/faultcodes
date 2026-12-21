@@ -289,40 +289,6 @@
       }
     },
     {
-      "id": "buderus-6720808438",
-      "title": "Installations- und Wartungsanleitung Logano plus GB212 IP 15...40 kW (2014)",
-      "number": "6720808438",
-      "edition": "2014/04 DE",
-      "lang": "de",
-      "where": "chapter 12.3 Betriebs- und Störungsanzeigen, pages 56-63",
-      "url": "https://buderus-de-de.boschtt-documents.com/download/pdf/file/6720808438",
-      "lists": [
-        {
-          "brand": "buderus",
-          "scope": null
-        }
-      ],
-      "sha256": "928f1034a3e0be81c652898cf2b90ed111f9542b8b54dd6d436655ae18a95e69",
-      "bytes": 8233479,
-      "fetched": "2026-12-05",
-      "pages": "56-63",
-      "profile": "code-add",
-      "layout": {
-        "headers": {
-          "art": "Art1)",
-          "code": "SC2)",
-          "add": "FC3)",
-          "title": "Störungsanzeige",
-          "cause": "Mögliche",
-          "fix": "Abhilfe"
-        },
-        "classMap": {
-          "V": "4",
-          "B": "10"
-        }
-      }
-    },
-    {
       "id": "buderus-6721805071",
       "title": "Installations- und Wartungsanleitung Logamax plus GB172i.2-24 T50 H",
       "number": "6721805071",
@@ -380,7 +346,7 @@
     },
     {
       "id": "buderus-6720862200",
-      "title": "Installations- und Wartungsanleitung Logano plus GB212-15...50 (2023)",
+      "title": "Installations- und Wartungsanleitung Logano plus GB212-15...50",
       "number": "6720862200",
       "edition": "2023/09 AT/CH/DE/LU",
       "lang": "de",
