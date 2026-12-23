@@ -110,6 +110,75 @@
       }
     },
     {
+      "id": "cs7800i-lw-en-2025",
+      "title": "Service Manual Compress 7800i LW / LW M, Logatherm WSW196i.2/186 (englisch)",
+      "number": "6721857065",
+      "edition": "2025/04 EN",
+      "lang": "en",
+      "where": "chapter 3.1 Alarm List, pages 8-39 (205 codes; the 9 codes that are not in the German edition were added)",
+      "url": "https://bosch-ch-de.boschhc-documents.com/download/pdf/file/6721857065",
+      "lists": [
+        {
+          "brand": "bosch",
+          "scope": "hp-cs7800i-lw"
+        },
+        {
+          "brand": "buderus",
+          "scope": "hp-cs7800i-lw"
+        }
+      ],
+      "pages": "8-39",
+      "sha256": "389c10c2f24638a18f40aa3ebfa9989363d283a7c6e0d6ab55a9efa3d65f09a7",
+      "bytes": 1472358,
+      "fetched": "2026-12-23"
+    },
+    {
+      "id": "cs7000i-aw",
+      "title": "Servicehandbuch Luft-Wasser-Wärmepumpe Compress 7000i AW, Logatherm WLW196i, SupraEco",
+      "number": "6721823170",
+      "edition": "2020/05 DE",
+      "lang": "de",
+      "where": "chapter 5.1 Alarmliste, pages 12-51 (149 codes; the 25 codes that are not in the group \"Compress 7800i LW\" were added)",
+      "url": "https://bosch-ch-de.boschhc-documents.com/download/pdf/file/6721823170",
+      "lists": [
+        {
+          "brand": "bosch",
+          "scope": "hp-cs7000i-aw"
+        },
+        {
+          "brand": "buderus",
+          "scope": "hp-cs7000i-aw"
+        }
+      ],
+      "pages": "12-51",
+      "sha256": "37603f4940e0e7e2af8b547e522a39648d66c7024237dff8eef03bb133cd00dc",
+      "bytes": 1843930,
+      "fetched": "2026-12-23"
+    },
+    {
+      "id": "cs7000i-aw-en",
+      "title": "Service Manual A/W semi monoblock Compress 7000i AW, Logatherm WLW196i, SupraEco (englisch)",
+      "number": "6721823168",
+      "edition": "2020/03 EN",
+      "lang": "en",
+      "where": "chapter 5.1 Alarm List, pages 12-43 (the English texts of the same 25 codes)",
+      "url": "https://bosch-ch-de.boschhc-documents.com/download/pdf/file/6721823168",
+      "lists": [
+        {
+          "brand": "bosch",
+          "scope": "hp-cs7000i-aw"
+        },
+        {
+          "brand": "buderus",
+          "scope": "hp-cs7000i-aw"
+        }
+      ],
+      "pages": "12-43",
+      "sha256": "944985a1eb085865178ba2e671be34db3a5d8ae97d425cda5daabad4e7e90437",
+      "bytes": 1910822,
+      "fetched": "2026-12-23"
+    },
+    {
       "id": "condens-5000w",
       "title": "Installations- und Wartungsanleitung Condens 5000 W ZSB 30-2 A / ZWB 37-2 A (englisch)",
       "number": "6 720 644 143",
