@@ -4,13 +4,13 @@
     {
       "brand": "bosch",
       "default": "de",
-      "version": "2026-12-20",
+      "version": "2026-12-23",
       "languages": [
         "de",
         "en",
         "nl"
       ],
-      "entries": 543,
+      "entries": 577,
       "products": [
         8,
         95,
@@ -23,13 +23,13 @@
     {
       "brand": "buderus",
       "default": "de",
-      "version": "2026-12-20",
+      "version": "2026-12-23",
       "languages": [
         "de",
         "en",
         "nl"
       ],
-      "entries": 1723,
+      "entries": 1757,
       "products": [
         8,
         131,
@@ -59,13 +59,13 @@
     {
       "brand": "nefit",
       "default": "nl",
-      "version": "2026-12-20",
+      "version": "2026-12-23",
       "languages": [
         "nl",
         "de",
         "en"
       ],
-      "entries": 1742,
+      "entries": 1776,
       "products": [
         8,
         131,
