@@ -1301,6 +1301,7 @@
   ["a24-3164","A24",3164,"WS",["buderus:hp-aw-semi-monobloc","bosch:hp-aw-semi-monobloc"]],
   ["a71-3171","A71",3171,"WS",["buderus:hp-aw-semi-monobloc","bosch:hp-aw-semi-monobloc"]],
   ["a91-3181","A91",3181,"WS",["buderus:hp-aw-semi-monobloc","bosch:hp-aw-semi-monobloc"]],
+  ["a91-1240","A91",1240,"WS",["buderus","bosch"]],
   ["a11-3211","A11",3211,"WS",["buderus:hp-aw-semi-monobloc","bosch:hp-aw-semi-monobloc"]],
   ["a11-3221","A11",3221,"WS",["buderus:hp-aw-semi-monobloc","bosch:hp-aw-semi-monobloc"]],
   ["a11-3222","A11",3222,"WS",["buderus:hp-aw-semi-monobloc","bosch:hp-aw-semi-monobloc"]],
