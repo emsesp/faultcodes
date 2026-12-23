@@ -23,10 +23,10 @@ your product and a qualified installer. The texts remain the property of their m
 
 | Manufacturer | Entries | Version | Languages (download) |
 | --- | --- | --- | --- |
-| Buderus (incl. heat pumps CS5800i/6800i/8800i AW, WLW176i/186i, WLW MBE+, CS7000i AW, WLW196i, CS7800i LW, WSW196i.2; boiler GB172i.2) | 1768 | 2026-12-23 | [de (original)](packs/buderus/buderus.de.json), [en](packs/buderus/buderus.en.json), [nl](packs/buderus/buderus.nl.json) |
-| Bosch (heat pumps Compress 5800i/6800i/8800i AW, Compress 7000i AW, Compress 7800i LW; boilers Condens 5000 W ZSB 30-2 A, ZWB 37-2 A, Condens 8000iF) | 588 | 2026-12-23 | [de (original)](packs/bosch/bosch.de.json), [en](packs/bosch/bosch.en.json), [nl](packs/bosch/bosch.nl.json) |
+| Buderus (incl. heat pumps CS5800i/6800i/8800i AW, WLW176i/186i, WLW MBE+, CS7000i AW, WLW196i, CS7800i LW, WSW196i.2; boiler GB172i.2) | 1768 | 2026-12-23.2 | [de (original)](packs/buderus/buderus.de.json), [en](packs/buderus/buderus.en.json), [nl](packs/buderus/buderus.nl.json) |
+| Bosch (heat pumps Compress 5800i/6800i/8800i AW, Compress 7000i AW, Compress 7800i LW; boilers Condens 5000 W ZSB 30-2 A, ZWB 37-2 A, Condens 8000iF) | 588 | 2026-12-23.2 | [de (original)](packs/bosch/bosch.de.json), [en](packs/bosch/bosch.en.json), [nl](packs/bosch/bosch.nl.json) |
 | Junkers (Cerapur ZSB/ZWB ..-4C) | 65 | 2026-11-28 | [de (original)](packs/junkers/junkers.de.json), [en](packs/junkers/junkers.en.json), [fr](packs/junkers/junkers.fr.json), [hu](packs/junkers/junkers.hu.json), [nl](packs/junkers/junkers.nl.json), [pl](packs/junkers/junkers.pl.json), [sk](packs/junkers/junkers.sk.json) |
-| Nefit (ProLine HRC, and the Buderus list) | 1787 | 2026-12-23 | [nl (original)](packs/nefit/nefit.nl.json), [de](packs/nefit/nefit.de.json), [en](packs/nefit/nefit.en.json) |
+| Nefit (ProLine HRC, and the Buderus list) | 1787 | 2026-12-23.2 | [nl (original)](packs/nefit/nefit.nl.json), [de](packs/nefit/nefit.de.json), [en](packs/nefit/nefit.en.json) |
 | Worcester (Greenstar CDi Classic) | 16 | 2026-11-28 | [en (original)](packs/worcester/worcester.en.json), [de](packs/worcester/worcester.de.json), [fr](packs/worcester/worcester.fr.json), [hu](packs/worcester/worcester.hu.json), [nl](packs/worcester/worcester.nl.json), [pl](packs/worcester/worcester.pl.json), [sk](packs/worcester/worcester.sk.json) |
 
 The language marked *original* is the one of the manufacturer's document. The other languages are **machine translated
